@@ -1,11 +1,22 @@
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p>© {{ site.time | date: "%Y" }} {{ site.data.profile.name }}</p>
-    <p class="footer-links">
-      {% for l in site.data.profile.links %}
-        <a href="{{ l.url }}" aria-label="{{ l.label }}" title="{{ l.label }}">{% include icon.html name=l.icon %}</a>
-      {% endfor %}
-    </p>
-    <p class="muted">Last updated {{ site.time | date: "%B %Y" }}</p>
+  <div class="container">
+    <div class="manifesto">
+      <p class="manifesto-lead">This website has…</p>
+      <ul>
+        <li><span aria-hidden="true">✕</span> no ads</li>
+        <li><span aria-hidden="true">✕</span> no trackers</li>
+        <li><span aria-hidden="true">✕</span> no cookies</li>
+      </ul>
+    </div>
+    <div class="footer-inner">
+      <p>© {{ site.time | date: "%Y" }} {{ site.data.profile.name }} · <span lang="bn">মোহতাসিম হাদী রাফী</span></p>
+      <p class="footer-links">
+        {% for l in site.data.profile.links %}
+          <a href="{{ l.url }}" aria-label="{{ l.label }}" title="{{ l.label }}">{% include icon.html name=l.icon %}</a>
+        {% endfor %}
+        <a href="{{ '/blog/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">{% include icon.html name="rss" %}</a>
+      </p>
+      <p class="muted mono-sm">v. II · built with Jekyll in Auburn, AL · updated {{ site.time | date: "%b %Y" }}</p>
+    </div>
   </div>
 </footer>

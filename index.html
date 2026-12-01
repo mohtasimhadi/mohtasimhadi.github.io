@@ -1,65 +1,152 @@
 ---
 layout: default
+full_bleed: true
+scripts:
+  - /assets/js/field.js
 ---
 {% assign me = site.data.profile %}
-<section class="hero">
-  <div class="hero-photo">
-    <img src="{{ me.photo | relative_url }}" alt="Portrait of {{ me.name }}" width="240" height="245">
+{% assign cs = site.data.citations.author %}
+
+<!-- ============================ HERO ============================ -->
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="field-shade" aria-hidden="true"></div>
+  <div class="hud" aria-hidden="true">
+    <span class="hud-live"><i></i> tracking demo</span>
+    <span>count <b data-hud-count>0000</b></span>
   </div>
-  <div class="hero-text">
-    <p class="eyebrow">{{ me.role }}</p>
-    <h1>{{ me.name }}</h1>
-    <p class="hero-affil">{% if me.lab_url %}<a href="{{ me.lab_url }}">{{ me.affiliation }}</a>{% else %}{{ me.affiliation }}{% endif %}<span class="sep">·</span>{% include icon.html name="pin" %} {{ me.location }}</p>
-    <div class="prose">{{ me.bio | markdownify }}</div>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="{{ site.cv_pdf | relative_url }}">{% include icon.html name="download" %} Download CV</a>
-      {% for l in me.links %}{% unless l.footer_only %}
-        <a class="btn btn-ghost" href="{{ l.url }}">{% include icon.html name=l.icon %} {{ l.label }}</a>
-      {% endunless %}{% endfor %}
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">{{ me.name }} · {{ me.role }}</p>
+      <h1 id="hero-title">Hi, I'm Mohtasim. <span class="wave" aria-hidden="true">👋</span></h1>
+      <p class="hero-tagline">I teach machines to <em>see plants</em>.</p>
+      <p class="hero-sub">
+        Ph.D. student at <a href="{{ me.lab_url }}">Auburn's Smart Systems Engineering Lab</a>, building
+        computer vision for agriculture: counting plants in nurseries, measuring canopies in 3D,
+        and spotting disease from hyperspectral data.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ site.cv_pdf | relative_url }}">{% include icon.html name="download" %} Download CV</a>
+        {% for l in me.links %}{% unless l.footer_only %}
+          <a class="btn btn-glass" href="{{ l.url }}" aria-label="{{ l.label }}" title="{{ l.label }}">{% include icon.html name=l.icon %}<span class="btn-label">{{ l.label }}</span></a>
+        {% endunless %}{% endfor %}
+      </div>
+    </div>
+
+    <div class="hero-portrait">
+      <div class="ring" aria-hidden="true"></div>
+      <img src="{{ me.photo | relative_url }}" alt="Portrait of {{ me.name }}" width="600" height="613">
     </div>
   </div>
+
+  <svg class="hero-hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path class="hill-back" d="M0,70 C160,30 320,30 480,58 C640,86 800,40 960,38 C1120,36 1280,74 1440,52 L1440,120 L0,120 Z"/>
+    <path class="hill-front" d="M0,92 C200,64 360,108 560,90 C760,72 920,58 1120,84 C1260,102 1360,88 1440,80 L1440,120 L0,120 Z"/>
+  </svg>
 </section>
 
-<section class="section">
-  <h2 class="section-title">Research interests</h2>
-  <ul class="chips">
-    {% for i in me.interests %}<li>{{ i }}</li>{% endfor %}
-  </ul>
-</section>
+<div class="container">
 
-<section class="section">
-  <div class="section-head">
-    <h2 class="section-title">News</h2>
-    <a class="more" href="{{ '/news/' | relative_url }}">All news {% include icon.html name="arrow" %}</a>
-  </div>
-  <ul class="news">
-    {% for n in site.data.news limit: 6 %}
-      <li><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
-    {% endfor %}
-  </ul>
-</section>
+  <!-- ============================ ABOUT BENTO ============================ -->
+  <section class="section" aria-labelledby="about-title">
+    <h2 class="section-title" id="about-title">A few things about me</h2>
+    <div class="bento">
 
-{% if site.posts.size > 0 %}
-<section class="section">
-  <div class="section-head">
-    <h2 class="section-title">Latest posts</h2>
-    <a class="more" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>
-  </div>
-  {% assign latest = site.posts | slice: 0, 3 %}
-  {% include postlist.html posts=latest %}
-</section>
-{% endif %}
+      <article class="tile tile-map" data-reveal>
+        <svg class="map" viewBox="0 0 520 210" role="img" aria-label="An arc from Auburn, Alabama to Jamalpur, Bangladesh">
+          <defs>
+            <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2"/></pattern>
+          </defs>
+          <rect class="map-dots" width="520" height="210" fill="url(#dots)"/>
+          <path id="route" class="route" d="M95,150 Q260,-20 430,140"/>
+          <circle class="pin pin-a" cx="95" cy="150" r="7"/>
+          <circle class="pin pin-b" cx="430" cy="140" r="7"/>
+          <circle class="pin-pulse" cx="95" cy="150" r="7"/>
+          <circle class="traveler" r="4.5">
+            <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#route"/></animateMotion>
+          </circle>
+          <text class="map-label" x="95" y="182" text-anchor="middle">Auburn, AL</text>
+          <text class="map-label" x="430" y="172" text-anchor="middle">Jamalpur, BD</text>
+        </svg>
+        <p>Born in <strong>Jamalpur, Bangladesh</strong>. Now in <strong>Auburn, Alabama</strong>, about <span class="mono">13,600 km</span> from home.</p>
+      </article>
 
-<section class="section">
-  <div class="section-head">
-    <h2 class="section-title">Selected publications</h2>
-    <a class="more" href="{{ '/publications/' | relative_url }}">All publications {% include icon.html name="arrow" %}</a>
-  </div>
-  {% include citestats.html %}
-  <ol class="pubs">
-    {% for s in site.data.publications.sections %}
-      {% assign items = site.data.publications[s.key] | where: "selected", true %}
-      {% for p in items %}{% include pub.html pub=p %}{% endfor %}
-    {% endfor %}
-  </ol>
-</section>
+      <article class="tile tile-name" data-reveal>
+        <p class="bn-name" lang="bn">মোহতাসিম<br>হাদী রাফী</p>
+        <p>My name in Bangla, the language I write and translate books in.</p>
+      </article>
+
+      <article class="tile tile-stat" data-reveal>
+        <p class="big-num"><span data-count="98.7" data-decimals="1">98.7</span><small>%</small></p>
+        <p>counting accuracy for <a href="{{ '/research/' | relative_url }}">KBTrack</a>, our system that tracks nursery plants through dense, overlapping canopies.</p>
+      </article>
+
+      <article class="tile tile-stat tile-cite" data-reveal>
+        {% if cs %}
+        <p class="big-num"><span data-count="{{ cs.cited_by }}">{{ cs.cited_by }}</span><small>citations</small></p>
+        <p>h-index <b class="mono">{{ cs.h_index }}</b> · updated every week from <a href="https://openalex.org/authors/{{ site.openalex_author }}">OpenAlex</a>. See all <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
+        {% endif %}
+      </article>
+
+      <article class="tile tile-quote" data-reveal>
+        <p class="quote">“Idealizing a utopia while living in a nutshell.”</p>
+        <p class="muted">My Goodreads bio. Favorite poet: <strong>Jibanananda Das</strong>.</p>
+      </article>
+
+      <a class="tile tile-books" href="{{ '/writing/' | relative_url }}" data-reveal>
+        <div class="fan" aria-hidden="true">
+          <img src="{{ '/assets/img/books/syit.jpg' | relative_url }}" alt="" loading="lazy">
+          <img src="{{ '/assets/img/books/fm.jpg' | relative_url }}" alt="" loading="lazy">
+          <img src="{{ '/assets/img/books/cp.jpg' | relative_url }}" alt="" loading="lazy">
+        </div>
+        <p><strong>Seven books translated into Bangla</strong>, including four Dresden Files novels, plus my own fiction. <span class="tile-more">Visit the shelf {% include icon.html name="arrow" %}</span></p>
+      </a>
+
+      <article class="tile tile-robot" data-reveal>
+        <img src="{{ '/assets/img/projects/florabot.jpg' | relative_url }}" alt="Florabot ground robot driving between rows of potted shrubs" loading="lazy">
+        <p>Our team was a <strong>finalist</strong> at the FIRA USA Farm Robotics Challenge 2026. I like it when the code gets wheels.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================ NEWS ============================ -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">News</h2>
+      <a class="more" href="{{ '/news/' | relative_url }}">All news {% include icon.html name="arrow" %}</a>
+    </div>
+    <ol class="timeline-news">
+      {% for n in site.data.news limit: 5 %}
+        <li data-reveal><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  {% if site.posts.size > 0 %}
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Latest posts</h2>
+      <a class="more" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>
+    </div>
+    {% assign latest = site.posts | slice: 0, 3 %}
+    {% include postlist.html posts=latest %}
+  </section>
+  {% endif %}
+
+  <!-- ============================ PUBLICATIONS ============================ -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title">Selected publications</h2>
+      <a class="more" href="{{ '/publications/' | relative_url }}">All publications {% include icon.html name="arrow" %}</a>
+    </div>
+    <ol class="pubs">
+      {% for s in site.data.publications.sections %}
+        {% assign items = site.data.publications[s.key] | where: "selected", true %}
+        {% for p in items %}{% include pub.html pub=p %}{% endfor %}
+      {% endfor %}
+    </ol>
+  </section>
+
+</div>

@@ -5,8 +5,12 @@ permalink: /404.html
 sitemap: false
 ---
 <section class="notfound">
-  <p class="eyebrow">404</p>
-  <h1>This page wandered off.</h1>
-  <p class="muted">The page you were looking for doesn't exist (anymore).</p>
+  <svg class="lost-plant" viewBox="0 0 120 120" aria-hidden="true">
+    <rect class="bracket" x="10" y="10" width="100" height="100" rx="6"/>
+    <circle cx="60" cy="60" r="4" fill="currentColor" opacity=".25"/>
+  </svg>
+  <p class="big-404">ERROR 404 · TRACK LOST</p>
+  <h1>This page slipped past our tracker.</h1>
+  <p class="muted">The box is here, but whatever was supposed to be inside it isn't. Maybe it was occluded.</p>
   <a class="btn btn-primary" href="{{ '/' | relative_url }}">Back home {% include icon.html name="arrow" %}</a>
 </section>
