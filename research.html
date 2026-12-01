@@ -10,18 +10,20 @@ lede: I work on computer vision and machine learning for agriculture, building s
   {% if th.blurb %}<p class="section-blurb">{{ th.blurb }}</p>{% endif %}
   <div class="cards">
     {% for pr in th.projects %}
-    <article class="card" data-reveal>
+    {% assign ppage = site.projects | where: "project", pr.name | first %}
+    <article class="card{% if ppage %} card--linked{% endif %}" data-reveal>
       <figure class="card-visual{% unless pr.image %} card-visual--type{% endunless %}{% if pr.image_fit == 'contain' %} card-visual--contain{% endif %}">
         {% if pr.image %}<img src="{{ pr.image | relative_url }}" alt="{{ pr.image_credit | default: pr.title }}" loading="lazy">{% else %}<span>{{ pr.name }}</span>{% endif %}
         {% if pr.image_credit %}<figcaption>{{ pr.image_credit }}</figcaption>{% endif %}
       </figure>
       <div class="card-body">
-        <h3>{{ pr.title }}</h3>
+        <h3>{% if ppage %}<a class="card-link" href="{{ ppage.url | relative_url }}">{{ pr.title }}</a>{% else %}{{ pr.title }}{% endif %}</h3>
         <p>{{ pr.summary }}</p>
         {% if pr.tags %}<ul class="tags">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
       </div>
       <div class="card-foot">
         {% if pr.venue %}<span class="card-venue">{{ pr.venue }}</span>{% endif %}
+        {% if ppage %}<a class="link-chip link-chip--internal" href="{{ ppage.url | relative_url }}">Details {% include icon.html name="arrow" %}</a>{% endif %}
         {% for l in pr.links %}<a class="link-chip" href="{{ l.url }}">{{ l.label }} {% include icon.html name="external" %}</a>{% endfor %}
       </div>
     </article>

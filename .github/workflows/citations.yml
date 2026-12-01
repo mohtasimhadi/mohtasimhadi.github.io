@@ -1,4 +1,4 @@
-name: Update citation counts
+name: Update citations and GitHub stats
 
 on:
   schedule:
@@ -26,18 +26,23 @@ jobs:
       - name: Fetch citation counts from OpenAlex
         run: ruby .github/scripts/update_citations.rb
 
-      - name: Commit if counts changed
+      - name: Fetch repository stats from GitHub
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: ruby .github/scripts/update_github.rb
+
+      - name: Commit if anything changed
         id: commit
         run: |
-          if git diff --quiet -- _data/citations.json; then
-            echo "No citation changes."
+          if git diff --quiet -- _data/citations.json _data/github.json; then
+            echo "No changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _data/citations.json
-          git commit -m "Update citation counts"
+          git add _data/citations.json _data/github.json
+          git commit -m "Update citation counts and GitHub stats"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

@@ -1,0 +1,22 @@
+{%- assign r = include.r -%}
+{%- assign key = r.repo | downcase -%}
+{%- assign gh = site.data.github.repos[key] -%}
+<article class="repo{% if include.big %} repo--big{% endif %}" data-reveal>
+  <header class="repo-head">
+    <h3><a href="https://github.com/{{ r.repo }}">{{ r.name }}</a></h3>
+    <span class="repo-path mono-sm">{{ r.repo }}</span>
+  </header>
+  <p>{{ r.blurb }}</p>
+  {% if r.tags %}<ul class="tags">{% for t in r.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+  <footer class="repo-foot">
+    {% if gh.language %}<span class="repo-lang"><i aria-hidden="true"></i>{{ gh.language }}</span>{% endif %}
+    {% if gh.stars and gh.stars > 0 %}<span class="repo-stat" title="GitHub stars">{% include icon.html name="star" %} {{ gh.stars }}</span>{% endif %}
+    {% if gh.forks and gh.forks > 0 %}<span class="repo-stat" title="Forks">{% include icon.html name="fork" %} {{ gh.forks }}</span>{% endif %}
+    {% if r.role %}<span class="repo-role mono-sm">{{ r.role }}</span>{% endif %}
+    <span class="repo-links">
+      <a class="link-chip" href="https://github.com/{{ r.repo }}">{% include icon.html name="github" %} Code</a>
+      {% if r.project %}<a class="link-chip link-chip--internal" href="{{ r.project | relative_url }}">Project {% include icon.html name="arrow" %}</a>{% endif %}
+      {% for l in r.links %}{% assign l0 = l.url | slice: 0 %}<a class="link-chip{% if l0 == '/' %} link-chip--internal{% endif %}" href="{% if l0 == '/' %}{{ l.url | relative_url }}{% else %}{{ l.url }}{% endif %}">{{ l.label }} {% if l0 == '/' %}{% include icon.html name="arrow" %}{% else %}{% include icon.html name="external" %}{% endif %}</a>{% endfor %}
+    </span>
+  </footer>
+</article>

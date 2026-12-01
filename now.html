@@ -1,0 +1,16 @@
+---
+layout: page
+title: Now
+permalink: /now/
+lede: What I'm focused on at the moment. This is a <a href="https://nownownow.com/about">now page</a>.
+---
+{% assign now = site.data.now %}
+<p class="now-stamp mono-sm">{% include icon.html name="clock" %} Updated {{ now.updated | date: "%B %-d, %Y" }}{% if now.location %} · {% include icon.html name="pin" %} {{ now.location }}{% endif %}</p>
+<div class="now">
+  {% for s in now.sections %}
+  <section class="now-block" data-reveal>
+    <h2>{{ s.title }}</h2>
+    <ul>{% for i in s.items %}<li>{{ i | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ul>
+  </section>
+  {% endfor %}
+</div>

@@ -28,6 +28,7 @@ journal:
     details: "102796"
     year: 2026
     doi: 10.1016/j.atech.2026.102796
+    project: /research/blueberry-3dgs/
     oa: true
     selected: true
     bibtex: |
@@ -47,6 +48,7 @@ journal:
     details: "15, 102727"
     year: 2026
     doi: 10.1016/j.atech.2026.102727
+    project: /research/nursery-navigation/
     badges: ["IF 7.1", "CiteScore 8.6"]
     oa: true
     pdf: https://www.sciencedirect.com/science/article/pii/S2772375526009512/pdf
@@ -68,6 +70,7 @@ journal:
     details: "51(4)"
     year: 2026
     doi: 10.1007/s42853-026-00322-2
+    project: /research/nursery-inventory/
     badges: ["IF 2.9", "CiteScore 1.6"]
     oa: true
     pdf: https://link.springer.com/content/pdf/10.1007/s42853-026-00322-2.pdf
@@ -89,6 +92,8 @@ journal:
     details: "255, 112307"
     year: 2026
     doi: 10.1016/j.compag.2026.112307
+    project: /research/kbtrack/
+    code: https://github.com/sse-auburn/KBTrack
     badges: ["IF 10.3", "CiteScore 17.3"]
     selected: true
     bibtex: |
@@ -109,6 +114,8 @@ journal:
     details: "252, 112105"
     year: 2026
     doi: 10.1016/j.compag.2026.112105
+    project: /research/xylemvision/
+    code: https://github.com/sse-auburn/XylemVision
     badges: ["IF 10.3", "CiteScore 17.3"]
     selected: true
     bibtex: |
@@ -130,6 +137,7 @@ conference:
     details: "pp. 13146–13163"
     year: 2026
     doi: 10.18653/2026.findings-emnlp.626
+    project: /research/south-asian-music/
     badges: ["CORE A*"]
     oa: true
     pdf: https://aclanthology.org/2026.findings-emnlp.626.pdf
@@ -151,6 +159,7 @@ conference:
     details: "pp. 1–6, IEEE"
     year: 2023
     doi: 10.1109/ICCIT60459.2023.10441417
+    project: /research/pest-recognition/
     bibtex: |
       @inproceedings{rafi2023pest,
         title     = {A Critical Analysis of Deep Learning Applications in Crop Pest Classification: Promising Pathways and Limitations},
@@ -179,6 +188,7 @@ review:
     year: 2026
     oa: true
     preprint: https://doi.org/10.5281/zenodo.24118920
+    project: /research/spotnesy/
     bibtex: |
       @misc{rafi2026peachspot,
         title     = {Estimating Foliar Bacterial Spot Severity in a Peach Orchard from Hyperspectral Imagery with Laboratory-Grounded Neurosymbolic Learning},

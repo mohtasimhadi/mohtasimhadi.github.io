@@ -1,0 +1,20 @@
+---
+layout: page
+title: Software
+permalink: /software/
+lede: Code from my research, released so others can use it, check it and build on it.
+---
+<section class="section">
+  <h2 class="section-title">Research software</h2>
+  <div class="repos repos--featured">
+    {% for r in site.data.software.featured %}{% include repo.html r=r big=true %}{% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Smaller things</h2>
+  <div class="repos">
+    {% for r in site.data.software.more %}{% include repo.html r=r %}{% endfor %}
+  </div>
+  <p class="muted mono-sm repo-note">Repository stats refresh weekly from the GitHub API{% if site.data.github.updated %} · last change {{ site.data.github.updated | date: "%b %-d, %Y" }}{% endif %}. More on <a href="https://github.com/mohtasimhadi">GitHub</a> and the lab's <a href="https://github.com/sse-auburn">sse-auburn</a> organization.</p>
+</section>

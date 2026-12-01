@@ -3,8 +3,13 @@ layout: page
 title: News
 permalink: /news/
 ---
-<ul class="news">
+<ol class="timeline-news">
   {% for n in site.data.news %}
     <li><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
   {% endfor %}
-</ul>
+</ol>
+
+<section class="section" id="press">
+  <h2 class="section-title">In the press</h2>
+  {% include press.html %}
+</section>

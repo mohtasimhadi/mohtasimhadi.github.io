@@ -16,7 +16,8 @@
         {% endfor %}
         <a href="{{ '/blog/feed.xml' | relative_url }}" aria-label="RSS feed" title="RSS feed">{% include icon.html name="rss" %}</a>
       </p>
-      <p class="muted mono-sm">v. II · built with Jekyll in Auburn, AL · updated {{ site.time | date: "%b %Y" }}</p>
+      <p class="footer-nav mono-sm"><a href="{{ '/now/' | relative_url }}">Now</a> · <a href="{{ '/news/' | relative_url }}">News</a> · <a href="{{ '/news/#press' | relative_url }}">Press</a> · <a href="{{ '/research/kbtrack/how-it-works/' | relative_url }}">How KBTrack works</a></p>
+      <p class="muted mono-sm">v. III · built with Jekyll in Auburn, AL · updated {{ site.time | date: "%b %Y" }}</p>
     </div>
   </div>
 </footer>

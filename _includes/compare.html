@@ -1,0 +1,17 @@
+{%- comment -%}
+  Before/after slider.
+  {% include compare.html before="/assets/img/a.jpg" after="/assets/img/b.jpg"
+     before_label="RGB" after_label="Model output" alt="..." caption="..." %}
+  Both images must have the same size and framing.
+{%- endcomment -%}
+<figure class="compare-fig">
+  <div class="compare" style="--pos: 50%">
+    <img class="compare-after" src="{{ include.after | relative_url }}" alt="{{ include.after_label }}: {{ include.alt }}" loading="lazy">
+    <div class="compare-before"><img src="{{ include.before | relative_url }}" alt="{{ include.before_label }}: {{ include.alt }}" loading="lazy"></div>
+    <span class="compare-tag compare-tag--before" aria-hidden="true">{{ include.before_label | default: "Before" }}</span>
+    <span class="compare-tag compare-tag--after" aria-hidden="true">{{ include.after_label | default: "After" }}</span>
+    <span class="compare-handle" aria-hidden="true"></span>
+    <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare {{ include.before_label | default: 'before' }} and {{ include.after_label | default: 'after' }}">
+  </div>
+  {% if include.caption %}<figcaption>{{ include.caption | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption>{% endif %}
+</figure>

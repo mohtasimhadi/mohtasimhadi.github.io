@@ -1,0 +1,15 @@
+{%- comment -%}
+  Interactive 3D Gaussian-splat viewer (self-hosted gsplat.js, MIT).
+  {% include splat.html src="/assets/splats/bush.splat" caption="..." %}
+  Accepts .splat or .ply. Loads only when scrolled into view, and only on pages that use it.
+{%- endcomment -%}
+<figure class="splat-fig">
+  <div class="splat"{% if include.autoload %} data-autoload{% endif %} data-splat-src="{{ include.src | relative_url }}" data-gsplat="{{ '/assets/vendor/gsplat/gsplat-1.2.9.es.js' | relative_url }}">
+    <canvas class="splat-canvas" aria-label="Interactive 3D reconstruction. Drag to rotate, scroll or pinch to zoom."></canvas>
+    <button class="splat-start btn" type="button">{% include icon.html name="cube" %} Load 3D view</button>
+    <p class="splat-status mono-sm" aria-live="polite"></p>
+    <span class="splat-help mono-sm" aria-hidden="true">drag to rotate · scroll to zoom</span>
+  </div>
+  {% if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
+</figure>
+<script type="module" src="{{ '/assets/js/splat.js' | relative_url }}"></script>

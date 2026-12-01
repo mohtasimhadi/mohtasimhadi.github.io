@@ -1,0 +1,87 @@
+---
+layout: default
+title: How KBTrack counts plants
+permalink: /research/kbtrack/how-it-works/
+description: An interactive, step-by-step explainer of how KBTrack detects, tracks and counts nursery plants without double counting.
+scripts:
+  - /assets/js/explainer.js
+---
+<article class="explainer">
+  <a class="back-link" href="{{ '/research/kbtrack/' | relative_url }}">{% include icon.html name="back" %} KBTrack</a>
+  <header class="page-header">
+    <p class="eyebrow">Interactive explainer</p>
+    <h1>How KBTrack counts plants</h1>
+    <p class="lede">Counting plants in a video is easy until they start hiding behind each other. Step through a toy version of the pipeline, watch where an ordinary tracker counts the same plant twice, and see how KBTrack fixes it.</p>
+  </header>
+
+  <div class="xp" data-xp>
+    <div class="xp-steps" role="tablist" aria-label="Steps">
+      <button class="xp-tab" role="tab" id="xp-tab-1" aria-controls="xp-panel-1" aria-selected="true"><b>1</b> Detect</button>
+      <button class="xp-tab" role="tab" id="xp-tab-2" aria-controls="xp-panel-2" aria-selected="false" tabindex="-1"><b>2</b> Follow</button>
+      <button class="xp-tab" role="tab" id="xp-tab-3" aria-controls="xp-panel-3" aria-selected="false" tabindex="-1"><b>3</b> Merge</button>
+      <button class="xp-tab" role="tab" id="xp-tab-4" aria-controls="xp-panel-4" aria-selected="false" tabindex="-1"><b>4</b> Vanish</button>
+      <button class="xp-tab" role="tab" id="xp-tab-5" aria-controls="xp-panel-5" aria-selected="false" tabindex="-1"><b>5</b> Count</button>
+    </div>
+
+    <div class="xp-body">
+      <div class="xp-text">
+        <section class="xp-panel" role="tabpanel" id="xp-panel-1" aria-labelledby="xp-tab-1">
+          <h2>Find every plant, in every frame</h2>
+          <p>A camera on a ground robot films the bed from above. In each frame, the detector draws a box (and a mask) around every plant and gives it a <strong>confidence</strong> score.</p>
+          <p>KBTrack uses an <strong>ensemble of two YOLOv11 segmentation models</strong>, one trained with CutMix augmentation and one with cross-species transfer learning, and fuses their predictions.</p>
+          <p>Plants cut off at the edge of the frame get <span class="xp-key xp-key--low">low confidence</span>. They are not thrown away.</p>
+          <p class="xp-q">But a box in one frame doesn't know which box it was in the last frame. That's the next step.</p>
+          <button class="btn xp-next" type="button" data-next>Next: follow them {% include icon.html name="arrow" %}</button>
+        </section>
+        <section class="xp-panel" role="tabpanel" id="xp-panel-2" aria-labelledby="xp-tab-2" hidden>
+          <h2>Follow each plant across frames</h2>
+          <p>A tracker links detections over time, giving each plant a <strong>track ID</strong>. For every track, a <strong>Kalman filter</strong> predicts where the plant should be next (the dotted arrows).</p>
+          <p>Predictions are matched to new detections with the Hungarian algorithm, in two passes as in ByteTrack: <strong>confident detections first</strong> (above 0.6), then <strong>low-confidence ones</strong> (down to 0.1) get a second chance. That keeps plants at the frame edge on the same ID.</p>
+          <p>The faint dots are each plant's path through the image. The timeline below shows each ID's life.</p>
+          <button class="btn xp-next" type="button" data-next>Next: when it breaks {% include icon.html name="arrow" %}</button>
+        </section>
+        <section class="xp-panel" role="tabpanel" id="xp-panel-3" aria-labelledby="xp-tab-3" hidden>
+          <h2>Two canopies merge into one</h2>
+          <p>Dense azaleas touch. For 40 frames the detector sees plants 4 and 5 as <strong>one big plant</strong>. A plain tracker gives the merged mask one ID, while the other plant's track goes "lost". After 30 lost frames, it is deleted.</p>
+          <p>When the plants separate, the second one gets a <strong>brand-new ID</strong>. One plant, counted twice.</p>
+          <p><strong>KBTrack's Occlusion Detection Module (ODM)</strong> watches each track's mask area. If it jumps far above its own history (more than μ + 2σ), the track is flagged as a merge. When the merge ends, new tracks that appear nearby within 10 frames are linked back to the identities they had before.</p>
+          <p class="xp-try">Try it: switch between the two trackers above the timeline.</p>
+          <button class="btn xp-next" type="button" data-next>Next: vanishing plants {% include icon.html name="arrow" %}</button>
+        </section>
+        <section class="xp-panel" role="tabpanel" id="xp-panel-4" aria-labelledby="xp-tab-4" hidden>
+          <h2>A plant vanishes, then comes back</h2>
+          <p>Glare washes out plant 7 for 40 frames, just as the robot slows down. The Kalman filter keeps predicting at the old speed, so its dashed box runs <strong>ahead of the real plant</strong>. When the plant reappears, nothing matches it, and it gets a new ID.</p>
+          <p><strong>KBTrack's Identity Switch Detection Module (IDSDM)</strong> keeps a rolling queue of the last 60 frames. An ID that only appears in the <em>old</em> part of the queue is <em>lost</em>, and one that only appears in the <em>recent</em> part is <em>new</em>. Pairs like that are re-matched, and the new ID is folded back into the old one.</p>
+          <button class="btn xp-next" type="button" data-next>Next: the count {% include icon.html name="arrow" %}</button>
+        </section>
+        <section class="xp-panel" role="tabpanel" id="xp-panel-5" aria-labelledby="xp-tab-5" hidden>
+          <h2>Count unique IDs</h2>
+          <p>The plant count is simply the number of <strong>unique, confirmed track IDs</strong>. Every identity switch adds a phantom plant. In this toy bed, a plain tracker reports <strong>11</strong> plants. KBTrack, after its corrections, reports <strong>9</strong>, the true number.</p>
+          <p>On real nursery video (35 test beds), KBTrack reached about <strong>98.7% counting accuracy</strong> and cut identity switches by 53% compared with the worst-performing baseline.</p>
+          <p><a href="{{ '/research/kbtrack/' | relative_url }}">Read more about KBTrack</a>, or play the whole video again.</p>
+        </section>
+      </div>
+
+      <div class="xp-stage">
+        <canvas class="xp-canvas" role="img" aria-label="Animated toy scene: nine plants pass under a camera; boxes, track IDs and a timeline show how each tracker assigns identities."></canvas>
+        <div class="xp-controls">
+          <button class="xp-play icon-btn" type="button" aria-label="Play"><span class="i-play">{% include icon.html name="play" %}</span><span class="i-pause">{% include icon.html name="pause" %}</span></button>
+          <input class="xp-range" type="range" min="0" max="279" value="0" aria-label="Video frame">
+          <output class="xp-frame mono-sm">frame 000</output>
+        </div>
+        <div class="xp-mode" role="group" aria-label="Tracker" hidden>
+          <span class="mono-sm">tracker</span>
+          <button type="button" data-mode="naive" aria-pressed="true">ByteTrack only</button>
+          <button type="button" data-mode="kb" aria-pressed="false">KBTrack</button>
+        </div>
+        <dl class="xp-counts" aria-live="polite">
+          <div><dt>True plants</dt><dd data-count-truth>0</dd></div>
+          <div class="xp-count-naive"><dt>ByteTrack only</dt><dd data-count-naive>0</dd></div>
+          <div class="xp-count-kb"><dt>KBTrack</dt><dd data-count-kb>0</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <p class="xp-note">This is a simplified re-enactment, not model output. The nine plants, the merge and the glare are scripted to show what each module does. The thresholds (0.6 and 0.1 confidence, a 30-frame track memory, a 60-frame IDSDM window, μ + 2σ for merges) are the defaults in the <a href="https://github.com/sse-auburn/KBTrack">KBTrack code</a>. For the real method and results, read the <a href="https://doi.org/10.1016/j.compag.2026.112307">paper</a>.</p>
+</article>

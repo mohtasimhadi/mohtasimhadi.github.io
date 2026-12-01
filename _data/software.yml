@@ -1,0 +1,56 @@
+# Software & code shown on /software/.
+# `repo` is "owner/name" on GitHub. Stars, forks, language and "last updated" are
+# refreshed weekly from the GitHub API into _data/github.json (see .github/scripts/update_github.rb).
+# Optional: links [{label, url}], project (internal page), role.
+
+featured:
+  - name: KBTrack
+    repo: sse-auburn/KBTrack
+    blurb: >-
+      Plant tracking and counting for ornamental nurseries. A YOLOv11 segmentation ensemble
+      feeds a ByteTrack-based tracker with identity-switch and occlusion correction.
+      Includes CutMix dataset tools, ensemble training and evaluation scripts.
+    role: Lead author
+    tags: [PyTorch, Ultralytics, Multi-object tracking]
+    project: /research/kbtrack/
+    links:
+      - label: How it works
+        url: /research/kbtrack/how-it-works/
+  - name: XylemVision
+    repo: sse-auburn/XylemVision
+    blurb: >-
+      A web app for root anatomy. Upload a microscope cross-section and get xylem vessels,
+      vascular bundles and root area detected (YOLO + SAM) and measured in µm, with an
+      interactive correction canvas and Excel export. Docker builds for GPU and CPU.
+    role: Co-author
+    tags: [Django, SAM, Docker]
+    project: /research/xylemvision/
+    links:
+      - label: Live app
+        url: https://xylemvision.eng.auburn.edu/
+  - name: Vision-based navigation
+    repo: mohtasimhadi/vision-based-navigation-system
+    blurb: >-
+      A ROS 2 navigation stack that steers a Husky-style robot through crop rows using only
+      a camera. It finds row boundaries and obstacles with edge-based vision and drives
+      through the widest gap. Includes a procedural Gazebo world generator with lighting,
+      fog and obstacles.
+    tags: [ROS 2, Gazebo, OpenCV]
+
+more:
+  - name: Pest recognition (B.Sc. thesis)
+    repo: mohtasimhadi/An-Efficient-Deep-Learning-Based-Approach-for-Recognizing-Agricultural-Pests-in-the-Wild
+    blurb: Thesis source and PDF on recognizing agricultural pests in the wild (IP102).
+    project: /research/pest-recognition/
+  - name: Panoramic image stitching
+    repo: mohtasimhadi/image-stitching
+    blurb: Frame extraction and feature-based panorama stitching for OAK-D Pro video.
+    links:
+      - label: LoFTR variant
+        url: https://github.com/mohtasimhadi/LoFTR-based-image-stitching
+  - name: ResNet exploration
+    repo: mohtasimhadi/resnet_exploration
+    blurb: Course project for COMP 6130 Data Mining at Auburn (Summer 2024).
+  - name: This website
+    repo: mohtasimhadi/mohtasimhadi.github.io
+    blurb: Plain Jekyll, a little canvas, self-hosted fonts and no trackers.

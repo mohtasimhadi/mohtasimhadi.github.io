@@ -15,6 +15,9 @@ Almost everything lives in YAML files under `_data/`, so you rarely need to touc
 | Research themes & project cards | `_data/projects.yml` |
 | Education, experience, talks, awards, service | `_data/cv.yml` |
 | Books (Writing page) | `_data/books.yml` |
+| Software page (repos) | `_data/software.yml` |
+| Now page | `_data/now.yml` |
+| Press & lab news stories | `_data/press.yml` |
 | Top navigation | `_data/nav.yml` |
 | CV PDF | replace `assets/files/CV_Mohtasim_Hadi_Rafi.pdf` |
 
@@ -29,15 +32,51 @@ Almost everything lives in YAML files under `_data/`, so you rarely need to touc
   `image: /assets/img/projects/name.jpg` to the project in `projects.yml`.
 - **Book covers:** add the cover to `assets/img/books/` and reference its file name with `cover:`.
 - **Publication links:** besides `doi`, a publication can have `preprint`, `pdf`, `code` and `project` URLs.
+  A `project:` that starts with `/` (e.g. `/research/kbtrack/`) becomes a "Project page" link.
 
-## Citation counts (automatic)
+## Project pages
+
+Each file in `_projects/` becomes a page at `/research/<file-name>/`. Front matter:
+
+- `project:` the `name` of the matching card in `_data/projects.yml` (pulls in the image, tags, venue and links)
+- `title`, `lede`, `order` (position in previous/next navigation)
+- `pub_title:` exact title of a publication in `publications.yml` (shows it with citations and BibTeX)
+- `facts:` list of `{value, label}` stat tiles
+- `extra_links:` list of `{label, url, internal}`
+
+The body is Markdown. Two extras can go anywhere in it:
+
+- **Before/after slider:** `{% include compare.html before="/assets/img/a.jpg" after="/assets/img/b.jpg" before_label="RGB" after_label="Mask" alt="..." caption="..." %}`.
+  Both images need the same size and framing.
+- **Interactive 3D (Gaussian splats):** put a `.splat` or `.ply` file in `assets/splats/` and set
+  `splat: /assets/splats/name.splat` in the page's front matter (the blueberry page is already wired for it),
+  or use `{% include splat.html src="..." caption="..." %}`. The viewer is gsplat.js, self-hosted in
+  `assets/vendor/gsplat/` and loaded only when a visitor clicks "Load 3D view". Keep files under ~30 MB.
+
+The interactive KBTrack explainer is `research/kbtrack-how-it-works.html` + `assets/js/explainer.js`
+(a scripted toy scene; link to a step with `#step-3`).
+
+## Little extras
+
+- The home hero follows the theme: a sunlit field in light mode, fireflies in dark mode. Visitors can click
+  plants to tag them, pause, or change the speed.
+- It snows on the hero in December (add `?snow` to the URL to preview).
+- The Konami code (↑ ↑ ↓ ↓ ← → ← → B A) makes the plants bloom and drops petals on any page.
+  The browser console has a hello message that hints at it.
+- Pages cross-fade into each other in browsers that support view transitions.
+- Fonts are self-hosted in `assets/fonts/` (`assets/css/fonts.css`), so no requests go to Google.
+
+## Citation counts & GitHub stats (automatic)
 
 `.github/workflows/citations.yml` runs every Monday. It calls `.github/scripts/update_citations.rb`,
 which looks up each publication's DOI on [OpenAlex](https://openalex.org) and writes `_data/citations.json`.
 It commits only when a number changes. The author totals use `openalex_author` in `_config.yml`.
-You can run it by hand from the repository's **Actions** tab ("Update citation counts" → *Run workflow*)
+You can run it by hand from the repository's **Actions** tab ("Update citations and GitHub stats" → *Run workflow*)
 or locally with `ruby .github/scripts/update_citations.rb`. OpenAlex counts are usually somewhat lower
 than Google Scholar's.
+
+The same workflow runs `.github/scripts/update_github.rb`, which refreshes stars, forks and language for
+every repo in `_data/software.yml` into `_data/github.json`. Stars and forks show only once they are above zero.
 
 ## Search engines & link previews
 

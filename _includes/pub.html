@@ -15,7 +15,7 @@
     {% if p.doi %}<a class="link-chip" href="https://doi.org/{{ p.doi }}">DOI {% include icon.html name="external" %}</a>{% endif %}
     {% if p.preprint %}<a class="link-chip" href="{{ p.preprint }}">Preprint {% include icon.html name="external" %}</a>{% endif %}
     {% if p.code %}<a class="link-chip" href="{{ p.code }}">Code {% include icon.html name="external" %}</a>{% endif %}
-    {% if p.project %}<a class="link-chip" href="{{ p.project }}">Project {% include icon.html name="external" %}</a>{% endif %}
+    {% if p.project %}{% assign p0 = p.project | slice: 0 %}{% if p0 == "/" %}<a class="link-chip link-chip--internal" href="{{ p.project | relative_url }}">Project page {% include icon.html name="arrow" %}</a>{% else %}<a class="link-chip" href="{{ p.project }}">Project {% include icon.html name="external" %}</a>{% endif %}{% endif %}
     {% if p.slides %}<a class="link-chip" href="{{ p.slides }}">Slides {% include icon.html name="external" %}</a>{% endif %}
     {% if p.bibtex %}<button type="button" class="link-chip bib-toggle" aria-expanded="false">BibTeX</button>{% endif %}
   </div>

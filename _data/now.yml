@@ -1,0 +1,16 @@
+# The /now page (https://nownownow.com/about). Update it whenever life changes.
+updated: 2026-11-30
+location: Auburn, Alabama
+sections:
+  - title: Research
+    items:
+      - "Starting my **Ph.D.** in Biosystems Engineering at Auburn, supported by the Charles E. Gavin Fellowship."
+      - "Sharing [**SpotNeSy**](/research/spotnesy/), our new preprint on estimating bacterial spot severity in peach orchards from hyperspectral imagery."
+      - "Waiting on reviews for **multi-view diffusion fusion** (3D canopy volume of densely packed azaleas) and **ONurMOT** (camera-motion-aware plant tracking)."
+      - "Working on a **label-free** follow-up to our nursery inventory work."
+  - title: Building
+    items:
+      - "This website, including an [interactive explainer](/research/kbtrack/how-it-works/) of how KBTrack counts plants."
+  - title: Writing
+    items:
+      - "Bangla fiction and translation, whenever the Ph.D. leaves room. See the [shelf](/writing/)."

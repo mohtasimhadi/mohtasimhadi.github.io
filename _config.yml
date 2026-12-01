@@ -35,11 +35,21 @@ social:
 # webmaster_verifications:
 #   google: PASTE_TOKEN_HERE
 
+collections:
+  projects:
+    output: true
+    permalink: /research/:name/
+
 defaults:
   - scope:
       path: ""
     values:
       image: /assets/img/social-card.jpg
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
   - scope:
       path: ""
       type: posts

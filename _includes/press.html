@@ -1,0 +1,9 @@
+<ul class="press">
+  {% assign items = site.data.press %}{% if include.limit %}{% assign items = site.data.press | slice: 0, include.limit %}{% endif %}
+  {% for p in items %}
+  <li class="press-item{% if p.featured %} press-item--featured{% endif %}">
+    <span class="press-outlet mono-sm">{{ p.outlet }} · {{ p.date | date: "%b %Y" }}</span>
+    <a href="{{ p.url }}">{{ p.title }}</a>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,47 @@
+{
+  "repos": {
+    "sse-auburn/kbtrack": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "url": "https://github.com/sse-auburn/KBTrack"
+    },
+    "sse-auburn/xylemvision": {
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "url": "https://github.com/sse-auburn/XylemVision"
+    },
+    "mohtasimhadi/vision-based-navigation-system": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "url": "https://github.com/mohtasimhadi/vision-based-navigation-system"
+    },
+    "mohtasimhadi/an-efficient-deep-learning-based-approach-for-recognizing-agricultural-pests-in-the-wild": {
+      "stars": 0,
+      "forks": 0,
+      "language": "TeX",
+      "url": "https://github.com/mohtasimhadi/An-Efficient-Deep-Learning-Based-Approach-for-Recognizing-Agricultural-Pests-in-the-Wild"
+    },
+    "mohtasimhadi/image-stitching": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "url": "https://github.com/mohtasimhadi/image-stitching"
+    },
+    "mohtasimhadi/resnet_exploration": {
+      "stars": 0,
+      "forks": 0,
+      "language": "Python",
+      "url": "https://github.com/mohtasimhadi/resnet_exploration"
+    },
+    "mohtasimhadi/mohtasimhadi.github.io": {
+      "stars": 0,
+      "forks": 0,
+      "language": "HTML",
+      "url": "https://github.com/mohtasimhadi/mohtasimhadi.github.io"
+    }
+  },
+  "updated": "2026-12-01"
+}

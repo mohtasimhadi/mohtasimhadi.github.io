@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{%- assign pr = nil -%}{%- assign theme_name = nil -%}
+{%- for th in site.data.projects -%}{%- for x in th.projects -%}{%- if x.name == page.project -%}{%- assign pr = x -%}{%- assign theme_name = th.theme -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign hit = nil -%}
+{%- if page.pub_title -%}{%- for s in site.data.publications.sections -%}{%- assign h = site.data.publications[s.key] | where: "title", page.pub_title | first -%}{%- if h -%}{%- assign hit = h -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+<article class="project">
+  <a class="back-link" href="{{ '/research/' | relative_url }}">{% include icon.html name="back" %} All research</a>
+  <header class="project-head">
+    {% if theme_name %}<p class="eyebrow">{{ theme_name }}</p>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+    <div class="project-meta">
+      {% if pr.venue %}<span class="card-venue">{{ pr.venue }}</span>{% endif %}
+      {% for l in pr.links %}<a class="link-chip" href="{{ l.url }}">{{ l.label }} {% include icon.html name="external" %}</a>{% endfor %}
+      {% for l in page.extra_links %}<a class="link-chip{% if l.internal %} link-chip--internal{% endif %}" href="{% if l.internal %}{{ l.url | relative_url }}{% else %}{{ l.url }}{% endif %}">{{ l.label }} {% if l.internal %}{% include icon.html name="arrow" %}{% else %}{% include icon.html name="external" %}{% endif %}</a>{% endfor %}
+    </div>
+    {% if pr.tags %}<ul class="tags">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+  </header>
+
+  {% if page.facts %}
+  <dl class="facts">
+    {% for f in page.facts %}<div class="fact" data-reveal><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+  </dl>
+  {% endif %}
+
+  {% if pr.image and page.hide_image != true %}
+  <figure class="project-figure{% if pr.image_fit == 'contain' %} project-figure--contain{% endif %}">
+    <img src="{{ pr.image | relative_url }}" alt="{{ pr.image_credit | default: page.title }}">
+    {% if pr.image_credit %}<figcaption>{{ pr.image_credit }}</figcaption>{% endif %}
+  </figure>
+  {% endif %}
+
+  <div class="prose project-body">
+    {{ content }}
+  </div>
+
+  {% if hit %}
+  <section class="section">
+    <h2 class="section-title">The paper</h2>
+    <ol class="pubs">{% include pub.html pub=hit %}</ol>
+  </section>
+  {% endif %}
+
+  {%- assign docs = site.projects | sort: "order" -%}
+  {%- for d in docs -%}{%- if d.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+  {%- assign prev_i = idx | minus: 1 -%}{%- assign next_i = idx | plus: 1 -%}
+  <nav class="post-nav project-nav" aria-label="More projects">
+    {% if prev_i >= 0 %}{% assign pd = docs[prev_i] %}<a class="prev" href="{{ pd.url | relative_url }}"><span class="mono-sm">← Previous</span>{{ pd.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next_i < docs.size %}{% assign nd = docs[next_i] %}<a class="next" href="{{ nd.url | relative_url }}"><span class="mono-sm">Next →</span>{{ nd.title }}</a>{% endif %}
+  </nav>
+</article>
