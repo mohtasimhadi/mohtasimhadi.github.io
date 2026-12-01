@@ -1,0 +1,18 @@
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
+    <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span class="when-closed">{% include icon.html name="menu" %}</span>
+      <span class="when-open">{% include icon.html name="close" %}</span>
+    </button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      {% for item in site.data.nav %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+      <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
+        <span class="when-light">{% include icon.html name="moon" %}</span>
+        <span class="when-dark">{% include icon.html name="sun" %}</span>
+      </button>
+    </nav>
+  </div>
+</header>

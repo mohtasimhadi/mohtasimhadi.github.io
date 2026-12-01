@@ -1,0 +1,28 @@
+title: Mohtasim Hadi Rafi
+description: >-
+  Ph.D. student in Biosystems Engineering at Auburn University building computer
+  vision and machine learning systems for agriculture.
+url: "https://mohtasimhadi.github.io"
+baseurl: ""
+lang: en
+
+author:
+  name: Mohtasim Hadi Rafi
+
+# How your name appears in author lists — it gets bolded everywhere.
+author_mark: "Rafi, M. H."
+
+# Path to the downloadable CV.
+cv_pdf: /assets/files/CV_Mohtasim_Hadi_Rafi.pdf
+
+markdown: kramdown
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

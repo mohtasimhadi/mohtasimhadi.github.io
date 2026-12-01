@@ -1,0 +1,31 @@
+---
+layout: page
+title: Writing
+permalink: /writing/
+lede: Away from research, I write fiction in Bangla and translate books I love, from Jim Butcher's Dresden Files to Heinrich Harrer's Seven Years in Tibet.
+---
+<p class="section-blurb"><a class="link-chip" href="https://www.goodreads.com/author/show/17736617.Mohtasim_Hadi">{% include icon.html name="book" %} Goodreads author page {% include icon.html name="external" %}</a></p>
+
+{% assign books = site.data.books %}
+{% for s in books.sections %}
+  {% assign items = books[s.key] %}
+  {% if items.size > 0 %}
+  <section class="section">
+    <h2 class="section-title">{{ s.title }}</h2>
+    {% if s.blurb %}<p class="section-blurb">{{ s.blurb }}</p>{% endif %}
+    <ul class="books">
+      {% for b in items %}
+      <li class="book">
+        {% if b.goodreads %}<a class="book-link" href="{{ b.goodreads }}">{% else %}<div class="book-link">{% endif %}
+          <div class="book-cover"><img src="{{ '/assets/img/books/' | append: b.cover | relative_url }}" alt="Cover of {{ b.title_en }}" loading="lazy"></div>
+          <p class="book-title" lang="bn">{{ b.title }}</p>
+          <p class="book-en">{{ b.title_en }}</p>
+          {% if b.credit %}<p class="book-credit">{{ b.credit }}</p>{% endif %}
+          {% if b.note %}<p class="book-note">{{ b.note }}</p>{% endif %}
+        {% if b.goodreads %}</a>{% else %}</div>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+{% endfor %}

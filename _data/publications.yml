@@ -1,0 +1,95 @@
+# Publications, grouped by section. Order within each section is the display order.
+#
+# Fields (all optional except title/authors):
+#   title, authors, venue, details (volume/pages), year, doi,
+#   badges: [list of short strings], selected: true (shows on the home page),
+#   preprint / pdf / code / project: URLs that become link buttons.
+
+sections:
+  - key: journal
+    title: Journal Articles
+  - key: conference
+    title: Conference Proceedings
+  - key: review
+    title: Under Review
+  - key: preparation
+    title: In Preparation
+
+journal:
+  - title: "Pose-Guided Multi-Camera 3D Gaussian Splatting for Blueberry Height and Canopy Volume Estimation"
+    authors: "Maruf, M. M., Rafi, M. H., Ahmad, F., Rahman, M. H., Ru, S., & Rehman, T. U."
+    venue: Smart Agricultural Systems
+    year: 2026
+    doi: 10.1016/j.atech.2026.102796
+    selected: true
+
+  - title: "Autonomous Robotic Navigation in Ornamental Crop Production Using Vision and Sensor Fusion"
+    authors: "Ahmed, F., Syed, H., Rafi, M. H., Pickens, J., Bao, Y., & Rehman, T. U."
+    venue: Smart Agricultural Systems
+    details: "15, 102727"
+    year: 2026
+    doi: 10.1016/j.atech.2026.102727
+    badges: ["IF 7.1", "CiteScore 8.6"]
+
+  - title: "Automated Inventory Management and Quality Assessment of Ornamental Nursery Crops Using End-to-End Deep Learning"
+    authors: "Syed, H. H., Ahmed, F., Rahman, M. H., Rafi, M. H., Pickens, J., & Rehman, T. U."
+    venue: Journal of Biosystems Engineering
+    year: 2026
+    doi: 10.1007/s42853-026-00322-2
+    badges: ["IF 2.9", "CiteScore 1.6"]
+
+  - title: "KBTrack: Cloud-Enabled Temporal Identity Inference for Accurate Counting in Ornamental Plant Inventory Management"
+    authors: "Rafi, M. H., Ahmed, F., Syed, H., Pickens, J., & Rehman, T. U."
+    venue: Computers and Electronics in Agriculture
+    details: "255, 112307"
+    year: 2026
+    doi: 10.1016/j.compag.2026.112307
+    badges: ["IF 10.3", "CiteScore 17.3"]
+    selected: true
+
+  - title: "XylemVision: A Knowledge-Distilled Deep Learning Framework for High-Throughput Quantification of Root Anatomy in Peanut"
+    authors: "Rahman, M. H., Hanif, S., Rafi, M. H., Sanz-Saez, A., & Rehman, T. U."
+    venue: Computers and Electronics in Agriculture
+    details: "252, 112105"
+    year: 2026
+    doi: 10.1016/j.compag.2026.112105
+    badges: ["IF 10.3", "CiteScore 17.3"]
+    selected: true
+
+conference:
+  - title: "Exploring LLMs for South Asian Music Understanding and Generation"
+    authors: "Kader, F. B., Rafi, M. H., Sazzad, S. W., & Karmaker, S."
+    venue: "Findings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)"
+    year: 2026
+    doi: 10.18653/2026.findings-emnlp.626
+    badges: ["CORE A*"]
+    selected: true
+
+  - title: "A Critical Analysis of Deep Learning Applications in Crop Pest Classification: Promising Pathways and Limitations"
+    authors: "Rafi, M. H., Mahjabin, M. R., Rahman, M. S., Kabir, M. H., & Ahmed, S."
+    venue: "26th International Conference on Computer and Information Technology (ICCIT)"
+    details: "pp. 1–6, IEEE"
+    year: 2023
+    doi: 10.1109/ICCIT60459.2023.10441417
+
+review:
+  - title: "Multi-View Diffusion Fusion for 3D Canopy Volume Estimation of Densely Packed Ornamental Plants"
+    authors: "Rafi, M. H., Rahman, M. H., Ahmed, F., Syed, H. H., Waseem, M., Maruf, M. M., & Rehman, T. U."
+    venue: Engineering Applications of Artificial Intelligence
+    year: 2026
+
+  - title: "ONurMOT: Robust Camera Motion Aware Plant Tracking and Counting in Ornamental Nursery Inventory Management"
+    authors: "Rafi, M. H. & Rehman, T. U."
+    venue: "23rd International Conference on Automation Science and Engineering (CASE)"
+    year: 2026
+
+  - title: "Estimating Foliar Bacterial Spot Severity in a Peach Orchard from Hyperspectral Imagery with Laboratory-Grounded Neurosymbolic Learning"
+    authors: "Rafi, M. H., Rahman, M. H., Syed, H. H., & Rehman, T. U."
+    venue: Preprint
+    year: 2026
+    preprint: https://doi.org/10.5281/zenodo.24118920
+
+preparation:
+  - title: "A Label-Free Deep Learning Approach for Ornamental Nursery Inventory Management"
+    authors: "Syed, H., Ahmed, F., Rafi, M. H., Pickens, J., & Rehman, T. U."
+    year: 2026

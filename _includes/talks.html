@@ -1,0 +1,9 @@
+{% assign pres = site.data.cv.presentations %}
+<h3 class="subhead">Oral</h3>
+<ol class="pubs">
+  {% for t in pres.oral %}{% include talk.html t=t %}{% endfor %}
+</ol>
+<h3 class="subhead">Poster</h3>
+<ol class="pubs">
+  {% for t in pres.poster %}{% include talk.html t=t %}{% endfor %}
+</ol>

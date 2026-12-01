@@ -1,0 +1,93 @@
+---
+layout: page
+title: Curriculum Vitae
+permalink: /cv/
+---
+{% assign cv = site.data.cv %}
+<div class="cv-actions">
+  <a class="btn btn-primary" href="{{ site.cv_pdf | relative_url }}">{% include icon.html name="download" %} Download PDF</a>
+  <a class="btn btn-ghost" href="mailto:{{ site.data.profile.email }}">{% include icon.html name="mail" %} {{ site.data.profile.email }}</a>
+</div>
+
+<section class="section">
+  <h2 class="section-title">Education</h2>
+  <ul class="timeline">
+    {% for e in cv.education %}
+    <li class="tl-item">
+      {% if e.logo %}<img class="tl-logo" src="{{ e.logo | relative_url }}" alt="" width="44" height="44" loading="lazy">{% endif %}
+      <div class="tl-body">
+        <div class="tl-row"><h3>{{ e.degree }}</h3><span class="tl-date">{{ e.dates }}</span></div>
+        <div class="tl-row tl-sub"><span>{{ e.institution }}</span><span>{{ e.location }}</span></div>
+        {% if e.thesis %}<p class="tl-note">Thesis: <em>{{ e.thesis }}</em></p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Experience</h2>
+  <ul class="timeline">
+    {% for e in cv.experience %}
+    <li class="tl-item">
+      {% if e.logo %}<img class="tl-logo" src="{{ e.logo | relative_url }}" alt="" width="44" height="44" loading="lazy">{% endif %}
+      <div class="tl-body">
+        <div class="tl-row"><h3>{{ e.role }}</h3><span class="tl-date">{{ e.dates }}</span></div>
+        <div class="tl-row tl-sub"><span>{{ e.org }}</span><span>{{ e.location }}</span></div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Publications</h2>
+  {% assign pubs = site.data.publications %}
+  {% for s in pubs.sections %}
+    {% assign items = pubs[s.key] %}
+    {% if items.size > 0 %}
+    <h3 class="subhead">{{ s.title }}</h3>
+    <ol class="pubs pubs--compact">{% for p in items %}{% include pub.html pub=p %}{% endfor %}</ol>
+    {% endif %}
+  {% endfor %}
+</section>
+
+<section class="section">
+  <h2 class="section-title">Presentations</h2>
+  {% include talks.html %}
+</section>
+
+<section class="section">
+  <h2 class="section-title">Fellowships &amp; Research Support</h2>
+  <ul class="rows">
+    {% for f in cv.fellowships %}
+    <li><div><strong>{{ f.name }}</strong><span class="muted">{{ f.amount }}</span></div><span class="tl-date">{{ f.dates }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Honors &amp; Awards</h2>
+  <ul class="rows">
+    {% for a in cv.awards %}
+    <li><div><strong>{{ a.title }}</strong><span class="muted">{{ a.event }}</span></div><span class="tl-date">{{ a.year }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Professional Service</h2>
+  <h3 class="subhead">Peer Review</h3>
+  <ul class="rows">
+    {% for r in cv.reviewing %}
+    <li><div>Reviewer, <em>{{ r.venue }}</em></div><span class="tl-date">{{ r.year }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Professional Affiliations</h2>
+  <ul class="plain-list">
+    {% for a in cv.affiliations %}<li>{{ a }}</li>{% endfor %}
+  </ul>
+</section>

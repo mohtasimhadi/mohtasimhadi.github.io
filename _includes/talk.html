@@ -1,0 +1,6 @@
+{%- assign t = include.t -%}
+<li class="pub">
+  <h4 class="pub-title">{{ t.title }}</h4>
+  <p class="pub-authors">{% include authors.html text=t.authors %}</p>
+  <p class="pub-venue"><em>{{ t.event }}</em> · {{ t.place }} · {{ t.date }}</p>
+</li>

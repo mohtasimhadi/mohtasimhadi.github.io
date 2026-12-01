@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {{ site.time | date: "%Y" }} {{ site.data.profile.name }}</p>
+    <p class="footer-links">
+      {% for l in site.data.profile.links %}
+        <a href="{{ l.url }}" aria-label="{{ l.label }}" title="{{ l.label }}">{% include icon.html name=l.icon %}</a>
+      {% endfor %}
+    </p>
+    <p class="muted">Last updated {{ site.time | date: "%B %Y" }}</p>
+  </div>
+</footer>

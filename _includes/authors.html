@@ -1,0 +1,2 @@
+{%- capture bold -%}<strong>{{ site.author_mark }}</strong>{%- endcapture -%}
+{{- include.text | replace: site.author_mark, bold -}}

@@ -1,0 +1,30 @@
+---
+layout: page
+title: Research
+permalink: /research/
+lede: I work on computer vision and machine learning for agriculture, building systems that count, measure and monitor plants at scale so growers and breeders can make better decisions.
+---
+{% for th in site.data.projects %}
+<section class="section">
+  <h2 class="section-title">{{ th.theme }}</h2>
+  {% if th.blurb %}<p class="section-blurb">{{ th.blurb }}</p>{% endif %}
+  <div class="cards">
+    {% for pr in th.projects %}
+    <article class="card">
+      <div class="card-visual{% unless pr.image %} card-visual--type{% endunless %}">
+        {% if pr.image %}<img src="{{ pr.image | relative_url }}" alt="{{ pr.title }}" loading="lazy">{% else %}<span>{{ pr.name }}</span>{% endif %}
+      </div>
+      <div class="card-body">
+        <h3>{{ pr.title }}</h3>
+        <p>{{ pr.summary }}</p>
+        {% if pr.tags %}<ul class="tags">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      <div class="card-foot">
+        {% if pr.venue %}<span class="card-venue">{{ pr.venue }}</span>{% endif %}
+        {% for l in pr.links %}<a class="link-chip" href="{{ l.url }}">{{ l.label }} {% include icon.html name="external" %}</a>{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

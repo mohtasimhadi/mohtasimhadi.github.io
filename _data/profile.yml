@@ -1,0 +1,43 @@
+name: Mohtasim Hadi Rafi
+role: Ph.D. Student & Graduate Research Assistant
+affiliation: Biosystems Engineering, Auburn University
+location: Auburn, Alabama, USA
+photo: /assets/img/profile.png
+email: mohtasimhadi@auburn.edu
+
+links:
+  - label: Email
+    icon: mail
+    url: mailto:mohtasimhadi@auburn.edu
+  - label: Google Scholar
+    icon: scholar
+    url: https://scholar.google.com/citations?user=ih7NQy8AAAAJ&hl=en
+  - label: GitHub
+    icon: github
+    url: https://github.com/mohtasimhadi
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/mohtasimhadi/
+  - label: Goodreads
+    icon: book
+    url: https://www.goodreads.com/author/show/17736617.Mohtasim_Hadi
+    footer_only: true
+
+# Markdown is allowed in the bio.
+bio: |
+  I'm a Ph.D. student in Biosystems Engineering at **Auburn University**, where I work as a
+  Graduate Research Assistant. I build computer vision and machine learning systems for
+  agriculture: tracking and counting plants for nursery inventory, estimating 3D canopy volume
+  from multi-view imagery, and measuring plant disease from hyperspectral data.
+
+  Before Auburn, I was an AI Engineer at Intelligent Machines Limited in Dhaka, and I hold a
+  B.Sc. in Software Engineering from the Islamic University of Technology. Outside the lab I
+  write fiction and translate books into Bangla. See [Writing](/writing/).
+
+interests:
+  - Computer vision
+  - Multi-object tracking
+  - 3D reconstruction
+  - Hyperspectral imaging
+  - Agricultural robotics
+  - Plant phenotyping

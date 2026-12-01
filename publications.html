@@ -1,0 +1,26 @@
+---
+layout: page
+title: Publications
+permalink: /publications/
+lede: Peer-reviewed articles, manuscripts in progress, and conference presentations. My name is shown in bold.
+---
+{% assign pubs = site.data.publications %}
+<nav class="toc" aria-label="Sections">
+  {% for s in pubs.sections %}{% assign n = pubs[s.key] | size %}{% if n > 0 %}<a href="#{{ s.key }}">{{ s.title }} <span class="count">{{ n }}</span></a>{% endif %}{% endfor %}
+  <a href="#talks">Presentations <span class="count">{{ site.data.cv.presentations.oral.size | plus: site.data.cv.presentations.poster.size }}</span></a>
+</nav>
+
+{% for s in pubs.sections %}
+  {% assign items = pubs[s.key] %}
+  {% if items.size > 0 %}
+  <section class="section" id="{{ s.key }}">
+    <h2 class="section-title">{{ s.title }}</h2>
+    <ol class="pubs">{% for p in items %}{% include pub.html pub=p %}{% endfor %}</ol>
+  </section>
+  {% endif %}
+{% endfor %}
+
+<section class="section" id="talks">
+  <h2 class="section-title">Presentations</h2>
+  {% include talks.html %}
+</section>

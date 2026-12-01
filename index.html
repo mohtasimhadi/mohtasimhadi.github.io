@@ -1,0 +1,54 @@
+---
+layout: default
+title: Home
+---
+{% assign me = site.data.profile %}
+<section class="hero">
+  <div class="hero-photo">
+    <img src="{{ me.photo | relative_url }}" alt="Portrait of {{ me.name }}" width="240" height="245">
+  </div>
+  <div class="hero-text">
+    <p class="eyebrow">{{ me.role }}</p>
+    <h1>{{ me.name }}</h1>
+    <p class="hero-affil">{{ me.affiliation }}<span class="sep">·</span>{% include icon.html name="pin" %} {{ me.location }}</p>
+    <div class="prose">{{ me.bio | markdownify }}</div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ site.cv_pdf | relative_url }}">{% include icon.html name="download" %} Download CV</a>
+      {% for l in me.links %}{% unless l.footer_only %}
+        <a class="btn btn-ghost" href="{{ l.url }}">{% include icon.html name=l.icon %} {{ l.label }}</a>
+      {% endunless %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Research interests</h2>
+  <ul class="chips">
+    {% for i in me.interests %}<li>{{ i }}</li>{% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">News</h2>
+    <a class="more" href="{{ '/news/' | relative_url }}">All news {% include icon.html name="arrow" %}</a>
+  </div>
+  <ul class="news">
+    {% for n in site.data.news limit: 6 %}
+      <li><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">Selected publications</h2>
+    <a class="more" href="{{ '/publications/' | relative_url }}">All publications {% include icon.html name="arrow" %}</a>
+  </div>
+  <ol class="pubs">
+    {% for s in site.data.publications.sections %}
+      {% assign items = site.data.publications[s.key] | where: "selected", true %}
+      {% for p in items %}{% include pub.html pub=p %}{% endfor %}
+    {% endfor %}
+  </ol>
+</section>

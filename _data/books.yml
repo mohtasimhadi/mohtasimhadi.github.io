@@ -1,0 +1,86 @@
+# Books shown on the Writing page.
+# title: Bangla title · title_en: English title or transliteration
+# credit: line shown under the title · note: extra small line (optional)
+# goodreads: link (optional) · cover: image in /assets/img/books/
+
+sections:
+  - key: original
+    title: Original Works
+  - key: translations
+    title: Translations
+    blurb: Books I have translated into Bangla.
+  - key: anthologies
+    title: Anthologies
+    blurb: Collections that include my short fiction.
+
+original:
+  - title: মাটিতে ফুটে আছে ক্লাস্টার ফুল
+    title_en: Matite Phute Ache Cluster Phool
+    cover: cp.jpg
+    goodreads: https://www.goodreads.com/book/show/57382920
+  - title: কবি
+    title_en: Kobi
+    cover: k.jpg
+
+translations:
+  - title: সেভেন ইয়ার্স ইন টিবেট
+    title_en: Seven Years in Tibet
+    credit: Heinrich Harrer
+    cover: syit.jpg
+    goodreads: https://www.goodreads.com/book/show/60725294
+  - title: দ্য মিস্ট
+    title_en: The Mist
+    credit: Stephen King
+    cover: tm.jpg
+    goodreads: https://www.goodreads.com/book/show/38890510
+  - title: "ডেথ নোট: এনাদার নোট"
+    title_en: "Death Note: Another Note: The Los Angeles BB Murder Cases"
+    credit: NisiOisiN
+    cover: dn.jpg
+    goodreads: https://www.goodreads.com/book/show/57516595
+  - title: ফুল মুন
+    title_en: Fool Moon
+    credit: Jim Butcher
+    note: "The Dresden Files #2 · co-translated with Tanjim Rahman"
+    cover: fm.jpg
+    goodreads: https://www.goodreads.com/book/show/38890574
+  - title: গ্রেভ পেরিল
+    title_en: Grave Peril
+    credit: Jim Butcher
+    note: "The Dresden Files #3"
+    cover: gp.jpg
+    goodreads: https://www.goodreads.com/book/show/38890496
+  - title: সামার নাইট
+    title_en: Summer Knight
+    credit: Jim Butcher
+    note: "The Dresden Files #4"
+    cover: snn.jpg
+    goodreads: https://www.goodreads.com/book/show/55691550
+  - title: ডেথ মাস্কস
+    title_en: Death Masks
+    credit: Jim Butcher
+    note: "The Dresden Files #5 · co-translated with Salman Sad"
+    cover: dm.jpg
+    goodreads: https://www.goodreads.com/book/show/57515920
+
+anthologies:
+  - title: কল্পলোক ফ্যান্টাসি সংকলন
+    title_en: Kalpolok Fantasy Anthology
+    credit: Compiled by Saleh Ahmed Mubin
+    note: "2018"
+    cover: cl.jpg
+    goodreads: https://www.goodreads.com/book/show/38770384
+  - title: নিশুতি ৩
+    title_en: Nishuti 3
+    credit: Edited by Wasee Ahmed
+    cover: n3.jpg
+    goodreads: https://www.goodreads.com/book/show/57288276
+  - title: রক্তে লেখা বিপ্লব
+    title_en: Rokte Lekha Biplob
+    credit: Wasee Ahmed, Tanjim Rahman, Mohammad Nazim Uddin & others
+    cover: rlb.jpg
+    goodreads: https://www.goodreads.com/book/show/222179984
+  - title: অন্য ভুবনের গল্প
+    title_en: Onno Bhuboner Golpo
+    credit: Edited by Mohammad Nazim Uddin
+    cover: obg.jpg

@@ -1,0 +1,118 @@
+education:
+  - degree: Ph.D. in Biosystems Engineering
+    institution: Auburn University
+    location: Alabama, USA
+    dates: 2026 – Present
+    logo: /assets/img/logos/au.jpg
+  - degree: M.S. in Biosystems Engineering
+    institution: Auburn University
+    location: Alabama, USA
+    dates: 2026
+    logo: /assets/img/logos/au.jpg
+    thesis: AI-Driven Machine Vision Frameworks for Ornamental Plant Nursery Inventory Management and Disease Phenotyping in Peach Orchards
+  - degree: B.Sc. in Software Engineering
+    institution: Islamic University of Technology
+    location: Gazipur, Bangladesh
+    dates: 2023
+    logo: /assets/img/logos/iut.png
+    thesis: An Efficient Deep Learning-based Approach for Recognizing Agricultural Pests in the Wild
+
+experience:
+  - role: Graduate Research Assistant
+    org: Auburn University
+    location: Alabama, USA
+    dates: 2024 – Present
+    logo: /assets/img/logos/au.jpg
+  - role: Artificial Intelligence Engineer
+    org: Intelligent Machines Limited
+    location: Dhaka, Bangladesh
+    dates: 2022 – 2024
+    logo: /assets/img/logos/im.png
+
+presentations:
+  oral:
+    - title: "High-Throughput 3D Volume Estimation of Densely Packed Azalea Plants Using Confidence-Weighted Multi-View Diffusion Fusion"
+      authors: "Rafi, M. H., Rahman, M. H., Maruf, M. M., Syed, H., Ahmed, F., Waseem, M., & Rehman, T. U."
+      event: American Society for Horticultural Science Annual Conference
+      place: Dallas, Texas, USA
+      date: Aug 3–7, 2026
+    - title: "KBTrack: Long Term Tracking for Plant Counting with Cloud-Enabled Plant Segmentation Framework for Ornamental Nursery Inventory Management"
+      authors: "Rafi, M. H., Ahmed, F., Syed, H., & Rehman, T. U."
+      event: American Society for Horticultural Science Annual Conference
+      place: New Orleans, Louisiana, USA
+      date: Jul 28 – Aug 1, 2025
+    - title: "Cloud-Enabled Plant Segmentation and Tracking Framework for Ornamental Nursery Inventory Management"
+      authors: "Rafi, M. H., Ahmed, F., Syed, H., & Rehman, T. U."
+      event: ASABE Annual International Meeting
+      place: Toronto, Ontario, Canada
+      date: Jul 13–16, 2025
+    - title: "Cloud-Enabled Plant Segmentation and Tracking Framework for Ornamental Nursery Inventory Management"
+      authors: "Rafi, M. H., Ahmed, F., Syed, H., & Rehman, T. U."
+      event: AI in Agriculture and Natural Resources Conference
+      place: Starkville, Mississippi, USA
+      date: Mar 31 – Apr 2, 2025
+  poster:
+    - title: "ONurMOT: Robust Camera Motion Based Association for Plant Tracking and Counting in Ornamental Nursery Inventory Management"
+      authors: "Rafi, M. H. & Rehman, T. U."
+      event: AI in Agriculture and Natural Resources Conference, North Carolina State University
+      place: Raleigh, North Carolina, USA
+      date: Mar 31 – Apr 2, 2026
+    - title: "AI Enabled Cloud-based Inventory Management System for Ornamental Nurseries"
+      authors: "Rafi, M. H., Ahmed, F., Syed, H., & Rehman, T. U."
+      event: Harnessing Data Science for Collaborative Advances in Production Agriculture
+      place: Auburn, Alabama, USA
+      date: Apr 21, 2025
+    - title: "Automated In-field Ornamental Nursery Plant Counting and Quality Assessment with End-to-End Deep Learning for Inventory Management"
+      authors: "Syed, H., Ahmed, F., Rafi, M. H., & Rehman, T. U."
+      event: Harnessing Data Science for Collaborative Advances in Production Agriculture
+      place: Auburn, Alabama, USA
+      date: Apr 21, 2025
+    - title: "Long-term Association with Ensemble Backbone for Accurate Plant Counting"
+      authors: "Rafi, M. H., Ahmed, F., Syed, H., & Rehman, T. U."
+      event: Auburn University Research Symposium
+      place: Auburn, Alabama, USA
+      date: Mar 26, 2025
+
+fellowships:
+  - name: Charles E. Gavin Fellowship, Auburn University
+    amount: $3,000/year
+    dates: 2026 – 2030
+  - name: Graduate Student Council Travel Fellowship, Auburn University
+    amount: $400
+    dates: 2026
+  - name: International Conference Travel Support, Auburn University
+    amount: $1,000
+    dates: 2025
+  - name: Graduate Student Council Travel Fellowship, Auburn University
+    amount: $400
+    dates: 2025
+
+awards:
+  - title: Finalist
+    event: FIRA USA Farm Robotics Challenge, California, USA
+    year: 2026
+  - title: Recognized for Excellence
+    event: Cyber Tractor Challenge, Iowa, USA
+    year: 2025
+  - title: Poster Competition Winner
+    event: Harnessing Data Science and AI for Collaborative Advances in Production Agriculture Forum, Auburn, Alabama, USA
+    year: 2025
+  - title: Excellence in Productivity
+    event: FIRA USA Farm Robotics Challenge, California, USA
+    year: 2024
+  - title: Regional Winner
+    event: National High School Programming Contest, Mymensingh, Bangladesh
+    year: 2016
+
+reviewing:
+  - venue: ACM Computing Surveys
+    year: 2026
+  - venue: IEEE Journal of Biomedical and Health Informatics
+    year: 2026
+  - venue: IEEE Transactions on Artificial Intelligence
+    year: 2026
+
+affiliations:
+  - American Society of Agricultural and Biological Engineers (ASABE)
+  - American Society for Horticultural Science (ASHS)
+  - Institute of Electrical and Electronics Engineers (IEEE)
