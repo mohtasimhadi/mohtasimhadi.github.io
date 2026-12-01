@@ -3,4 +3,11 @@
   <h4 class="pub-title">{{ t.title }}</h4>
   <p class="pub-authors">{% include authors.html text=t.authors %}</p>
   <p class="pub-venue"><em>{{ t.event }}</em> · {{ t.place }} · {{ t.date }}</p>
+  {% if t.slides or t.poster_pdf or t.video %}
+  <div class="pub-meta">
+    {% if t.slides %}<a class="link-chip" href="{{ t.slides | relative_url }}">Slides {% include icon.html name="external" %}</a>{% endif %}
+    {% if t.poster_pdf %}<a class="link-chip" href="{{ t.poster_pdf | relative_url }}">Poster {% include icon.html name="external" %}</a>{% endif %}
+    {% if t.video %}<a class="link-chip" href="{{ t.video }}">{% include icon.html name="play" %} Video</a>{% endif %}
+  </div>
+  {% endif %}
 </li>

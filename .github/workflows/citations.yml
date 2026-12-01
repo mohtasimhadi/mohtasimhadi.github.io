@@ -1,0 +1,50 @@
+name: Update citation counts
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # every Monday, 06:17 UTC
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Fetch citation counts from OpenAlex
+        run: ruby .github/scripts/update_citations.rb
+
+      - name: Commit if counts changed
+        id: commit
+        run: |
+          if git diff --quiet -- _data/citations.json; then
+            echo "No citation changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/citations.json
+          git commit -m "Update citation counts"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN may not trigger a Pages rebuild on their own,
+      # so ask for one explicitly.
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed (the push may already have triggered one)."

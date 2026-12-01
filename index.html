@@ -1,6 +1,5 @@
 ---
 layout: default
-title: Home
 ---
 {% assign me = site.data.profile %}
 <section class="hero">
@@ -10,7 +9,7 @@ title: Home
   <div class="hero-text">
     <p class="eyebrow">{{ me.role }}</p>
     <h1>{{ me.name }}</h1>
-    <p class="hero-affil">{{ me.affiliation }}<span class="sep">·</span>{% include icon.html name="pin" %} {{ me.location }}</p>
+    <p class="hero-affil">{% if me.lab_url %}<a href="{{ me.lab_url }}">{{ me.affiliation }}</a>{% else %}{{ me.affiliation }}{% endif %}<span class="sep">·</span>{% include icon.html name="pin" %} {{ me.location }}</p>
     <div class="prose">{{ me.bio | markdownify }}</div>
     <div class="hero-actions">
       <a class="btn btn-primary" href="{{ site.cv_pdf | relative_url }}">{% include icon.html name="download" %} Download CV</a>
@@ -40,11 +39,23 @@ title: Home
   </ul>
 </section>
 
+{% if site.posts.size > 0 %}
+<section class="section">
+  <div class="section-head">
+    <h2 class="section-title">Latest posts</h2>
+    <a class="more" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>
+  </div>
+  {% assign latest = site.posts | slice: 0, 3 %}
+  {% include postlist.html posts=latest %}
+</section>
+{% endif %}
+
 <section class="section">
   <div class="section-head">
     <h2 class="section-title">Selected publications</h2>
     <a class="more" href="{{ '/publications/' | relative_url }}">All publications {% include icon.html name="arrow" %}</a>
   </div>
+  {% include citestats.html %}
   <ol class="pubs">
     {% for s in site.data.publications.sections %}
       {% assign items = site.data.publications[s.key] | where: "selected", true %}

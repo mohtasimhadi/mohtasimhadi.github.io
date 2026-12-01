@@ -1,3 +1,4 @@
+# requires_posts: true hides the item until at least one blog post exists.
 - title: Home
   url: /
 - title: Publications
@@ -6,5 +7,8 @@
   url: /research/
 - title: Writing
   url: /writing/
+- title: Blog
+  url: /blog/
+  requires_posts: true
 - title: CV
   url: /cv/

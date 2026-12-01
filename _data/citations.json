@@ -1,0 +1,44 @@
+{
+  "updated": "2026-11-30",
+  "source": "OpenAlex",
+  "author": {
+    "cited_by": 11,
+    "works": 10,
+    "h_index": 2,
+    "i10_index": 0
+  },
+  "works": {
+    "10.1007/s42853-026-00322-2": {
+      "cited_by": 0,
+      "openalex": "https://openalex.org/W7221771990"
+    },
+    "10.1016/j.atech.2026.102727": {
+      "cited_by": 0,
+      "openalex": "https://openalex.org/W7225612312"
+    },
+    "10.1016/j.atech.2026.102796": {
+      "cited_by": 0,
+      "openalex": "https://openalex.org/W7223450301"
+    },
+    "10.1016/j.compag.2026.112105": {
+      "cited_by": 0,
+      "openalex": "https://openalex.org/W7166352094"
+    },
+    "10.1016/j.compag.2026.112307": {
+      "cited_by": 0,
+      "openalex": "https://openalex.org/W7204149332"
+    },
+    "10.1109/iccit60459.2023.10441417": {
+      "cited_by": 8,
+      "openalex": "https://openalex.org/W4392209886"
+    },
+    "10.18653/2026.findings-emnlp.626": {
+      "cited_by": 2,
+      "openalex": "https://openalex.org/W7163664759"
+    },
+    "10.5281/zenodo.24118920": {
+      "cited_by": 0,
+      "openalex": "https://openalex.org/W7225728163"
+    }
+  }
+}

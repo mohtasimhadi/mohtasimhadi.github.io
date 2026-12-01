@@ -9,6 +9,7 @@ education:
     location: Alabama, USA
     dates: 2026
     logo: /assets/img/logos/au.jpg
+    note: "Advisor: Dr. Tanzeel U. Rehman"
     thesis: AI-Driven Machine Vision Frameworks for Ornamental Plant Nursery Inventory Management and Disease Phenotyping in Peach Orchards
   - degree: B.Sc. in Software Engineering
     institution: Islamic University of Technology
@@ -19,7 +20,9 @@ education:
 
 experience:
   - role: Graduate Research Assistant
-    org: Auburn University
+    org: Smart Systems Engineering Lab, Auburn University
+    url: https://shse.eng.auburn.edu/
+    note: "Advisor: Dr. Tanzeel U. Rehman"
     location: Alabama, USA
     dates: 2024 – Present
     logo: /assets/img/logos/au.jpg
@@ -29,6 +32,7 @@ experience:
     dates: 2022 – 2024
     logo: /assets/img/logos/im.png
 
+# Talks: add `slides:`, `poster_pdf:` or `video:` URLs to show link buttons.
 presentations:
   oral:
     - title: "High-Throughput 3D Volume Estimation of Densely Packed Azalea Plants Using Confidence-Weighted Multi-View Diffusion Fusion"

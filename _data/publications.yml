@@ -1,9 +1,15 @@
 # Publications, grouped by section. Order within each section is the display order.
 #
 # Fields (all optional except title/authors):
-#   title, authors, venue, details (volume/pages), year, doi,
-#   badges: [list of short strings], selected: true (shows on the home page),
-#   preprint / pdf / code / project: URLs that become link buttons.
+#   title, authors, venue, details (volume/pages), year, doi
+#   badges: [short strings]       e.g. ["IF 10.3", "CORE A*"]
+#   oa: true                      shows an "Open Access" badge
+#   selected: true                also shows the paper on the home page
+#   pdf / preprint / code / project / slides: URLs that become link buttons
+#   bibtex: |                     multi-line BibTeX; adds a "BibTeX" copy button
+#
+# Citation counts are added automatically every week from OpenAlex by matching
+# the `doi` (see .github/workflows/citations.yml) — nothing to edit here.
 
 sections:
   - key: journal
@@ -18,34 +24,84 @@ sections:
 journal:
   - title: "Pose-Guided Multi-Camera 3D Gaussian Splatting for Blueberry Height and Canopy Volume Estimation"
     authors: "Maruf, M. M., Rafi, M. H., Ahmad, F., Rahman, M. H., Ru, S., & Rehman, T. U."
-    venue: Smart Agricultural Systems
+    venue: Smart Agricultural Technology
+    details: "102796"
     year: 2026
     doi: 10.1016/j.atech.2026.102796
+    oa: true
     selected: true
+    bibtex: |
+      @article{maruf2026blueberry,
+        title     = {Pose-Guided Multi-Camera 3D Gaussian Splatting for Blueberry Height and Canopy Volume Estimation},
+        author    = {Maruf, Md Mesbahul and Rafi, Mohtasim Hadi and Ahmad, Faraz and Rahman, Md Hasibur and Ru, Sushan and Rehman, Tanzeel U.},
+        journal   = {Smart Agricultural Technology},
+        pages     = {102796},
+        year      = {2026},
+        publisher = {Elsevier},
+        doi       = {10.1016/j.atech.2026.102796}
+      }
 
   - title: "Autonomous Robotic Navigation in Ornamental Crop Production Using Vision and Sensor Fusion"
-    authors: "Ahmed, F., Syed, H., Rafi, M. H., Pickens, J., Bao, Y., & Rehman, T. U."
-    venue: Smart Agricultural Systems
+    authors: "Ahmad, F., Syed, H. H., Rafi, M. H., Waseem, M., Pickens, J., Bao, Y., & Rehman, T. U."
+    venue: Smart Agricultural Technology
     details: "15, 102727"
     year: 2026
     doi: 10.1016/j.atech.2026.102727
     badges: ["IF 7.1", "CiteScore 8.6"]
+    oa: true
+    pdf: https://www.sciencedirect.com/science/article/pii/S2772375526009512/pdf
+    bibtex: |
+      @article{ahmad2026navigation,
+        title     = {Autonomous Robotic Navigation in Ornamental Crop Production Using Vision and Sensor Fusion},
+        author    = {Ahmad, Faraz and Syed, Hamid Habib and Rafi, Mohtasim Hadi and Waseem, Muhammad and Pickens, Jeremy and Bao, Yin and Rehman, Tanzeel U.},
+        journal   = {Smart Agricultural Technology},
+        volume    = {15},
+        pages     = {102727},
+        year      = {2026},
+        publisher = {Elsevier},
+        doi       = {10.1016/j.atech.2026.102727}
+      }
 
   - title: "Automated Inventory Management and Quality Assessment of Ornamental Nursery Crops Using End-to-End Deep Learning"
-    authors: "Syed, H. H., Ahmed, F., Rahman, M. H., Rafi, M. H., Pickens, J., & Rehman, T. U."
+    authors: "Syed, H. H., Ahmad, F., Rahman, M. H., Rafi, M. H., Pickens, J., & Rehman, T. U."
     venue: Journal of Biosystems Engineering
+    details: "51(4)"
     year: 2026
     doi: 10.1007/s42853-026-00322-2
     badges: ["IF 2.9", "CiteScore 1.6"]
+    oa: true
+    pdf: https://link.springer.com/content/pdf/10.1007/s42853-026-00322-2.pdf
+    bibtex: |
+      @article{syed2026inventory,
+        title     = {Automated Inventory Management and Quality Assessment of Ornamental Nursery Crops Using End-to-End Deep Learning},
+        author    = {Syed, Hamid Habib and Ahmad, Faraz and Rahman, Md. Hasibur and Rafi, Mohtasim Hadi and Pickens, Jeremy and Rehman, Tanzeel},
+        journal   = {Journal of Biosystems Engineering},
+        volume    = {51},
+        number    = {4},
+        year      = {2026},
+        publisher = {Springer},
+        doi       = {10.1007/s42853-026-00322-2}
+      }
 
   - title: "KBTrack: Cloud-Enabled Temporal Identity Inference for Accurate Counting in Ornamental Plant Inventory Management"
-    authors: "Rafi, M. H., Ahmed, F., Syed, H., Pickens, J., & Rehman, T. U."
+    authors: "Rafi, M. H., Syed, H. H., Ahmad, F., Pickens, J., & Rehman, T. U."
     venue: Computers and Electronics in Agriculture
     details: "255, 112307"
     year: 2026
     doi: 10.1016/j.compag.2026.112307
     badges: ["IF 10.3", "CiteScore 17.3"]
     selected: true
+    bibtex: |
+      @article{rafi2026kbtrack,
+        title     = {KBTrack: Cloud-Enabled Temporal Identity Inference for Accurate Counting in Ornamental Plant Inventory Management},
+        author    = {Rafi, Mohtasim Hadi and Syed, Hamid Habib and Ahmad, Faraz and Pickens, Jeremy and Rehman, Tanzeel U.},
+        journal   = {Computers and Electronics in Agriculture},
+        volume    = {255},
+        pages     = {112307},
+        year      = {2026},
+        publisher = {Elsevier},
+        doi       = {10.1016/j.compag.2026.112307}
+      }
 
   - title: "XylemVision: A Knowledge-Distilled Deep Learning Framework for High-Throughput Quantification of Root Anatomy in Peanut"
     authors: "Rahman, M. H., Hanif, S., Rafi, M. H., Sanz-Saez, A., & Rehman, T. U."
@@ -55,15 +111,39 @@ journal:
     doi: 10.1016/j.compag.2026.112105
     badges: ["IF 10.3", "CiteScore 17.3"]
     selected: true
+    bibtex: |
+      @article{rahman2026xylemvision,
+        title     = {XylemVision: A Knowledge-Distilled Deep Learning Framework for High-Throughput Quantification of Root Anatomy in Peanut},
+        author    = {Rahman, Md. Hasibur and Hanif, Sajid and Rafi, Mohtasim Hadi and Sanz-Saez, Alvaro and Rehman, Tanzeel U.},
+        journal   = {Computers and Electronics in Agriculture},
+        volume    = {252},
+        pages     = {112105},
+        year      = {2026},
+        publisher = {Elsevier},
+        doi       = {10.1016/j.compag.2026.112105}
+      }
 
 conference:
   - title: "Exploring LLMs for South Asian Music Understanding and Generation"
     authors: "Kader, F. B., Rafi, M. H., Sazzad, S. W., & Karmaker, S."
-    venue: "Findings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP 2026)"
+    venue: "Findings of the Association for Computational Linguistics: EMNLP 2026"
+    details: "pp. 13146–13163"
     year: 2026
     doi: 10.18653/2026.findings-emnlp.626
     badges: ["CORE A*"]
+    oa: true
+    pdf: https://aclanthology.org/2026.findings-emnlp.626.pdf
     selected: true
+    bibtex: |
+      @inproceedings{kader2026southasianmusic,
+        title     = {Exploring {LLMs} for South Asian Music Understanding and Generation},
+        author    = {Kader, Faria Binte and Rafi, Mohtasim Hadi and Sazzad, Shah Wasif and Karmaker, Santu},
+        booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2026},
+        pages     = {13146--13163},
+        year      = {2026},
+        publisher = {Association for Computational Linguistics},
+        doi       = {10.18653/2026.findings-emnlp.626}
+      }
 
   - title: "A Critical Analysis of Deep Learning Applications in Crop Pest Classification: Promising Pathways and Limitations"
     authors: "Rafi, M. H., Mahjabin, M. R., Rahman, M. S., Kabir, M. H., & Ahmed, S."
@@ -71,6 +151,16 @@ conference:
     details: "pp. 1–6, IEEE"
     year: 2023
     doi: 10.1109/ICCIT60459.2023.10441417
+    bibtex: |
+      @inproceedings{rafi2023pest,
+        title     = {A Critical Analysis of Deep Learning Applications in Crop Pest Classification: Promising Pathways and Limitations},
+        author    = {Rafi, Mohtasim Hadi and Mahjabin, Mohammad Ratul and Rahman, Md Sabbir and Kabir, Md. Hasanul and Ahmed, Sabbir},
+        booktitle = {2023 26th International Conference on Computer and Information Technology (ICCIT)},
+        pages     = {1--6},
+        year      = {2023},
+        publisher = {IEEE},
+        doi       = {10.1109/ICCIT60459.2023.10441417}
+      }
 
 review:
   - title: "Multi-View Diffusion Fusion for 3D Canopy Volume Estimation of Densely Packed Ornamental Plants"
@@ -84,10 +174,19 @@ review:
     year: 2026
 
   - title: "Estimating Foliar Bacterial Spot Severity in a Peach Orchard from Hyperspectral Imagery with Laboratory-Grounded Neurosymbolic Learning"
-    authors: "Rafi, M. H., Rahman, M. H., Syed, H. H., & Rehman, T. U."
-    venue: Preprint
+    authors: "Rafi, M. H., Rahman, M. H., Syed, H. H., Vinson, E., & Rehman, T. U."
+    venue: Preprint (Zenodo)
     year: 2026
+    oa: true
     preprint: https://doi.org/10.5281/zenodo.24118920
+    bibtex: |
+      @misc{rafi2026peachspot,
+        title     = {Estimating Foliar Bacterial Spot Severity in a Peach Orchard from Hyperspectral Imagery with Laboratory-Grounded Neurosymbolic Learning},
+        author    = {Rafi, Mohtasim Hadi and Rahman, Md Hasibur and Syed, Hamid Habib and Vinson, Edgar and Rehman, Tanzeel},
+        year      = {2026},
+        publisher = {Zenodo},
+        doi       = {10.5281/zenodo.24118920}
+      }
 
 preparation:
   - title: "A Label-Free Deep Learning Approach for Ornamental Nursery Inventory Management"

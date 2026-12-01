@@ -11,9 +11,10 @@ lede: I work on computer vision and machine learning for agriculture, building s
   <div class="cards">
     {% for pr in th.projects %}
     <article class="card">
-      <div class="card-visual{% unless pr.image %} card-visual--type{% endunless %}">
-        {% if pr.image %}<img src="{{ pr.image | relative_url }}" alt="{{ pr.title }}" loading="lazy">{% else %}<span>{{ pr.name }}</span>{% endif %}
-      </div>
+      <figure class="card-visual{% unless pr.image %} card-visual--type{% endunless %}{% if pr.image_fit == 'contain' %} card-visual--contain{% endif %}">
+        {% if pr.image %}<img src="{{ pr.image | relative_url }}" alt="{{ pr.image_credit | default: pr.title }}" loading="lazy">{% else %}<span>{{ pr.name }}</span>{% endif %}
+        {% if pr.image_credit %}<figcaption>{{ pr.image_credit }}</figcaption>{% endif %}
+      </figure>
       <div class="card-body">
         <h3>{{ pr.title }}</h3>
         <p>{{ pr.summary }}</p>

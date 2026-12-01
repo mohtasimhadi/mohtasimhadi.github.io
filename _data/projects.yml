@@ -1,23 +1,33 @@
 # Research themes and project cards.
-# Each project may set `image: /assets/img/projects/xyz.jpg` — otherwise a
-# typographic placeholder with `name` is shown.
+#
+# Optional per project:
+#   image: /assets/img/projects/xyz.jpg   (otherwise a typographic placeholder with `name`)
+#   image_fit: contain                    (for diagrams; photos default to cover)
+#   image_credit: "..."                   (small caption under the image)
+#   links: [{label, url}]
 
 - theme: Nursery inventory & plant tracking
   blurb: >-
     Counting and tracking thousands of container plants in commercial nurseries, from
-    ground-robot and handheld video, so growers can keep an accurate inventory without
-    counting by hand.
+    ground-robot video, so growers can keep an accurate inventory without counting by hand.
   projects:
     - name: KBTrack
       title: Cloud-enabled temporal identity inference for plant counting
       summary: >-
-        Long-term tracking framework that keeps plant identities consistent across video so each
-        plant is counted exactly once, backed by a cloud segmentation pipeline.
+        Combines an ensemble of YOLOv11 segmentation models with a ByteTrack-based temporal identity
+        inference module, so plants are counted once even under dense canopies and long
+        occlusions. It reaches about 98.7% counting accuracy and is served through a cloud
+        dashboard for growers.
       tags: [Multi-object tracking, Segmentation, Cloud]
       venue: Computers and Electronics in Agriculture, 2026
+      image: /assets/img/projects/kbtrack-system.jpg
+      image_fit: contain
+      image_credit: KBTrack system overview · SSE Lab
       links:
         - label: Paper
           url: https://doi.org/10.1016/j.compag.2026.112307
+        - label: Code
+          url: https://github.com/sse-auburn/KBTrack
     - name: ONurMOT
       title: Camera-motion-aware plant tracking and counting
       summary: >-
@@ -31,7 +41,7 @@
         End-to-end deep learning that counts nursery plants and assesses their quality in the
         field. A label-free follow-up is in preparation.
       tags: [Detection, Quality assessment]
-      venue: Journal of Biosystems Engineering, 2026
+      venue: Journal of Biosystems Engineering, 2026 · Open Access
       links:
         - label: Paper
           url: https://doi.org/10.1007/s42853-026-00322-2
@@ -54,7 +64,7 @@
         Multi-camera 3D Gaussian Splatting guided by camera pose, used to estimate blueberry bush
         height and canopy volume.
       tags: [Gaussian splatting, Multi-camera]
-      venue: Smart Agricultural Systems, 2026
+      venue: Smart Agricultural Technology, 2026 · Open Access
       links:
         - label: Paper
           url: https://doi.org/10.1016/j.atech.2026.102796
@@ -67,28 +77,38 @@
     - name: Peach Spot
       title: Bacterial spot severity from hyperspectral imagery
       summary: >-
-        Neurosymbolic learning grounded in laboratory measurements to estimate foliar bacterial spot
-        severity in a peach orchard from hyperspectral images.
+        SpotNeSy: neurosymbolic learning grounded in laboratory measurements, estimating foliar
+        bacterial spot severity in a peach orchard from hyperspectral imagery captured by a
+        ground rover.
       tags: [Hyperspectral, Neurosymbolic AI]
       venue: Preprint, 2026
+      image: /assets/img/projects/peach-rover.jpg
+      image_credit: "Hyperspectral rover in the orchard · Rafi et al. 2026, CC BY 4.0"
       links:
         - label: Preprint
           url: https://doi.org/10.5281/zenodo.24118920
     - name: XylemVision
       title: Root anatomy quantification in peanut
       summary: >-
-        A knowledge-distilled deep learning framework for high-throughput quantification of xylem
-        and root anatomy in peanut.
-      tags: [Knowledge distillation, Microscopy]
+        Uses knowledge distillation with DINOv2 to train YOLO / RT-DETR detectors, with
+        detection-guided SAM segmentation, to measure xylem vessels, vascular bundles and root area
+        from microscope cross-sections. Released as an open-source web app.
+      tags: [Knowledge distillation, SAM, Microscopy]
       venue: Computers and Electronics in Agriculture, 2026
+      image: /assets/img/projects/xylemvision-app.jpg
+      image_credit: XylemVision web app · SSE Lab
       links:
         - label: Paper
           url: https://doi.org/10.1016/j.compag.2026.112105
+        - label: Code
+          url: https://github.com/sse-auburn/XylemVision
+        - label: Web app
+          url: https://xylemvision.eng.auburn.edu/
 
 - theme: Agricultural robotics
   blurb: >-
-    Getting robots to drive themselves through crop rows, and competing with them at farm
-    robotics challenges.
+    Getting ground robots to drive themselves through nursery beds, and competing with them
+    at farm robotics challenges.
   projects:
     - name: Nav
       title: Autonomous navigation in ornamental crop production
@@ -96,7 +116,9 @@
         Vision and sensor fusion for autonomous robot navigation through ornamental nursery
         production areas.
       tags: [Robotics, Sensor fusion]
-      venue: Smart Agricultural Systems, 2026
+      venue: Smart Agricultural Technology, 2026 · Open Access
+      image: /assets/img/projects/florabot.jpg
+      image_credit: Florabot ground robot in a commercial nursery · SSE Lab
       links:
         - label: Paper
           url: https://doi.org/10.1016/j.atech.2026.102727
@@ -107,9 +129,13 @@
     - name: South Asian Music
       title: LLMs for South Asian music
       summary: >-
-        Evaluates how well large language models understand and generate South Asian music.
+        A benchmark and evaluation of how well large language models understand and generate South
+        Asian classical music.
       tags: [LLMs, Music, NLP]
-      venue: Findings of EMNLP 2026
+      venue: Findings of EMNLP 2026 · Open Access
+      image: /assets/img/projects/music-pipeline.png
+      image_fit: contain
+      image_credit: "Evaluation pipeline · Kader et al. 2026, CC BY 4.0"
       links:
         - label: Paper
           url: https://doi.org/10.18653/2026.findings-emnlp.626
@@ -118,8 +144,13 @@
       summary: >-
         My undergraduate work: a critical review of deep learning for crop pest classification,
         and an efficient model for recognizing agricultural pests in the wild.
-      tags: [Classification, Review]
+      tags: [Classification, Attention, Review]
       venue: ICCIT 2023 · B.Sc. thesis
+      image: /assets/img/projects/pest-gradcam.jpg
+      image_fit: contain
+      image_credit: Grad-CAM visualizations from the B.Sc. thesis
       links:
         - label: Paper
           url: https://doi.org/10.1109/ICCIT60459.2023.10441417
+        - label: Thesis code
+          url: https://github.com/mohtasimhadi/An-Efficient-Deep-Learning-Based-Approach-for-Recognizing-Agricultural-Pests-in-the-Wild

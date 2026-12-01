@@ -6,8 +6,8 @@
       <span class="when-open">{% include icon.html name="close" %}</span>
     </button>
     <nav id="nav-links" class="nav-links" aria-label="Main">
-      {% for item in site.data.nav %}
-        <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% for item in site.data.nav %}{% if item.requires_posts and site.posts.size == 0 %}{% continue %}{% endif %}
+        <a href="{{ item.url | relative_url }}"{% if page.url == item.url or item.url != "/" and page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
       <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
         <span class="when-light">{% include icon.html name="moon" %}</span>

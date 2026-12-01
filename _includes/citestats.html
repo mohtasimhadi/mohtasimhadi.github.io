@@ -1,0 +1,9 @@
+{%- assign cs = site.data.citations.author -%}
+{%- if cs -%}
+<p class="cite-stats">
+  <span><strong>{{ cs.cited_by }}</strong> citations</span>
+  <span><strong>{{ cs.h_index }}</strong> h-index</span>
+  {% if cs.i10_index > 0 %}<span><strong>{{ cs.i10_index }}</strong> i10-index</span>{% endif %}
+  <span class="muted">via <a href="https://openalex.org/authors/{{ site.openalex_author }}">OpenAlex</a>, updated weekly{% if site.data.citations.updated %} (last change {{ site.data.citations.updated | date: "%b %-d, %Y" }}){% endif %} · <a href="https://scholar.google.com/citations?user=ih7NQy8AAAAJ&hl=en">Google Scholar</a></span>
+</p>
+{%- endif -%}

@@ -1,10 +1,12 @@
 name: Mohtasim Hadi Rafi
 role: Ph.D. Student & Graduate Research Assistant
-affiliation: Biosystems Engineering, Auburn University
+affiliation: Smart Systems Engineering Lab, Biosystems Engineering, Auburn University
+lab_url: https://shse.eng.auburn.edu/
 location: Auburn, Alabama, USA
 photo: /assets/img/profile.png
 email: mohtasimhadi@auburn.edu
 
+# footer_only: true keeps a link out of the big buttons on the home page.
 links:
   - label: Email
     icon: mail
@@ -12,6 +14,9 @@ links:
   - label: Google Scholar
     icon: scholar
     url: https://scholar.google.com/citations?user=ih7NQy8AAAAJ&hl=en
+  - label: ORCID
+    icon: orcid
+    url: https://orcid.org/0009-0001-6117-9863
   - label: GitHub
     icon: github
     url: https://github.com/mohtasimhadi
@@ -26,9 +31,10 @@ links:
 # Markdown is allowed in the bio.
 bio: |
   I'm a Ph.D. student in Biosystems Engineering at **Auburn University**, where I work as a
-  Graduate Research Assistant. I build computer vision and machine learning systems for
-  agriculture: tracking and counting plants for nursery inventory, estimating 3D canopy volume
-  from multi-view imagery, and measuring plant disease from hyperspectral data.
+  Graduate Research Assistant in the [Smart Systems Engineering Lab](https://shse.eng.auburn.edu/)
+  with Dr. Tanzeel U. Rehman. I build computer vision and machine learning systems for agriculture:
+  tracking and counting plants for nursery inventory, estimating 3D canopy volume from multi-view
+  imagery, and measuring plant disease from hyperspectral data.
 
   Before Auburn, I was an AI Engineer at Intelligent Machines Limited in Dhaka, and I hold a
   B.Sc. in Software Engineering from the Islamic University of Technology. Outside the lab I

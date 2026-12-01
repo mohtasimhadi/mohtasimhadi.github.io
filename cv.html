@@ -18,6 +18,7 @@ permalink: /cv/
       <div class="tl-body">
         <div class="tl-row"><h3>{{ e.degree }}</h3><span class="tl-date">{{ e.dates }}</span></div>
         <div class="tl-row tl-sub"><span>{{ e.institution }}</span><span>{{ e.location }}</span></div>
+        {% if e.note %}<p class="tl-note">{{ e.note }}</p>{% endif %}
         {% if e.thesis %}<p class="tl-note">Thesis: <em>{{ e.thesis }}</em></p>{% endif %}
       </div>
     </li>
@@ -33,7 +34,8 @@ permalink: /cv/
       {% if e.logo %}<img class="tl-logo" src="{{ e.logo | relative_url }}" alt="" width="44" height="44" loading="lazy">{% endif %}
       <div class="tl-body">
         <div class="tl-row"><h3>{{ e.role }}</h3><span class="tl-date">{{ e.dates }}</span></div>
-        <div class="tl-row tl-sub"><span>{{ e.org }}</span><span>{{ e.location }}</span></div>
+        <div class="tl-row tl-sub"><span>{% if e.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</span><span>{{ e.location }}</span></div>
+        {% if e.note %}<p class="tl-note">{{ e.note }}</p>{% endif %}
       </div>
     </li>
     {% endfor %}

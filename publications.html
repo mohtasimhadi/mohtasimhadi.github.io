@@ -4,6 +4,7 @@ title: Publications
 permalink: /publications/
 lede: Peer-reviewed articles, manuscripts in progress, and conference presentations. My name is shown in bold.
 ---
+{% include citestats.html %}
 {% assign pubs = site.data.publications %}
 <nav class="toc" aria-label="Sections">
   {% for s in pubs.sections %}{% assign n = pubs[s.key] | size %}{% if n > 0 %}<a href="#{{ s.key }}">{{ s.title }} <span class="count">{{ n }}</span></a>{% endif %}{% endfor %}
