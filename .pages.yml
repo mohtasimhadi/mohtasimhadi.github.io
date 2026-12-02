@@ -1,0 +1,344 @@
+# Pages CMS (https://pagescms.org) configuration.
+# Open https://app.pagescms.org, sign in with GitHub and pick this repository.
+# Every save is a normal commit to master, and GitHub Pages rebuilds the site in about a minute.
+
+settings:
+  content:
+    # Keep any keys in a file that this config doesn't describe (never silently drop data).
+    merge: true
+
+media:
+  - name: images
+    label: Images
+    input: assets/img
+    output: /assets/img
+    categories: [image]
+    rename: safe
+  - name: files
+    label: Files (PDFs)
+    input: assets/files
+    output: /assets/files
+    categories: [document]
+    rename: safe
+
+components:
+  link:
+    type: object
+    list: { collapsible: { collapsed: true, summary: "{label}" } }
+    fields:
+      - { name: label, type: string, required: true }
+      - { name: url, label: URL, type: string, required: true, description: "Full URL, or a site path like /research/kbtrack/" }
+
+  publication:
+    type: object
+    list: { collapsible: { collapsed: true, summary: "{year} · {title}" } }
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: authors, type: string, required: true, description: 'e.g. "Rafi, M. H., Ahmed, F., & Rehman, T. U."' }
+      - { name: venue, type: string }
+      - { name: details, type: string, description: "Volume, issue, pages or article number" }
+      - { name: year, type: number }
+      - { name: doi, label: DOI, type: string, description: "Just the DOI, e.g. 10.1016/j.compag.2026.112307. Citation counts are fetched from it every Monday." }
+      - { name: selected, label: Show on home page, type: boolean, default: false }
+      - { name: oa, label: Open Access, type: boolean, default: false }
+      - { name: badges, type: string, list: true, description: 'Short tags like "IF 10.3" or "CORE A*"' }
+      - { name: preprint, type: string, description: URL }
+      - { name: pdf, label: PDF, type: string, description: URL }
+      - { name: code, type: string, description: URL }
+      - { name: slides, type: string, description: URL }
+      - { name: project, type: string, description: "A site path like /research/kbtrack/ (becomes a Project page link) or a URL" }
+      - name: bibtex
+        label: BibTeX
+        type: code
+        options: { format: markdown }
+        description: 'Adds a "BibTeX" copy button. Get it with: curl -LH "Accept: application/x-bibtex" https://doi.org/<doi>'
+
+  talk:
+    type: object
+    list: { collapsible: { collapsed: true, summary: "{date} · {title}" } }
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: authors, type: string }
+      - { name: event, type: string }
+      - { name: place, type: string }
+      - { name: date, type: string, description: 'Free text, e.g. "Aug 3–7, 2026"' }
+      - { name: slides, type: string, description: "URL or /assets/files/... path" }
+      - { name: poster_pdf, label: Poster PDF, type: string, description: "URL or /assets/files/... path" }
+      - { name: video, type: string, description: URL }
+
+  repo:
+    type: object
+    list: { collapsible: { collapsed: true, summary: "{name}" } }
+    fields:
+      - { name: name, type: string, required: true }
+      - { name: repo, type: string, description: '"owner/name" on GitHub. Stars and language are filled in automatically every Monday.' }
+      - { name: blurb, type: text }
+      - { name: role, type: string, description: 'Optional, e.g. "Lead author"' }
+      - { name: tags, type: string, list: true }
+      - { name: project, type: string, description: "Optional project page path, e.g. /research/kbtrack/" }
+      - { name: links, component: link }
+
+  book:
+    type: object
+    list: { collapsible: { collapsed: true, summary: "{title_en}" } }
+    fields:
+      - { name: title, label: Title (Bangla), type: string, required: true }
+      - { name: title_en, label: English title or transliteration, type: string }
+      - { name: credit, type: string, description: "Original author (for translations) or a short credit line" }
+      - { name: note, type: string }
+      - { name: goodreads, label: Goodreads URL, type: string }
+      - { name: cover, type: image, options: { media: images }, description: "Upload into books/. Older entries use just the file name; both work." }
+
+content:
+  # ---------------------------------------------------------------- frequent
+  - name: news
+    label: News
+    type: file
+    path: _data/news.yml
+    list: true
+    fields:
+      - { name: date, type: string, required: true, description: 'Free text: "Nov 2026" or "2026". Newest item goes FIRST (drag it to the top).' }
+      - name: text
+        type: text
+        required: true
+        description: "Markdown: **bold**, *italic*, [link text](https://...)"
+
+  - name: publications
+    label: Publications
+    type: file
+    path: _data/publications.yml
+    fields:
+      - name: journal
+        label: Journal articles
+        component: publication
+      - name: conference
+        label: Conference proceedings
+        component: publication
+      - name: review
+        label: Under review
+        component: publication
+      - name: preparation
+        label: In preparation
+        component: publication
+
+  - name: now
+    label: Now page
+    type: file
+    path: _data/now.yml
+    fields:
+      - { name: updated, type: date, options: { format: yyyy-MM-dd }, description: "Change this whenever you edit the page" }
+      - { name: location, type: string }
+      - name: sections
+        type: object
+        list: { collapsible: { summary: "{title}" } }
+        fields:
+          - { name: title, type: string }
+          - { name: items, type: text, list: true, description: "Markdown allowed" }
+
+  - name: press
+    label: Press
+    type: file
+    path: _data/press.yml
+    list: true
+    fields:
+      - { name: date, type: date, options: { format: yyyy-MM-dd }, required: true, description: "Newest first (drag new items to the top)" }
+      - { name: outlet, type: string, required: true, description: 'e.g. "SSE Lab news"' }
+      - { name: title, type: string, required: true }
+      - { name: url, label: URL, type: string, required: true }
+      - { name: about, type: string, description: "Optional project name, e.g. KBTrack" }
+      - { name: featured, type: boolean, default: false }
+
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    create: { label: New post }
+    view:
+      fields: [title, date]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: description, type: string, description: "One-sentence summary for the blog list and link previews" }
+      - { name: tags, type: string, list: true }
+      - name: body
+        type: rich-text
+        options:
+          preserve:
+            - { start: "{%", end: "%}" }
+            - { start: "{{", end: "}}" }
+
+  # ---------------------------------------------------------------- research
+  - name: projects-cards
+    label: Research cards
+    type: file
+    path: _data/projects.yml
+    list: true
+    fields:
+      - { name: theme, type: string, required: true }
+      - { name: blurb, type: text }
+      - name: projects
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, type: string, required: true, description: "Short name. A project page links to the card through this." }
+          - { name: title, type: string }
+          - { name: summary, type: text }
+          - { name: tags, type: string, list: true }
+          - { name: venue, type: string }
+          - { name: image, type: image, options: { media: images }, description: "16:9, in assets/img/projects/" }
+          - name: image_fit
+            type: select
+            options: { values: [cover, contain] }
+            description: "contain for diagrams, cover (default) for photos"
+          - { name: image_credit, type: string }
+          - { name: links, component: link }
+
+  - name: project-pages
+    label: Project pages
+    type: collection
+    path: _projects
+    filename: "{primary}.md"
+    create: { label: New project page }
+    view:
+      fields: [title, order]
+      primary: title
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, type: string, required: true, description: "The file name becomes the URL: /research/<file-name>/" }
+      - { name: project, type: string, required: true, description: "Exact name of the matching card in Research cards" }
+      - { name: order, type: number, description: "Position in previous/next navigation" }
+      - { name: lede, type: text }
+      - { name: pub_title, label: Publication title, type: string, description: "Exact title of the paper in Publications (shows it with citations and BibTeX)" }
+      - name: facts
+        label: Stat tiles
+        type: object
+        list: { collapsible: { summary: "{value} {label}" } }
+        fields:
+          - { name: value, type: string }
+          - { name: label, type: string }
+      - name: extra_links
+        type: object
+        list: true
+        fields:
+          - { name: label, type: string }
+          - { name: url, label: URL, type: string }
+          - { name: internal, type: boolean, description: "On for links within this site" }
+      - { name: hide_image, type: boolean }
+      - { name: splat, type: string, description: "Optional 3D Gaussian splat, e.g. /assets/splats/blueberry.splat" }
+      - name: body
+        type: code
+        options: { format: markdown }
+        description: "Markdown. Keeps {% include compare.html ... %} and {% include splat.html ... %} exactly as written."
+
+  - name: software
+    label: Software
+    type: file
+    path: _data/software.yml
+    fields:
+      - { name: featured, component: repo }
+      - { name: more, label: More repositories, component: repo }
+
+  # ---------------------------------------------------------------- about & CV
+  - name: profile
+    label: Profile & bio
+    type: file
+    path: _data/profile.yml
+    fields:
+      - { name: name, type: string }
+      - { name: role, type: string }
+      - { name: affiliation, type: string }
+      - { name: lab_url, label: Lab URL, type: string }
+      - { name: location, type: string }
+      - { name: photo, type: image, options: { media: images } }
+      - { name: email, type: string }
+      - name: links
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{label}" } }
+        fields:
+          - { name: label, type: string }
+          - name: icon
+            type: select
+            options: { values: [mail, scholar, orcid, github, linkedin, book, file, external, rss] }
+          - { name: url, label: URL, type: string }
+          - { name: footer_only, type: boolean, description: "Show only in the footer, not as a big button on Home" }
+      - { name: bio, type: text, description: "Markdown allowed. Separate paragraphs with a blank line." }
+      - { name: interests, type: string, list: true }
+
+  - name: cv
+    label: CV
+    type: file
+    path: _data/cv.yml
+    fields:
+      - name: education
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{degree}" } }
+        fields:
+          - { name: degree, type: string }
+          - { name: institution, type: string }
+          - { name: location, type: string }
+          - { name: dates, type: string }
+          - { name: logo, type: image, options: { media: images } }
+          - { name: note, type: string }
+          - { name: thesis, type: string }
+      - name: experience
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{role} · {org}" } }
+        fields:
+          - { name: role, type: string }
+          - { name: org, label: Organization, type: string }
+          - { name: url, label: URL, type: string }
+          - { name: note, type: string }
+          - { name: location, type: string }
+          - { name: dates, type: string }
+          - { name: logo, type: image, options: { media: images } }
+      - name: presentations
+        type: object
+        fields:
+          - { name: oral, label: Oral presentations, component: talk }
+          - { name: poster, label: Posters, component: talk }
+      - name: fellowships
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{dates} · {name}" } }
+        fields:
+          - { name: name, type: string }
+          - { name: amount, type: string }
+          - { name: dates, type: string }
+      - name: awards
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{year} · {title}" } }
+        fields:
+          - { name: title, type: string }
+          - { name: event, type: string }
+          - { name: year, type: number }
+      - name: reviewing
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{year} · {venue}" } }
+        fields:
+          - { name: venue, type: string }
+          - { name: year, type: number }
+      - { name: affiliations, type: string, list: true }
+
+  - name: books
+    label: Books (Writing)
+    type: file
+    path: _data/books.yml
+    fields:
+      - name: original
+        label: Original works
+        component: book
+      - name: translations
+        component: book
+      - name: anthologies
+        component: book
+
+  - name: nav
+    label: Menu
+    type: file
+    path: _data/nav.yml
+    list: true
+    fields:
+      - { name: title, type: string }
+      - { name: url, label: URL, type: string }
+      - { name: requires_posts, type: boolean, description: "Hide until at least one blog post exists" }

@@ -5,7 +5,17 @@ deployed by GitHub Pages straight from the `master` branch (no build workflow).
 
 ## Updating content
 
-Almost everything lives in YAML files under `_data/`, so you rarely need to touch HTML.
+**Easiest: [Pages CMS](https://app.pagescms.org).** Sign in with GitHub, install its app on this repository,
+and you get forms for news, publications, the Now page, press, blog posts, project pages, software, profile,
+CV, books and the menu, plus image and PDF uploads. Each save is a commit to `master`, and the site rebuilds
+in about a minute. The forms are defined in `.pages.yml`. Notes:
+
+- New list items are added at the bottom, so drag new news and press items to the **top**.
+- Saving a data file through the CMS rewrites it and drops its `#` comments. The data itself is kept,
+  including keys the forms don't show (`merge: true`). Field help now lives in the CMS forms.
+- Book covers and other images can be uploaded from the image fields. Older book entries keep just a file name.
+
+You can also edit the files directly. Almost everything lives in YAML files under `_data/`, so you rarely need to touch HTML.
 
 | What | File |
 | --- | --- |

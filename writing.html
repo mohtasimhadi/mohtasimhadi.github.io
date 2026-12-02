@@ -25,7 +25,8 @@ lede: Away from research, I write fiction in Bangla and translate books I love, 
       {% for b in items %}
       <li class="book" data-reveal>
         {% if b.goodreads %}<a class="book-link" href="{{ b.goodreads }}">{% else %}<div class="book-link">{% endif %}
-          <div class="book-cover"><img src="{{ '/assets/img/books/' | append: b.cover | relative_url }}" alt="Cover of {{ b.title_en }}" loading="lazy"></div>
+          {% if b.cover contains "/" %}{% assign cover = b.cover %}{% else %}{% assign cover = '/assets/img/books/' | append: b.cover %}{% endif %}
+          <div class="book-cover"><img src="{{ cover | relative_url }}" alt="Cover of {{ b.title_en }}" loading="lazy"></div>
           <p class="book-title" lang="bn">{{ b.title }}</p>
           <p class="book-en">{{ b.title_en }}</p>
           {% if b.credit %}<p class="book-credit">{{ b.credit }}</p>{% endif %}
