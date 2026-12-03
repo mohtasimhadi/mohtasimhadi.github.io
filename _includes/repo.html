@@ -1,7 +1,15 @@
 {%- assign r = include.r -%}
 {%- assign key = r.repo | downcase -%}
 {%- assign gh = site.data.github.repos[key] -%}
-<article class="repo{% if include.big %} repo--big{% endif %}" data-reveal>
+<article class="repo{% if include.big %} repo--big{% endif %}{% if include.big and r.vignette %} repo--sketch{% endif %}" data-reveal>
+  {% if include.big and r.vignette %}
+  <div class="repo-sketch lab-stage" data-vignette="{{ r.vignette }}">
+    <canvas></canvas>
+    <span class="lab-live mono-sm"><i aria-hidden="true"></i> live</span>
+    <span class="lab-hint mono-sm" data-vg-hint aria-hidden="true"></span>
+    <span class="lab-readout mono-sm" data-vg-readout aria-hidden="true"></span>
+  </div>
+  {% endif %}
   <header class="repo-head">
     <h3><a href="https://github.com/{{ r.repo }}">{{ r.name }}</a></h3>
     <span class="repo-path mono-sm">{{ r.repo }}</span>

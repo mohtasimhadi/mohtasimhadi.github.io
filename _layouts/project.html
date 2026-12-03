@@ -9,7 +9,7 @@ layout: default
   <a class="back-link" href="{{ '/research/' | relative_url }}">{% include icon.html name="back" %} All research</a>
   <header class="project-head">
     {% if theme_name %}<p class="eyebrow">{{ theme_name }}</p>{% endif %}
-    <h1>{{ page.title }}</h1>
+    <h1 class="project-title">{{ page.title }}</h1>
     {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
     <div class="project-meta">
       {% if pr.venue %}<span class="card-venue">{{ pr.venue }}</span>{% endif %}
@@ -23,6 +23,19 @@ layout: default
   <dl class="facts">
     {% for f in page.facts %}<div class="fact" data-reveal><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
   </dl>
+  {% endif %}
+
+  {% if pr.vignette %}
+  <figure class="project-sketch">
+    <div class="lab-stage" data-vignette="{{ pr.vignette }}">
+      <canvas></canvas>
+      <span class="lab-live mono-sm"><i aria-hidden="true"></i> live sketch</span>
+      <span class="lab-hint mono-sm" data-vg-hint aria-hidden="true"></span>
+      <span class="lab-readout mono-sm" data-vg-readout aria-hidden="true"></span>
+    </div>
+    {% if pr.sketch_note %}<figcaption>{{ pr.sketch_note }} <span class="muted">A simplified illustration, not model output.</span></figcaption>{% endif %}
+  </figure>
+  <script src="{{ '/assets/js/vignettes.js' | relative_url }}" defer></script>
   {% endif %}
 
   {% if pr.image and page.hide_image != true %}

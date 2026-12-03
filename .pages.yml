@@ -76,6 +76,10 @@ components:
       - { name: role, type: string, description: 'Optional, e.g. "Lead author"' }
       - { name: tags, type: string, list: true }
       - { name: project, type: string, description: "Optional project page path, e.g. /research/kbtrack/" }
+      - name: vignette
+        label: Live sketch (featured only)
+        type: select
+        options: { values: [track, "track:motion", "track:quality", "points:azalea", "points:blueberry", spectral, xylem, rows, music, gradcam, berries] }
       - { name: links, component: link }
 
   book:
@@ -175,6 +179,7 @@ content:
     list: true
     fields:
       - { name: theme, type: string, required: true }
+      - { name: short, type: string, description: "Short name for the sticky theme bar on the Research page" }
       - { name: blurb, type: text }
       - name: projects
         type: object
@@ -191,6 +196,12 @@ content:
             options: { values: [cover, contain] }
             description: "contain for diagrams, cover (default) for photos"
           - { name: image_credit, type: string }
+          - name: vignette
+            label: Live sketch
+            type: select
+            options: { values: [track, "track:motion", "track:quality", "points:azalea", "points:blueberry", spectral, xylem, rows, music, gradcam, berries] }
+            description: "Animated sketch shown on the Research page and the project page"
+          - { name: sketch_note, label: Sketch caption, type: text, description: "One sentence explaining what the sketch shows" }
           - { name: links, component: link }
 
   - name: project-pages
@@ -275,7 +286,7 @@ content:
           - { name: label, type: string }
           - name: icon
             type: select
-            options: { values: [mail, scholar, orcid, github, linkedin, book, file, external, rss] }
+            options: { values: [mail, scholar, orcid, github, linkedin, facebook, instagram, book, file, external, rss] }
           - { name: url, label: URL, type: string }
           - { name: footer_only, type: boolean, description: "Show only in the footer, not as a big button on Home" }
       - { name: bio, type: text, description: "Markdown allowed. Separate paragraphs with a blank line." }

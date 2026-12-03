@@ -2,20 +2,54 @@
 layout: page
 title: Research
 permalink: /research/
-lede: I work on computer vision and machine learning for agriculture, building systems that count, measure and monitor plants at scale so growers and breeders can make better decisions.
+lede: I work on machine vision, physical AI and explainable AI, and on building them into systems that hold up in the field. Each theme below has a live sketch you can play with. Hover a project to switch it.
+scripts:
+  - /assets/js/vignettes.js
 ---
+<nav class="themebar" data-themebar aria-label="Research themes">
+  {% for th in site.data.projects %}<a href="#{{ th.theme | slugify }}"><span class="mono-sm">{{ forloop.index | prepend: '0' }}</span>{{ th.short | default: th.theme }}</a>{% endfor %}
+</nav>
+
 {% for th in site.data.projects %}
-<section class="section">
+{%- assign lead = nil -%}{%- for pr in th.projects -%}{%- if pr.vignette and lead == nil -%}{%- assign lead = pr -%}{%- endif -%}{%- endfor -%}
+{%- assign leadpage = nil -%}{%- if lead -%}{%- assign leadpage = site.projects | where: "project", lead.name | first -%}{%- endif -%}
+<section class="section research-theme" id="{{ th.theme | slugify }}">
   <h2 class="section-title">{{ th.theme }}</h2>
   {% if th.blurb %}<p class="section-blurb">{{ th.blurb }}</p>{% endif %}
+
+  {% if lead %}
+  <div class="lab" data-lab>
+    <div class="lab-stage" data-vignette="{{ lead.vignette }}">
+      <canvas></canvas>
+      <span class="lab-live mono-sm"><i aria-hidden="true"></i> live sketch</span>
+      <span class="lab-hint mono-sm" data-vg-hint aria-hidden="true"></span>
+      <span class="lab-readout mono-sm" data-vg-readout aria-hidden="true"></span>
+    </div>
+    <div class="lab-side">
+      <div class="lab-tabs" role="tablist" aria-label="Projects in {{ th.theme }}">
+        {% for pr in th.projects %}{% if pr.vignette %}{% assign pp = site.projects | where: "project", pr.name | first %}
+        <button type="button" role="tab" aria-selected="{% if pr.name == lead.name %}true{% else %}false{% endif %}" data-name="{{ pr.name }}" data-scene="{{ pr.vignette }}" data-title="{{ pr.title | escape }}" data-note="{{ pr.sketch_note | escape }}"{% if pp %} data-href="{{ pp.url | relative_url }}"{% endif %}>{{ pr.name }}</button>
+        {% endif %}{% endfor %}
+      </div>
+      <p class="lab-title" data-lab-title>{{ lead.title }}</p>
+      <p class="lab-note" data-lab-note aria-live="polite">{{ lead.sketch_note }}</p>
+      <a class="link-chip link-chip--internal lab-open" data-lab-open href="{% if leadpage %}{{ leadpage.url | relative_url }}{% else %}#{% endif %}"{% unless leadpage %} hidden{% endunless %}>Open project {% include icon.html name="arrow" %}</a>
+    </div>
+  </div>
+  {% endif %}
+
   <div class="cards">
     {% for pr in th.projects %}
     {% assign ppage = site.projects | where: "project", pr.name | first %}
-    <article class="card{% if ppage %} card--linked{% endif %}" data-reveal>
+    <article class="card{% if ppage %} card--linked{% endif %}" data-reveal{% if pr.vignette %} data-scene-for="{{ pr.name }}"{% endif %}>
+      {% if pr.image == nil and pr.vignette %}
+      <figure class="card-visual card-visual--sketch" data-vignette="{{ pr.vignette }}"><canvas></canvas><figcaption>Live sketch · {{ pr.name }}</figcaption></figure>
+      {% else %}
       <figure class="card-visual{% unless pr.image %} card-visual--type{% endunless %}{% if pr.image_fit == 'contain' %} card-visual--contain{% endif %}">
         {% if pr.image %}<img src="{{ pr.image | relative_url }}" alt="{{ pr.image_credit | default: pr.title }}" loading="lazy">{% else %}<span>{{ pr.name }}</span>{% endif %}
         {% if pr.image_credit %}<figcaption>{{ pr.image_credit }}</figcaption>{% endif %}
       </figure>
+      {% endif %}
       <div class="card-body">
         <h3>{% if ppage %}<a class="card-link" href="{{ ppage.url | relative_url }}">{{ pr.title }}</a>{% else %}{{ pr.title }}{% endif %}</h3>
         <p>{{ pr.summary }}</p>
@@ -31,3 +65,5 @@ lede: I work on computer vision and machine learning for agriculture, building s
   </div>
 </section>
 {% endfor %}
+
+<p class="muted mono-sm sketch-note">The sketches are simplified illustrations of each idea, drawn live in your browser. They aren't model output.</p>

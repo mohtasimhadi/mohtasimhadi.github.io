@@ -66,6 +66,21 @@ The body is Markdown. Two extras can go anywhere in it:
 The interactive KBTrack explainer is `research/kbtrack-how-it-works.html` + `assets/js/explainer.js`
 (a scripted toy scene; link to a step with `#step-3`).
 
+## Live sketches (Research, Software, project pages)
+
+`assets/js/vignettes.js` draws a small interactive canvas sketch for each project. Pick one with
+`vignette:` on a card in `_data/projects.yml` (plus a one-line `sketch_note:`) or on a featured repo in
+`_data/software.yml`. Available sketches: `track`, `track:motion`, `track:quality`, `points:azalea`,
+`points:blueberry`, `spectral`, `xylem`, `rows`, `music`, `gradcam`, `berries`. They animate only while
+on screen, follow the light/dark theme and become still frames with reduced motion. Clicking from the
+Research page into a project morphs the title and sketch into the project page (view transitions).
+
+The home-page map (`_includes/places-map.svg`) is generated from [Natural Earth](https://www.naturalearthdata.com/)
+1:50m boundaries (public domain). To add a place, edit the `places` list in `.github/scripts/places_map.py`, download
+`ne_50m_admin_0_countries.geojson` and `ne_50m_admin_1_states_provinces.geojson` (from the
+[natural-earth-vector](https://github.com/nvkelso/natural-earth-vector/tree/master/geojson) repo) into a folder, then run
+`python3 .github/scripts/places_map.py <that-folder> _includes/places-map.svg`.
+
 ## Little extras
 
 - The home hero follows the theme: a sunlit field in light mode, fireflies in dark mode. Visitors can click

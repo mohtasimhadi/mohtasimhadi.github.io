@@ -59,22 +59,8 @@ scripts:
     <div class="bento">
 
       <article class="tile tile-map" data-reveal>
-        <svg class="map" viewBox="0 0 520 210" role="img" aria-label="An arc from Auburn, Alabama to Jamalpur, Bangladesh">
-          <defs>
-            <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2"/></pattern>
-          </defs>
-          <rect class="map-dots" width="520" height="210" fill="url(#dots)"/>
-          <path id="route" class="route" d="M95,150 Q260,-20 430,140"/>
-          <circle class="pin pin-a" cx="95" cy="150" r="7"/>
-          <circle class="pin pin-b" cx="430" cy="140" r="7"/>
-          <circle class="pin-pulse" cx="95" cy="150" r="7"/>
-          <circle class="traveler" r="4.5">
-            <animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#route"/></animateMotion>
-          </circle>
-          <text class="map-label" x="95" y="182" text-anchor="middle">Auburn, AL</text>
-          <text class="map-label" x="430" y="172" text-anchor="middle">Jamalpur, BD</text>
-        </svg>
-        <p>Born in <strong>Jamalpur, Bangladesh</strong>. Now in <strong>Auburn, Alabama</strong>, about <span class="mono">13,600 km</span> from home.</p>
+        <div class="places-wrap">{% include places-map.svg %}</div>
+        <p>Places I've called home: born in <strong>Jamalpur</strong>, then <strong>Mymensingh</strong>, <strong>Sylhet</strong>, <strong>Habiganj</strong>, <strong>Gazipur</strong> and <strong>Dhaka</strong> in Bangladesh, <strong>Bhaktapur</strong> in Nepal, and <strong>Orlando</strong>, Florida. Now in <strong>Auburn, Alabama</strong>, about <span class="mono">13,600 km</span> from where it started.</p>
       </article>
 
       <article class="tile tile-name" data-reveal>
@@ -82,21 +68,14 @@ scripts:
         <p>My name in Bangla, the language I write my books in.</p>
       </article>
 
-      <article class="tile tile-stat" data-reveal>
-        <p class="big-num"><span data-count="98.7" data-decimals="1">98.7</span><small>%</small></p>
-        <p>counting accuracy for <a href="{{ '/research/kbtrack/' | relative_url }}">KBTrack</a>, our system that tracks nursery plants through dense, overlapping canopies. <a href="{{ '/research/kbtrack/how-it-works/' | relative_url }}">See how it works</a>.</p>
-      </article>
-
-      <article class="tile tile-stat tile-cite" data-reveal>
-        {% if cs %}
-        <p class="big-num"><span data-count="{{ cs.cited_by }}">{{ cs.cited_by }}</span><small>citations</small></p>
-        <p>h-index <b class="mono">{{ cs.h_index }}</b>, updated weekly. See all <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
-        {% endif %}
-      </article>
-
       <article class="tile tile-honor" data-reveal>
         <p class="honor-mark"><span class="mono-sm">Fellow · 2026–2030</span>Charles E. Gavin Fellowship</p>
         <p>Auburn University's Gavin Fellowship supports my Ph.D. in Biosystems Engineering.</p>
+      </article>
+
+      <article class="tile tile-stat" data-reveal>
+        <p class="big-num"><span data-count="98.7" data-decimals="1">98.7</span><small>%</small></p>
+        <p>counting accuracy for <a href="{{ '/research/kbtrack/' | relative_url }}">KBTrack</a>, our system that tracks nursery plants through dense, overlapping canopies. <a href="{{ '/research/kbtrack/how-it-works/' | relative_url }}">See how it works</a>.</p>
       </article>
 
       <a class="tile tile-books" href="{{ '/writing/' | relative_url }}" data-reveal>
@@ -113,9 +92,11 @@ scripts:
         <p><strong>Florabot</strong>, our nursery robot, won the <a href="{{ '/news/#press' | relative_url }}"><strong>Excellence in Productivity</strong> award</a> at the FIRA USA Farm Robotics Challenge 2024, Auburn's first award there. We were finalists again in 2026. I like it when the code gets wheels.</p>
       </article>
 
-      <article class="tile tile-quote" data-reveal>
-        <p class="quote">“Idealizing a utopia while living in a nutshell.”</p>
-        <p class="muted">My Goodreads bio. Favorite poet: <strong>Jibanananda Das</strong>.</p>
+      <article class="tile tile-stat tile-cite" data-reveal>
+        {% if cs %}
+        <p class="big-num"><span data-count="{{ cs.cited_by }}">{{ cs.cited_by }}</span><small>citations</small></p>
+        <p>h-index <b class="mono">{{ cs.h_index }}</b>, updated weekly. See all <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
+        {% endif %}
       </article>
 
       <article class="tile tile-awards" data-reveal>

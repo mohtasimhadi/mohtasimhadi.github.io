@@ -5,13 +5,19 @@
 #   image_fit: contain                    (for diagrams; photos default to cover)
 #   image_credit: "..."                   (small caption under the image)
 #   links: [{label, url}]
+#   vignette: live sketch on the Research page (track, track:motion, track:quality, points:azalea,
+#             points:blueberry, spectral, xylem, rows, music, gradcam, berries)
+#   sketch_note: one sentence explaining what the sketch shows
 
 - theme: Nursery inventory & plant tracking
+  short: Plant tracking
   blurb: >-
     Counting and tracking thousands of container plants in commercial nurseries, from
     ground-robot video, so growers can keep an accurate inventory without counting by hand.
   projects:
     - name: KBTrack
+      vignette: "track"
+      sketch_note: "A nursery bed rolls past the camera. Each plant gets a box and an ID the moment it crosses the scan line, and keeps it, so it is counted exactly once."
       title: Cloud-enabled temporal identity inference for plant counting
       summary: >-
         Combines an ensemble of YOLOv11 segmentation models with a ByteTrack-based temporal identity
@@ -29,6 +35,8 @@
         - label: Code
           url: https://github.com/sse-auburn/KBTrack
     - name: ONurMOT
+      vignette: "track:motion"
+      sketch_note: "The camera shakes as the robot drives. Estimating that motion keeps every box locked to its plant, so IDs don't jump."
       title: Camera-motion-aware plant tracking and counting
       summary: >-
         A multi-object tracker that compensates for camera motion when associating plants
@@ -36,6 +44,8 @@
       tags: [Multi-object tracking, Camera motion]
       venue: Under review, CASE 2026
     - name: Inventory QA
+      vignette: "track:quality"
+      sketch_note: "Beyond counting: every plant is graded by how full and healthy its canopy looks."
       title: End-to-end inventory and quality assessment
       summary: >-
         End-to-end deep learning that counts nursery plants and assesses their quality in the
@@ -47,11 +57,14 @@
           url: https://doi.org/10.1007/s42853-026-00322-2
 
 - theme: 3D plant phenotyping
+  short: 3D phenotyping
   blurb: >-
     Recovering plant height and canopy volume from multi-view imagery with modern 3D
     reconstruction, including generative models for densely packed plants that hide each other.
   projects:
     - name: MV-Diffusion
+      vignette: "points:azalea"
+      sketch_note: "Cameras orbit a densely packed azalea. Their views are fused into one 3D canopy to read off height and volume."
       title: Multi-view diffusion fusion for canopy volume
       summary: >-
         Confidence-weighted fusion of diffusion-generated views to estimate the 3D canopy volume of
@@ -59,6 +72,8 @@
       tags: [Diffusion models, 3D reconstruction]
       venue: Under review, EAAI · Oral at ASHS 2026
     - name: 3DGS Blueberry
+      vignette: "points:blueberry"
+      sketch_note: "A fixed multi-camera rig captures a blueberry bush, and Gaussian splats rebuild it in 3D for height and canopy volume."
       title: Pose-guided multi-camera Gaussian splatting
       summary: >-
         Multi-camera 3D Gaussian Splatting guided by camera pose, used to estimate blueberry bush
@@ -70,11 +85,14 @@
           url: https://doi.org/10.1016/j.atech.2026.102796
 
 - theme: Disease & anatomy phenotyping
+  short: Disease & anatomy
   blurb: >-
     Measuring plant traits that are hard to see by eye, from disease severity in hyperspectral
     imagery to root anatomy under the microscope.
   projects:
     - name: Peach Spot
+      vignette: "spectral"
+      sketch_note: "A peach leaf, one wavelength at a time. Bacterial-spot lesions separate from healthy tissue around the red edge and near-infrared."
       title: Bacterial spot severity from hyperspectral imagery
       summary: >-
         SpotNeSy: neurosymbolic learning grounded in laboratory measurements, estimating foliar
@@ -88,6 +106,8 @@
         - label: Preprint
           url: https://doi.org/10.5281/zenodo.24118920
     - name: XylemVision
+      vignette: "xylem"
+      sketch_note: "A root cross-section: xylem vessels are found, outlined and measured in micrometres, then the whole root area."
       title: Root anatomy quantification in peanut
       summary: >-
         Uses knowledge distillation with DINOv2 to train YOLO / RT-DETR detectors, with
@@ -106,11 +126,14 @@
           url: https://xylemvision.eng.auburn.edu/
 
 - theme: Agricultural robotics
+  short: Robotics
   blurb: >-
     Getting ground robots to drive themselves through nursery beds, and competing with them
     at farm robotics challenges.
   projects:
     - name: Nav
+      vignette: "rows"
+      sketch_note: "The robot finds both bed edges, follows the centerline between them, and steers back when it gets pushed off course."
       title: Autonomous navigation in ornamental crop production
       summary: >-
         Vision and sensor fusion for autonomous robot navigation through ornamental nursery
@@ -124,9 +147,12 @@
           url: https://doi.org/10.1016/j.atech.2026.102727
 
 - theme: Beyond agriculture
+  short: Beyond agriculture
   blurb: Side projects in machine learning, plus where my research started.
   projects:
     - name: South Asian Music
+      vignette: "music"
+      sketch_note: "A melody as a spectrogram, labelled in sargam: the kind of structure a language model has to understand before it can generate music."
       title: LLMs for South Asian music
       summary: >-
         A benchmark and evaluation of how well large language models understand and generate South
@@ -140,6 +166,8 @@
         - label: Paper
           url: https://doi.org/10.18653/2026.findings-emnlp.626
     - name: Pest ID
+      vignette: "gradcam"
+      sketch_note: "Grad-CAM shows where the classifier looks. Cover the insect and its confidence collapses, a quick check that the explanation is faithful."
       title: Deep learning for crop pest recognition
       summary: >-
         My undergraduate work: a critical review of deep learning for crop pest classification,

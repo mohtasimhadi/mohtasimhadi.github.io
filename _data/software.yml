@@ -6,6 +6,7 @@
 featured:
   - name: KBTrack
     repo: sse-auburn/KBTrack
+    vignette: track
     blurb: >-
       Plant tracking and counting for ornamental nurseries. A YOLOv11 segmentation ensemble
       feeds a ByteTrack-based tracker with identity-switch and occlusion correction.
@@ -18,6 +19,7 @@ featured:
         url: /research/kbtrack/how-it-works/
   - name: XylemVision
     repo: sse-auburn/XylemVision
+    vignette: xylem
     blurb: >-
       A web app for root anatomy. Upload a microscope cross-section and get xylem vessels,
       vascular bundles and root area detected (YOLO + SAM) and measured in µm, with an
@@ -30,6 +32,7 @@ featured:
         url: https://xylemvision.eng.auburn.edu/
   - name: Bluebie
     repo: sse-auburn/bluebie
+    vignette: berries
     blurb: >-
       Blueberry Yield Analyzer. Upload a photo of a bush and a YOLO11l model detects the
       berries and counts green (immature) and ripe ones, on CPU. Includes accounts and roles,
@@ -40,6 +43,7 @@ featured:
         url: https://bluebie.eng.auburn.edu/
   - name: Vision-based navigation
     repo: mohtasimhadi/vision-based-navigation-system
+    vignette: rows
     blurb: >-
       A ROS 2 navigation stack that steers a Husky-style robot through crop rows using only
       a camera. It finds row boundaries and obstacles with edge-based vision and drives
