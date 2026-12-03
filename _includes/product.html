@@ -1,0 +1,12 @@
+{%- assign r = include.r -%}
+<article class="repo" data-reveal>
+  <header class="repo-head">
+    <h3><a href="{{ r.url }}">{{ r.name }}</a></h3>
+    {% if r.area %}<span class="repo-path mono-sm">{{ r.area }}</span>{% endif %}
+  </header>
+  <p>{{ r.blurb }}</p>
+  {% if r.tags %}<ul class="tags">{% for t in r.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+  <footer class="repo-foot">
+    <span class="repo-links"><a class="link-chip" href="{{ r.url }}">About {% include icon.html name="external" %}</a></span>
+  </footer>
+</article>

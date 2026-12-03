@@ -239,6 +239,23 @@ content:
     fields:
       - { name: featured, component: repo }
       - { name: more, label: More repositories, component: repo }
+      - name: industry
+        label: Industry products
+        type: object
+        fields:
+          - { name: org, label: Company, type: string }
+          - { name: url, label: URL, type: string }
+          - { name: when, type: string, description: 'e.g. "2022 – 2024"' }
+          - { name: blurb, type: text }
+          - name: products
+            type: object
+            list: { collapsible: { collapsed: true, summary: "{name}" } }
+            fields:
+              - { name: name, type: string, required: true }
+              - { name: url, label: URL, type: string }
+              - { name: area, type: string, description: 'Shown small next to the name, e.g. "Finance"' }
+              - { name: blurb, type: text }
+              - { name: tags, type: string, list: true }
 
   # ---------------------------------------------------------------- about & CV
   - name: profile

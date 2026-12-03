@@ -28,6 +28,16 @@ featured:
     links:
       - label: Live app
         url: https://xylemvision.eng.auburn.edu/
+  - name: Bluebie
+    repo: sse-auburn/bluebie
+    blurb: >-
+      Blueberry Yield Analyzer. Upload a photo of a bush and a YOLO11l model detects the
+      berries and counts green (immature) and ripe ones, on CPU. Includes accounts and roles,
+      an activity log, and Docker deployment with separate staging and production servers.
+    tags: [YOLO11, Streamlit, Docker]
+    links:
+      - label: Live app
+        url: https://bluebie.eng.auburn.edu/
   - name: Vision-based navigation
     repo: mohtasimhadi/vision-based-navigation-system
     blurb: >-
@@ -54,3 +64,43 @@ more:
   - name: This website
     repo: mohtasimhadi/mohtasimhadi.github.io
     blurb: Plain Jekyll, a little canvas, self-hosted fonts and no trackers.
+
+# Closed-source products from industry work (no repo, so no GitHub stats).
+industry:
+  org: Intelligent Machines
+  url: https://intelmachines.ai/
+  when: 2022 – 2024
+  blurb: >-
+    Before Auburn I was an AI Engineer at Intelligent Machines in Dhaka, which builds AI products
+    for businesses that sell through physical outlets. I worked on these four.
+  products:
+    - name: Dharapat
+      url: https://intelmachines.ai/work/dharapat
+      area: Finance
+      blurb: >-
+        Credit (CIB) analysis for banks. It extracts, structures and interprets credit-bureau data
+        automatically, replacing spreadsheet work with an auditable system and cutting analysis
+        from hours to minutes.
+      tags: [Document AI, Bank-grade security, Containerized]
+    - name: Biponon.ai
+      url: https://intelmachines.ai/work/biponon
+      area: Retail & FMCG
+      blurb: >-
+        Trade marketing on facts. Field teams check in with geo-verified, offline-first visits,
+        and computer vision checks the presence and quality of point-of-sale materials in photos
+        tied to each outlet.
+      tags: [Computer vision, Geo-verification, Offline-first]
+    - name: Bitoron.ai
+      url: https://intelmachines.ai/work/bitoron
+      area: Finance & incentives
+      blurb: >-
+        Leak-proof incentive disbursal and claims. Eligibility rules with maker-checker approval,
+        geo, time and photo evidence bound to each job, auto-reconciliation and audit trails.
+      tags: [Rules engine, Evidence capture, Reconciliation]
+    - name: Infinity Retail
+      url: https://intelmachines.ai/work/infinity-retail
+      area: Distribution
+      blurb: >-
+        Territory management in real time: hourly-refreshed sales metrics, automated
+        target-vs-achievement analytics and liquidity oversight, so territory plans actually happen.
+      tags: [Analytics, Real-time data, Distribution]

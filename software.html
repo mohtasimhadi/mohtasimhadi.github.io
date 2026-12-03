@@ -2,7 +2,7 @@
 layout: page
 title: Software
 permalink: /software/
-lede: Code from my research, released so others can use it, check it and build on it.
+lede: Code from my research, released so others can use it, check it and build on it, plus the products I worked on in industry.
 ---
 <section class="section">
   <h2 class="section-title">Research software</h2>
@@ -18,3 +18,15 @@ lede: Code from my research, released so others can use it, check it and build o
   </div>
   <p class="muted mono-sm repo-note">Repository stats refresh weekly from the GitHub API{% if site.data.github.updated %} · last change {{ site.data.github.updated | date: "%b %-d, %Y" }}{% endif %}. More on <a href="https://github.com/mohtasimhadi">GitHub</a> and the lab's <a href="https://github.com/sse-auburn">sse-auburn</a> organization.</p>
 </section>
+
+{% assign ind = site.data.software.industry %}
+{% if ind %}
+<section class="section" id="industry">
+  <h2 class="section-title">Industry · <a href="{{ ind.url }}">{{ ind.org }}</a> <span class="muted mono-sm">{{ ind.when }}</span></h2>
+  {% if ind.blurb %}<p class="section-blurb">{{ ind.blurb }}</p>{% endif %}
+  <div class="repos">
+    {% for r in ind.products %}{% include product.html r=r %}{% endfor %}
+  </div>
+  <p class="muted mono-sm repo-note">Closed-source products. The links go to their pages on intelmachines.ai.</p>
+</section>
+{% endif %}

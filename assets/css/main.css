@@ -1042,3 +1042,8 @@ body.writing .books { grid-template-columns: repeat(auto-fit, minmax(150px, 180p
 .xp-mode[hidden] { display: none; }
 .repo-path { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .splat-start[hidden] { display: none; }
+
+/* Software grid: two columns (every section holds an even number of cards), and long repo paths truncate inside the card. */
+.repos, .repos--featured { grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); }
+.repo, .repo-head { min-width: 0; }
+.repo-path { display: block; }
