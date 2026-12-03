@@ -77,9 +77,9 @@ components:
       - { name: tags, type: string, list: true }
       - { name: project, type: string, description: "Optional project page path, e.g. /research/kbtrack/" }
       - name: vignette
-        label: Live sketch (featured only)
+        label: Live sketch
         type: select
-        options: { values: [track, "track:motion", "track:quality", "points:azalea", "points:blueberry", spectral, xylem, rows, music, gradcam, berries] }
+        options: { values: [track, "track:motion", "track:quality", "points:azalea", "points:blueberry", spectral, xylem, rows, music, gradcam, berries, stitch, resnet, site, docs, shelf, claims, dash] }
       - { name: links, component: link }
 
   book:
@@ -165,6 +165,8 @@ content:
     fields:
       - { name: title, type: string, required: true }
       - { name: description, type: string, description: "One-sentence summary for the blog list and link previews" }
+      - { name: image, label: Cover image, type: image, options: { media: images }, description: "Shown on the blog card, at the top of the post and in link previews" }
+      - { name: image_caption, label: Cover caption, type: string }
       - { name: tags, type: string, list: true }
       - name: body
         type: code
@@ -199,7 +201,7 @@ content:
           - name: vignette
             label: Live sketch
             type: select
-            options: { values: [track, "track:motion", "track:quality", "points:azalea", "points:blueberry", spectral, xylem, rows, music, gradcam, berries] }
+            options: { values: [track, "track:motion", "track:quality", "points:azalea", "points:blueberry", spectral, xylem, rows, music, gradcam, berries, stitch, resnet, site, docs, shelf, claims, dash] }
             description: "Animated sketch shown on the Research page and the project page"
           - { name: sketch_note, label: Sketch caption, type: text, description: "One sentence explaining what the sketch shows" }
           - { name: links, component: link }
@@ -265,6 +267,10 @@ content:
               - { name: area, type: string, description: 'Shown small next to the name, e.g. "Finance"' }
               - { name: blurb, type: text }
               - { name: tags, type: string, list: true }
+              - name: vignette
+                label: Live sketch
+                type: select
+                options: { values: [track, "track:motion", "track:quality", "points:azalea", "points:blueberry", spectral, xylem, rows, music, gradcam, berries, stitch, resnet, site, docs, shelf, claims, dash] }
 
   # ---------------------------------------------------------------- about & CV
   - name: profile
@@ -358,6 +364,26 @@ content:
         component: book
       - name: anthologies
         component: book
+
+  - name: travel
+    label: Travel (About page)
+    type: file
+    path: _data/travel.yml
+    fields:
+      - name: countries
+        type: object
+        list: { collapsible: { collapsed: true, summary: "{name}" } }
+        fields:
+          - { name: name, type: string, required: true }
+          - { name: iso, label: ISO code, type: string, required: true, description: "3-letter country code, e.g. NPL, GBR. Colors the country on the world map." }
+          - { name: lat, type: number, description: "Pin latitude" }
+          - { name: lon, type: number, description: "Pin longitude" }
+          - { name: lived, type: boolean }
+          - { name: places, type: string, description: "Short line, e.g. cities visited" }
+      - { name: continents, type: number }
+      - { name: bd_districts, label: Districts in Bangladesh, type: number }
+      - { name: bd_missing, label: Districts not visited yet, type: string, list: true, description: "Lowercase, letters only, e.g. manikganj" }
+      - { name: homes, label: Places called home, type: number }
 
   - name: nav
     label: Menu

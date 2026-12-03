@@ -12,5 +12,7 @@
 - title: Blog
   url: /blog/
   requires_posts: true
+- title: About
+  url: /about/
 - title: CV
   url: /cv/

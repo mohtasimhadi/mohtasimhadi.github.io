@@ -54,19 +54,23 @@ featured:
 more:
   - name: Pest recognition (B.Sc. thesis)
     repo: mohtasimhadi/An-Efficient-Deep-Learning-Based-Approach-for-Recognizing-Agricultural-Pests-in-the-Wild
+    vignette: gradcam
     blurb: Thesis source and PDF on recognizing agricultural pests in the wild (IP102).
     project: /research/pest-recognition/
   - name: Panoramic image stitching
     repo: mohtasimhadi/image-stitching
+    vignette: stitch
     blurb: Frame extraction and feature-based panorama stitching for OAK-D Pro video.
     links:
       - label: LoFTR variant
         url: https://github.com/mohtasimhadi/LoFTR-based-image-stitching
   - name: ResNet exploration
     repo: mohtasimhadi/resnet_exploration
+    vignette: resnet
     blurb: Course project for COMP 6130 Data Mining at Auburn (Summer 2024).
   - name: This website
     repo: mohtasimhadi/mohtasimhadi.github.io
+    vignette: site
     blurb: Plain Jekyll, a little canvas, self-hosted fonts and no trackers.
 
 # Closed-source products from industry work (no repo, so no GitHub stats).
@@ -80,6 +84,7 @@ industry:
   products:
     - name: Dharapat
       url: https://intelmachines.ai/work/dharapat
+      vignette: docs
       area: Finance
       blurb: >-
         Credit (CIB) analysis for banks. It extracts, structures and interprets credit-bureau data
@@ -88,6 +93,7 @@ industry:
       tags: [Document AI, Bank-grade security, Containerized]
     - name: Biponon.ai
       url: https://intelmachines.ai/work/biponon
+      vignette: shelf
       area: Retail & FMCG
       blurb: >-
         Trade marketing on facts. Field teams check in with geo-verified, offline-first visits,
@@ -96,6 +102,7 @@ industry:
       tags: [Computer vision, Geo-verification, Offline-first]
     - name: Bitoron.ai
       url: https://intelmachines.ai/work/bitoron
+      vignette: claims
       area: Finance & incentives
       blurb: >-
         Leak-proof incentive disbursal and claims. Eligibility rules with maker-checker approval,
@@ -103,6 +110,7 @@ industry:
       tags: [Rules engine, Evidence capture, Reconciliation]
     - name: Infinity Retail
       url: https://intelmachines.ai/work/infinity-retail
+      vignette: dash
       area: Distribution
       blurb: >-
         Territory management in real time: hourly-refreshed sales metrics, automated

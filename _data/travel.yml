@@ -1,0 +1,72 @@
+# Travel, shown on the About page (/about/).
+# Add a country: name, iso (3-letter code, colors it on the world map), lat/lon of a pin,
+# and optionally `places` (a short line) and `lived: true`. The maps never need regenerating.
+countries:
+  - name: Bangladesh
+    iso: BGD
+    lat: 23.81
+    lon: 90.41
+    lived: true
+    places: Home. 62 of 64 districts, and six cities I've lived in
+  - name: Nepal
+    iso: NPL
+    lat: 27.67
+    lon: 85.43
+    lived: true
+    places: Lived in Bhaktapur · Kathmandu, Pokhara, Mustang
+  - name: India
+    iso: IND
+    lat: 22.57
+    lon: 88.36
+    places: Kolkata, Darjeeling, Gangtok, Pelling, Guwahati, Shillong, Aizawl, Chennai, Pondicherry, Ladakh
+  - name: China
+    iso: CHN
+    lat: 30.57
+    lon: 104.07
+    places: Beijing, Chengdu, Kunming
+  - name: Uzbekistan
+    iso: UZB
+    lat: 41.30
+    lon: 69.24
+    places: Tashkent, Jizzakh, Nukus
+  - name: Malaysia
+    iso: MYS
+    lat: 3.14
+    lon: 101.69
+    places: Kuala Lumpur
+  - name: Singapore
+    iso: SGP
+    lat: 1.35
+    lon: 103.82
+    places: Singapore
+  - name: Sri Lanka
+    iso: LKA
+    lat: 6.93
+    lon: 79.86
+    places: Colombo
+  - name: Qatar
+    iso: QAT
+    lat: 25.29
+    lon: 51.53
+    places: Doha
+  - name: United Kingdom
+    iso: GBR
+    lat: 51.51
+    lon: -0.13
+    places: London
+  - name: Canada
+    iso: CAN
+    lat: 49.5
+    lon: -96
+    places: Toronto, Edmonton
+  - name: United States
+    iso: USA
+    lat: 32.61
+    lon: -85.48
+    lived: true
+    places: Living in Auburn, Alabama · lived in Orlando, Florida
+
+continents: 3
+bd_districts: 64
+bd_missing: [manikganj, munshiganj]   # district slugs (lowercase, letters only)
+homes: 9

@@ -2,11 +2,25 @@
 layout: page
 title: Blog
 permalink: /blog/
-lede: Notes on research, tools and things I'm learning.
+lede: Paper reviews, notes from the lab, and things I'm learning about machine vision, physical AI and explainable AI.
+scripts:
+  - /assets/js/post.js
 ---
-<p class="section-blurb"><a class="link-chip" href="{{ '/blog/feed.xml' | relative_url }}">{% include icon.html name="rss" %} RSS feed</a></p>
+{%- assign alltags = "" | split: "" -%}
+{%- for p in site.posts -%}{%- for t in p.tags -%}{%- unless alltags contains t -%}{%- assign alltags = alltags | push: t -%}{%- endunless -%}{%- endfor -%}{%- endfor -%}
 {% if site.posts.size > 0 %}
-  {% include postlist.html posts=site.posts %}
+<div class="blog-bar">
+  <div class="blog-filters" role="group" aria-label="Filter posts by topic" data-blog-filters>
+    <button type="button" aria-pressed="true" data-tag="">All <span>{{ site.posts.size }}</span></button>
+    {% for t in alltags %}{% assign c = 0 %}{% for p in site.posts %}{% if p.tags contains t %}{% assign c = c | plus: 1 %}{% endif %}{% endfor %}<button type="button" aria-pressed="false" data-tag="{{ t }}">{{ t }} <span>{{ c }}</span></button>{% endfor %}
+  </div>
+  <a class="link-chip" href="{{ '/blog/feed.xml' | relative_url }}">{% include icon.html name="rss" %} RSS</a>
+</div>
+
+<div class="blog-grid" data-blog-grid>
+  {% for p in site.posts %}{% include postcard.html post=p featured=forloop.first %}{% endfor %}
+</div>
+<p class="muted blog-empty" data-blog-empty hidden>No posts with that topic yet.</p>
 {% else %}
-  <p class="muted">No posts yet. Check back soon.</p>
+<p class="muted">No posts yet. Check back soon.</p>
 {% endif %}

@@ -2,6 +2,8 @@
 title: "Review: Vision Transformers Need Registers"
 description: Large vision transformers quietly hijack background patches as scratch space, and it shows up as artifacts in their attention maps. A handful of extra tokens fixes it.
 tags: [Explainable AI, Computer vision, Paper review]
+image: /assets/img/blog/vit-registers/demo-norms.jpg
+image_caption: "Token norms and attention maps for DINO, DINOv2 and DINOv2 with registers, from our class demo."
 ---
 
 <p class="post-byline">A paper review I presented with <strong>Jonathan Pitts</strong> and <strong>Carlos Berrios</strong> in Dr. Anh Nguyen's Explainable AI course at Auburn. This article is the written version of our talk.</p>
@@ -124,12 +126,7 @@ Registers don't all behave the same way. Nothing in training forces them to spec
 
 ## Our demo
 
-For the talk we put the claims to the test on our own images.
-
-<figure>
-  <img src="/assets/img/blog/vit-registers/demo-norms.jpg" alt="For a puppy photo: token-norm maps and attention maps from DINO, DINOv2 and DINOv2 with registers." loading="lazy">
-  <figcaption>Token norms (top) and attention (bottom) for DINO, DINOv2 and DINOv2 with registers, using the public pre-trained checkpoints. From our class demo.</figcaption>
-</figure>
+For the talk we put the claims to the test on our own images. The image at the top of this post compares token norms and attention for DINO, DINOv2 and DINOv2 with registers, using the public pre-trained checkpoints.
 
 <figure>
   <img src="/assets/img/blog/vit-registers/demo-registers.jpg" alt="Attention maps for three test images (a rice cooker, a fan, a flag) with 0, 1, 2, 4, 8 and 16 registers." loading="lazy">

@@ -58,10 +58,16 @@ scripts:
     <h2 class="section-title" id="about-title">A few things about me</h2>
     <div class="bento">
 
-      <article class="tile tile-map" data-reveal>
-        <div class="places-wrap">{% include places-map.svg %}</div>
-        <p>Places I've called home: born in <strong>Jamalpur</strong>, then <strong>Mymensingh</strong>, <strong>Sylhet</strong>, <strong>Habiganj</strong>, <strong>Gazipur</strong> and <strong>Dhaka</strong> in Bangladesh, <strong>Bhaktapur</strong> in Nepal, and <strong>Orlando</strong>, Florida. Now in <strong>Auburn, Alabama</strong>, about <span class="mono">13,600 km</span> from where it started.</p>
-      </article>
+      {% assign tr = site.data.travel %}
+      <a class="tile tile-travel" href="{{ '/about/#travel' | relative_url }}" data-reveal>
+        <p class="tile-kicker mono-sm">I travel a lot</p>
+        <div class="travel-nums">
+          <p><span class="big-num" data-count="{{ tr.countries.size }}">{{ tr.countries.size }}</span><small>countries</small></p>
+          <p><span class="big-num" data-count="{{ tr.continents }}">{{ tr.continents }}</span><small>continents</small></p>
+          <p><span class="big-num" data-count="{{ tr.bd_districts | minus: tr.bd_missing.size }}">{{ tr.bd_districts | minus: tr.bd_missing.size }}</span><small>of {{ tr.bd_districts }} districts of Bangladesh</small></p>
+        </div>
+        <p>From Mustang and Ladakh to Nukus, London and Edmonton. Born in Jamalpur, now in Auburn, Alabama. <span class="tile-more">More about me {% include icon.html name="arrow" %}</span></p>
+      </a>
 
       <article class="tile tile-name" data-reveal>
         <p class="bn-name" lang="bn">মোহতাসিম<br>হাদী রাফী</p>
@@ -131,8 +137,9 @@ scripts:
       <h2 class="section-title">Latest posts</h2>
       <a class="more" href="{{ '/blog/' | relative_url }}">All posts {% include icon.html name="arrow" %}</a>
     </div>
-    {% assign latest = site.posts | slice: 0, 3 %}
-    {% include postlist.html posts=latest %}
+    <div class="blog-grid blog-grid--home">
+      {% for p in site.posts limit: 3 %}{% include postcard.html post=p %}{% endfor %}
+    </div>
   </section>
   {% endif %}
 

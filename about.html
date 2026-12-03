@@ -1,0 +1,74 @@
+---
+layout: page
+title: About
+permalink: /about/
+lede: Researcher by day, translator by night, and almost always planning the next trip.
+---
+{% assign me = site.data.profile %}{% assign tr = site.data.travel %}
+{% assign nlived = 0 %}{% for c in tr.countries %}{% if c.lived %}{% assign nlived = nlived | plus: 1 %}{% endif %}{% endfor %}
+{% assign bd_seen = tr.bd_districts | minus: tr.bd_missing.size %}
+
+<section class="about-intro">
+  <img class="about-photo" src="{{ me.photo | relative_url }}" alt="Portrait of {{ me.name }}" width="600" height="613" loading="lazy">
+  <div class="prose about-bio">
+    {{ me.bio | markdownify }}
+    <p class="about-links">{% for l in me.links %}<a class="link-chip" href="{{ l.url }}">{% include icon.html name=l.icon %} {{ l.label }}</a>{% endfor %}</p>
+  </div>
+</section>
+
+<section class="section" id="travel">
+  <h2 class="section-title">I travel a lot</h2>
+  <div class="prose travel-story">
+    <p>I've lived in nine places so far: Jamalpur, where I was born, then Mymensingh, Sylhet, Habiganj, Gazipur and Dhaka in Bangladesh, Bhaktapur in Nepal, Orlando in Florida, and now Auburn, Alabama. In between, I travel every chance I get.</p>
+    <p>At home I've been to <strong>{{ bd_seen }} of Bangladesh's {{ tr.bd_districts }} districts</strong>. Somehow the two right next to Dhaka, Manikganj and Munshiganj, are still on the list. Beyond it, I've been up to Mustang in the Himalaya and Ladakh in the far north of India. I've seen the hill towns of Darjeeling, Gangtok and Pelling, the northeast from Guwahati to Shillong and Aizawl, and the south in Chennai and Pondicherry. I've crossed Uzbekistan from Tashkent to Nukus, near what is left of the Aral Sea, and been to Beijing, Chengdu and Kunming, Kuala Lumpur, Singapore, Colombo, Doha, London, Toronto and Edmonton.</p>
+    <p>That's <strong>{{ tr.countries.size }} countries on {{ tr.continents }} continents</strong>, so far.</p>
+  </div>
+
+  <dl class="travel-stats">
+    <div data-reveal><dt>countries</dt><dd data-count="{{ tr.countries.size }}">{{ tr.countries.size }}</dd></div>
+    <div data-reveal><dt>continents</dt><dd data-count="{{ tr.continents }}">{{ tr.continents }}</dd></div>
+    <div data-reveal><dt>districts of Bangladesh</dt><dd><span data-count="{{ bd_seen }}">{{ bd_seen }}</span><small>/{{ tr.bd_districts }}</small></dd></div>
+    <div data-reveal><dt>places I've called home</dt><dd data-count="{{ tr.homes }}">{{ tr.homes }}</dd></div>
+  </dl>
+
+  <style>
+    {% for c in tr.countries %}.world .c-{{ c.iso }}{% unless forloop.last %}, {% endunless %}{% endfor %} { fill: var(--visited); stroke: var(--visited-edge); }
+    {% for c in tr.countries %}{% if c.lived %}.world .c-{{ c.iso }}, {% endif %}{% endfor %}.world .c-none { fill: var(--lived); stroke: var(--visited-edge); }
+    {% for d in tr.bd_missing %}.bd .d-{{ d }}{% unless forloop.last %}, {% endunless %}{% endfor %} { fill: var(--unvisited); }
+  </style>
+  <figure class="world-wrap" data-reveal>
+    {% include world-map.svg %}
+    <svg class="world-pins" viewBox="0 0 1000 300" aria-hidden="true">
+      {% for c in tr.countries %}{% assign x = c.lon | plus: 135 | times: 3.448276 | round: 1 %}{% assign y = 72 | minus: c.lat | times: 3.448276 | round: 1 %}
+      <g class="world-pin{% if c.lived %} is-lived{% endif %}" style="--i: {{ forloop.index0 }}"><circle cx="{{ x }}" cy="{{ y }}" r="4"/><circle class="world-ring" cx="{{ x }}" cy="{{ y }}" r="4"/></g>{% endfor %}
+    </svg>
+    <figcaption><span class="key key-lived"></span> lived <span class="key key-visited"></span> visited</figcaption>
+  </figure>
+
+  <ul class="countries">
+    {% for c in tr.countries %}<li data-reveal><strong>{{ c.name }}</strong>{% if c.lived %} <span class="badge">lived</span>{% endif %}<span>{{ c.places }}</span></li>{% endfor %}
+  </ul>
+
+  <div class="bd-block">
+    <figure class="bd-wrap" data-reveal>{% include bd-districts.svg %}</figure>
+    <div class="bd-text">
+      <p class="big-num"><span data-count="{{ bd_seen }}">{{ bd_seen }}</span><small>/ {{ tr.bd_districts }}</small></p>
+      <p>Districts of Bangladesh I've been to. The two grey ones, <strong>Manikganj</strong> and <strong>Munshiganj</strong>, sit right next to Dhaka, so they're next.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="home">
+  <h2 class="section-title">Places I've called home</h2>
+  <figure class="places-fig" data-reveal>
+    <div class="places-wrap">{% include places-map.svg %}</div>
+    <figcaption>Born in Jamalpur, then Mymensingh, Sylhet, Habiganj, Gazipur and Dhaka, Bhaktapur, Orlando, and now Auburn, about 13,600 km from where it started.</figcaption>
+  </figure>
+</section>
+
+<section class="section">
+  <h2 class="section-title">Away from the lab</h2>
+  <p class="section-blurb">I write fiction in Bangla and translate books I love. See the <a href="{{ '/writing/' | relative_url }}">shelf</a>, or read <a href="{{ '/blog/' | relative_url }}">the blog</a>.</p>
+</section>
+
+<p class="muted mono-sm map-credit">Maps: <a href="https://www.naturalearthdata.com/">Natural Earth</a> and <a href="https://www.geoboundaries.org/">geoBoundaries</a>.</p>

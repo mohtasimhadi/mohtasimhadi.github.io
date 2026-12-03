@@ -1,8 +1,8 @@
 {%- assign r = include.r -%}
 {%- assign key = r.repo | downcase -%}
 {%- assign gh = site.data.github.repos[key] -%}
-<article class="repo{% if include.big %} repo--big{% endif %}{% if include.big and r.vignette %} repo--sketch{% endif %}" data-reveal>
-  {% if include.big and r.vignette %}
+<article class="repo{% if include.big %} repo--big{% endif %}{% if r.vignette %} repo--sketch{% endif %}" data-reveal>
+  {% if r.vignette %}
   <div class="repo-sketch lab-stage" data-vignette="{{ r.vignette }}">
     <canvas></canvas>
     <span class="lab-live mono-sm"><i aria-hidden="true"></i> live</span>

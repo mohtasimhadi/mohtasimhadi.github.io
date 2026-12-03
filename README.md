@@ -28,11 +28,13 @@ You can also edit the files directly. Almost everything lives in YAML files unde
 | Software page (repos) | `_data/software.yml` |
 | Now page | `_data/now.yml` |
 | Press & lab news stories | `_data/press.yml` |
+| Travel (About page: countries, districts) | `_data/travel.yml` |
 | Top navigation | `_data/nav.yml` |
 | CV PDF | replace `assets/files/CV_Mohtasim_Hadi_Rafi.pdf` |
 
 - **Blog posts:** add a Markdown file to `_posts/` named `YYYY-MM-DD-title.md` with front matter
-  `title:` (and optionally `description:` and `tags:`). The Blog link appears in the menu automatically
+  `title:` (and optionally `description:`, `tags:`, a cover `image:` and `image_caption:`). Posts get a
+  reading-time estimate, a table of contents built from `##` headings, and topic filters on /blog/. The Blog link appears in the menu automatically
   once the first post exists. The RSS feed is at `/blog/feed.xml`.
 - **Talk materials:** add `slides:`, `poster_pdf:` or `video:` to a talk in `_data/cv.yml`. Put the PDFs in
   `assets/files/` and use paths like `/assets/files/ashs2026-slides.pdf`.
@@ -69,9 +71,10 @@ The interactive KBTrack explainer is `research/kbtrack-how-it-works.html` + `ass
 ## Live sketches (Research, Software, project pages)
 
 `assets/js/vignettes.js` draws a small interactive canvas sketch for each project. Pick one with
-`vignette:` on a card in `_data/projects.yml` (plus a one-line `sketch_note:`) or on a featured repo in
+`vignette:` on a card in `_data/projects.yml` (plus a one-line `sketch_note:`) or on any repo or product in
 `_data/software.yml`. Available sketches: `track`, `track:motion`, `track:quality`, `points:azalea`,
-`points:blueberry`, `spectral`, `xylem`, `rows`, `music`, `gradcam`, `berries`. They animate only while
+`points:blueberry`, `spectral`, `xylem`, `rows`, `music`, `gradcam`, `berries`, `stitch`, `resnet`, `site`,
+`docs`, `shelf`, `claims`, `dash`. They animate only while
 on screen, follow the light/dark theme and become still frames with reduced motion. Clicking from the
 Research page into a project morphs the title and sketch into the project page (view transitions).
 

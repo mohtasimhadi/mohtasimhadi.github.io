@@ -2,16 +2,13 @@
 title: "Review: Scaling Monosemanticity"
 description: How Anthropic pulled millions of human-readable features out of Claude 3 Sonnet with sparse autoencoders, and used them to look inside, and steer, a production language model.
 tags: [Explainable AI, Interpretability, Paper review]
+image: /assets/img/blog/scaling-monosemanticity/cover.jpg
+image_caption: "The paper in one picture: millions of features, the examples that activate each one, and steering the model by turning a feature up. Figure from the paper."
 ---
 
 <p class="post-byline">A paper review I wrote with <strong>Calvin Hirschler</strong> for Dr. Anh Nguyen's Explainable AI course at Auburn.</p>
 
 **Paper:** [Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet](https://transformer-circuits.pub/2024/scaling-monosemanticity/), by Adly Templeton, Tom Conerly, et al. (Anthropic), published May 21, 2024.
-
-<figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/cover.jpg" alt="Overview from the paper: a map of millions of features, the top dataset examples for a 'sycophantic praise' feature, and Claude's flattering completion when that feature is clamped high." loading="lazy">
-  <figcaption>The paper in one picture: millions of features, each with examples that activate it, and the ability to steer the model by turning one up. Figure from the paper.</figcaption>
-</figure>
 
 We still know very little about what goes on inside a large language model. From filtering unwanted content to guiding a model's behavior, we need to see inside to trust these machines. Anthropic's interpretability team made a big step toward that here.
 
