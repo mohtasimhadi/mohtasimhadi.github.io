@@ -318,7 +318,6 @@ content:
         list: { collapsible: { collapsed: true, summary: "{dates} · {name}" } }
         fields:
           - { name: name, type: string }
-          - { name: amount, type: string }
           - { name: dates, type: string }
       - name: awards
         type: object
