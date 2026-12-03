@@ -27,6 +27,14 @@ links:
     icon: book
     url: https://www.goodreads.com/author/show/17736617.Mohtasim_Hadi
     footer_only: true
+  - label: Facebook
+    icon: facebook
+    url: https://www.facebook.com/mohtasimhadi
+    footer_only: true
+  - label: Instagram
+    icon: instagram
+    url: https://www.instagram.com/moho__________/
+    footer_only: true
 
 # Markdown is allowed in the bio.
 bio: |
