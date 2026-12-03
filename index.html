@@ -25,11 +25,11 @@ scripts:
     <div class="hero-text">
       <p class="eyebrow">{{ me.name }} · {{ me.role }}</p>
       <h1 id="hero-title">Hi, I'm Mohtasim. <span class="wave" aria-hidden="true">👋</span></h1>
-      <p class="hero-tagline">I teach machines to <em>see plants</em>.</p>
+      <p class="hero-tagline">I build AI that <em>sees</em>, <em>acts</em> and <em>explains itself</em>.</p>
       <p class="hero-sub">
-        Ph.D. student at <a href="{{ me.lab_url }}">Auburn's Smart Systems Engineering Lab</a>, building
-        computer vision for agriculture: counting plants in nurseries, measuring canopies in 3D,
-        and spotting disease from hyperspectral data.
+        Ph.D. student at <a href="{{ me.lab_url }}">Auburn's Smart Systems Engineering Lab</a>. I work on
+        machine vision, physical AI and explainable AI, and on the systems that take them out of the lab:
+        robots that drive crop rows, 3D perception, and deployed tools people use every day.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="{{ site.cv_pdf | relative_url }}">{% include icon.html name="download" %} Download CV</a>
@@ -79,7 +79,7 @@ scripts:
 
       <article class="tile tile-name" data-reveal>
         <p class="bn-name" lang="bn">মোহতাসিম<br>হাদী রাফী</p>
-        <p>My name in Bangla, the language I write and translate books in.</p>
+        <p>My name in Bangla, the language I translate books into.</p>
       </article>
 
       <article class="tile tile-stat" data-reveal>
@@ -90,8 +90,27 @@ scripts:
       <article class="tile tile-stat tile-cite" data-reveal>
         {% if cs %}
         <p class="big-num"><span data-count="{{ cs.cited_by }}">{{ cs.cited_by }}</span><small>citations</small></p>
-        <p>h-index <b class="mono">{{ cs.h_index }}</b> · updated every week from <a href="https://openalex.org/authors/{{ site.openalex_author }}">OpenAlex</a>. See all <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
+        <p>h-index <b class="mono">{{ cs.h_index }}</b>, updated weekly. See all <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
         {% endif %}
+      </article>
+
+      <article class="tile tile-honor" data-reveal>
+        <p class="honor-mark"><span class="mono-sm">Fellow · 2026–2030</span>Charles E. Gavin Fellowship</p>
+        <p>Auburn University's Gavin Fellowship supports my Ph.D. in Biosystems Engineering.</p>
+      </article>
+
+      <a class="tile tile-books" href="{{ '/writing/' | relative_url }}" data-reveal>
+        <div class="fan" aria-hidden="true">
+          <img src="{{ '/assets/img/books/syit.jpg' | relative_url }}" alt="" loading="lazy">
+          <img src="{{ '/assets/img/books/fm.jpg' | relative_url }}" alt="" loading="lazy">
+          <img src="{{ '/assets/img/books/tm.jpg' | relative_url }}" alt="" loading="lazy">
+        </div>
+        <p><strong>Seven books translated into Bangla</strong>, from Heinrich Harrer and Stephen King to four Dresden Files novels, plus a little fiction of my own. <span class="tile-more">Visit the shelf {% include icon.html name="arrow" %}</span></p>
+      </a>
+
+      <article class="tile tile-robot" data-reveal>
+        <img src="{{ '/assets/img/projects/florabot.jpg' | relative_url }}" alt="Florabot ground robot driving between rows of potted shrubs" loading="lazy">
+        <p><strong>Florabot</strong>, our nursery robot, won the <a href="{{ '/news/#press' | relative_url }}"><strong>Excellence in Productivity</strong> award</a> at the FIRA USA Farm Robotics Challenge 2024, Auburn's first award there. We were finalists again in 2026. I like it when the code gets wheels.</p>
       </article>
 
       <article class="tile tile-quote" data-reveal>
@@ -99,18 +118,14 @@ scripts:
         <p class="muted">My Goodreads bio. Favorite poet: <strong>Jibanananda Das</strong>.</p>
       </article>
 
-      <a class="tile tile-books" href="{{ '/writing/' | relative_url }}" data-reveal>
-        <div class="fan" aria-hidden="true">
-          <img src="{{ '/assets/img/books/syit.jpg' | relative_url }}" alt="" loading="lazy">
-          <img src="{{ '/assets/img/books/fm.jpg' | relative_url }}" alt="" loading="lazy">
-          <img src="{{ '/assets/img/books/cp.jpg' | relative_url }}" alt="" loading="lazy">
-        </div>
-        <p><strong>Seven books translated into Bangla</strong>, including four Dresden Files novels, plus my own fiction. <span class="tile-more">Visit the shelf {% include icon.html name="arrow" %}</span></p>
-      </a>
-
-      <article class="tile tile-robot" data-reveal>
-        <img src="{{ '/assets/img/projects/florabot.jpg' | relative_url }}" alt="Florabot ground robot driving between rows of potted shrubs" loading="lazy">
-        <p>Our team was a <strong>finalist</strong> at the FIRA USA Farm Robotics Challenge 2026. I like it when the code gets wheels.</p>
+      <article class="tile tile-awards" data-reveal>
+        <p class="tile-kicker mono-sm">Honors</p>
+        <ul class="honors">
+          {% assign wins = site.data.cv.awards | where: "win", true %}{% assign others = site.data.cv.awards | where_exp: "a", "a.win != true" %}
+          {% for a in wins %}<li class="is-win"><span class="mono-sm">{{ a.year }}</span><span><strong>{{ a.title }}</strong> · {{ a.event }}</span></li>{% endfor %}
+          {% for a in others limit: 2 %}<li><span class="mono-sm">{{ a.year }}</span><span><strong>{{ a.title }}</strong> · {{ a.event }}</span></li>{% endfor %}
+        </ul>
+        <a class="tile-more" href="{{ '/cv/' | relative_url }}">Full CV {% include icon.html name="arrow" %}</a>
       </article>
 
     </div>

@@ -103,9 +103,11 @@ awards:
   - title: Poster Competition Winner
     event: Harnessing Data Science and AI for Collaborative Advances in Production Agriculture Forum, Auburn, Alabama, USA
     year: 2025
+    win: true
   - title: Excellence in Productivity
     event: FIRA USA Farm Robotics Challenge, California, USA
     year: 2024
+    win: true
   - title: Regional Winner
     event: National High School Programming Contest, Mymensingh, Bangladesh
     year: 2016

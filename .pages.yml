@@ -163,11 +163,9 @@ content:
       - { name: description, type: string, description: "One-sentence summary for the blog list and link previews" }
       - { name: tags, type: string, list: true }
       - name: body
-        type: rich-text
-        options:
-          preserve:
-            - { start: "{%", end: "%}" }
-            - { start: "{{", end: "}}" }
+        type: code
+        options: { format: markdown }
+        description: "Markdown. Plain HTML (like <figure> blocks with captions) is kept exactly as written."
 
   # ---------------------------------------------------------------- research
   - name: projects-cards
@@ -329,6 +327,7 @@ content:
           - { name: title, type: string }
           - { name: event, type: string }
           - { name: year, type: number }
+          - { name: win, label: Won it (show first on Home), type: boolean }
       - name: reviewing
         type: object
         list: { collapsible: { collapsed: true, summary: "{year} · {venue}" } }

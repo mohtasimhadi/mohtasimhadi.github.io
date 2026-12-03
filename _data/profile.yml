@@ -32,18 +32,18 @@ links:
 bio: |
   I'm a Ph.D. student in Biosystems Engineering at **Auburn University**, where I work as a
   Graduate Research Assistant in the [Smart Systems Engineering Lab](https://shse.eng.auburn.edu/)
-  with Dr. Tanzeel U. Rehman. I build computer vision and machine learning systems for agriculture:
-  tracking and counting plants for nursery inventory, estimating 3D canopy volume from multi-view
-  imagery, and measuring plant disease from hyperspectral data.
+  with Dr. Tanzeel U. Rehman. I work on machine vision, physical AI and explainable AI, and on
+  building them into systems that run in the real world: robots that navigate crop rows, trackers
+  that count plants through dense canopies, 3D reconstruction, and hyperspectral disease sensing.
 
   Before Auburn, I was an AI Engineer at Intelligent Machines Limited in Dhaka, and I hold a
   B.Sc. in Software Engineering from the Islamic University of Technology. Outside the lab I
-  write fiction and translate books into Bangla. See [Writing](/writing/).
+  translate books into Bangla and write a little fiction. See [Writing](/writing/).
 
 interests:
-  - Computer vision
+  - Machine vision
+  - Physical AI & robotics
+  - Explainable AI
+  - AI systems
   - Multi-object tracking
   - 3D reconstruction
-  - Hyperspectral imaging
-  - Agricultural robotics
-  - Plant phenotyping

@@ -8,7 +8,7 @@
   {% if p.venue or p.year %}<p class="pub-venue">{% if p.venue %}<em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }}{% endif %}{% endif %}{% if p.venue and p.year %} · {% endif %}{{ p.year }}</p>{% endif %}
   {% if p.badges or p.oa or p.doi or p.preprint or p.pdf or p.code or p.project or p.slides or p.bibtex or cite %}
   <div class="pub-meta">
-    {% if cite and cite.cited_by > 0 %}<a class="badge badge-cite" href="https://openalex.org/works?filter=cites:{{ cite.openalex | split: '/' | last }}" title="Citations counted by OpenAlex">{% include icon.html name="quote" %} Cited by {{ cite.cited_by }}</a>{% endif %}
+    {% if cite and cite.cited_by > 0 %}<span class="badge badge-cite" title="Citations">{% include icon.html name="quote" %} Cited by {{ cite.cited_by }}</span>{% endif %}
     {% for b in p.badges %}<span class="badge">{{ b }}</span>{% endfor %}
     {% if p.oa %}<span class="badge badge-oa">Open Access</span>{% endif %}
     {% if p.pdf %}<a class="link-chip" href="{{ p.pdf }}">PDF {% include icon.html name="external" %}</a>{% endif %}

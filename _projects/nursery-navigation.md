@@ -31,6 +31,6 @@ A complete navigation system for nursery production built around **STRIDE-Net**,
 
 Our lab team brings robots like **Florabot** to farm-robotics challenges:
 
-- **FIRA USA 2024:** *Excellence in Productivity* award. Read the [Auburn Engineering story](https://www.eng.auburn.edu/news/2025/02/florabot-wins-excellence-in-productivity-award.html).
+- **FIRA USA 2024:** *Excellence in Productivity* award. Read the [Auburn Engineering story](https://www.eng.auburn.edu/news/2025/02/florabot-wins-excellence-in-productivity-award.html) and [UC ANR's write-up](https://ucanr.edu/blog/food-blog/article/students-design-high-tech-solutions-through-farm-robotics-challenge).
 - **Cyber Tractor Challenge 2025** (Iowa): recognized for excellence.
 - **FIRA USA 2026:** finalist as *Smart Systems Pioneers*. See the [results](https://www.farmroboticschallenge.ai/2026results/v/auburn-university).

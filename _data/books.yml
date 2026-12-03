@@ -4,11 +4,11 @@
 # goodreads: link (optional) · cover: image in /assets/img/books/
 
 sections:
-  - key: original
-    title: Original Works
   - key: translations
     title: Translations
     blurb: Books I have translated into Bangla.
+  - key: original
+    title: Original Works
   - key: anthologies
     title: Anthologies
     blurb: Collections that include my short fiction.
