@@ -7,6 +7,8 @@
 #   selected: true                also shows the paper on the home page
 #   pdf / preprint / code / project / slides: URLs that become link buttons
 #   bibtex: |                     multi-line BibTeX; adds a "BibTeX" copy button
+#   card: name of the research card in projects.yml (thumbnail + topic filter on /publications/)
+#   tldr: one plain-language sentence shown under the title
 #
 # Citation counts are added automatically every week from OpenAlex by matching
 # the `doi` (see .github/workflows/citations.yml) — nothing to edit here.
@@ -23,6 +25,8 @@ sections:
 
 journal:
   - title: "Pose-Guided Multi-Camera 3D Gaussian Splatting for Blueberry Height and Canopy Volume Estimation"
+    card: "3DGS Blueberry"
+    tldr: "Gaussian splatting from a pose-guided multi-camera rig measures blueberry bush height and canopy volume."
     authors: "Maruf, M. M., Rafi, M. H., Ahmad, F., Rahman, M. H., Ru, S., & Rehman, T. U."
     venue: Smart Agricultural Technology
     details: "102796"
@@ -44,6 +48,8 @@ journal:
       }
 
   - title: "Autonomous Robotic Navigation in Ornamental Crop Production Using Vision and Sensor Fusion"
+    card: "Nav"
+    tldr: "A ground robot drives itself through nursery beds with vision, staying about 6.5 cm from the bed centerline on average."
     authors: "Ahmad, F., Syed, H. H., Rafi, M. H., Waseem, M., Pickens, J., Bao, Y., & Rehman, T. U."
     venue: Smart Agricultural Technology
     details: "15, 102727"
@@ -66,6 +72,8 @@ journal:
       }
 
   - title: "Automated Inventory Management and Quality Assessment of Ornamental Nursery Crops Using End-to-End Deep Learning"
+    card: "Inventory QA"
+    tldr: "Deep learning that counts nursery plants and grades their quality, end to end, in the field."
     authors: "Syed, H. H., Ahmad, F., Rahman, M. H., Rafi, M. H., Pickens, J., & Rehman, T. U."
     venue: Journal of Biosystems Engineering
     details: "51(4)"
@@ -88,6 +96,8 @@ journal:
       }
 
   - title: "KBTrack: Cloud-Enabled Temporal Identity Inference for Accurate Counting in Ornamental Plant Inventory Management"
+    card: "KBTrack"
+    tldr: "Counts every container plant exactly once, even through dense, overlapping canopies: about 98.7% counting accuracy."
     authors: "Rafi, M. H., Syed, H. H., Ahmad, F., Pickens, J., & Rehman, T. U."
     venue: Computers and Electronics in Agriculture
     details: "255, 112307"
@@ -110,6 +120,8 @@ journal:
       }
 
   - title: "XylemVision: A Knowledge-Distilled Deep Learning Framework for High-Throughput Quantification of Root Anatomy in Peanut"
+    card: "XylemVision"
+    tldr: "Measures xylem vessels and root area from microscope cross-sections with very little labelled data, as an open-source web app."
     authors: "Rahman, M. H., Hanif, S., Rafi, M. H., Sanz-Saez, A., & Rehman, T. U."
     venue: Computers and Electronics in Agriculture
     details: "252, 112105"
@@ -133,6 +145,8 @@ journal:
 
 conference:
   - title: "Exploring LLMs for South Asian Music Understanding and Generation"
+    card: "South Asian Music"
+    tldr: "How well do large language models understand and generate South Asian music? A benchmark and evaluation."
     authors: "Kader, F. B., Rafi, M. H., Sazzad, S. W., & Karmaker, S."
     venue: "Findings of the Association for Computational Linguistics: EMNLP 2026"
     details: "pp. 13146–13163"
@@ -155,6 +169,8 @@ conference:
       }
 
   - title: "A Critical Analysis of Deep Learning Applications in Crop Pest Classification: Promising Pathways and Limitations"
+    card: "Pest ID"
+    tldr: "A critical look at how deep learning is used for crop pest classification, and where it falls short."
     authors: "Rafi, M. H., Mahjabin, M. R., Rahman, M. S., Kabir, M. H., & Ahmed, S."
     venue: "26th International Conference on Computer and Information Technology (ICCIT)"
     details: "pp. 1–6, IEEE"
@@ -174,16 +190,22 @@ conference:
 
 review:
   - title: "Multi-View Diffusion Fusion for 3D Canopy Volume Estimation of Densely Packed Ornamental Plants"
+    card: "MV-Diffusion"
+    tldr: "Fuses diffusion-generated views, weighted by confidence, to estimate the 3D canopy volume of densely packed azaleas."
     authors: "Rafi, M. H., Rahman, M. H., Ahmed, F., Syed, H. H., Waseem, M., Maruf, M. M., & Rehman, T. U."
     venue: Engineering Applications of Artificial Intelligence
     year: 2026
 
   - title: "ONurMOT: Robust Camera Motion Aware Plant Tracking and Counting in Ornamental Nursery Inventory Management"
+    card: "ONurMOT"
+    tldr: "Compensates for camera motion so plant tracks, and counts, stay stable as the robot moves down the rows."
     authors: "Rafi, M. H. & Rehman, T. U."
     venue: "23rd International Conference on Automation Science and Engineering (CASE)"
     year: 2026
 
   - title: "Estimating Foliar Bacterial Spot Severity in a Peach Orchard from Hyperspectral Imagery with Laboratory-Grounded Neurosymbolic Learning"
+    card: "Peach Spot"
+    tldr: "Neurosymbolic learning on hyperspectral imagery estimates bacterial spot severity in a peach orchard."
     authors: "Rafi, M. H., Rahman, M. H., Syed, H. H., Vinson, E., & Rehman, T. U."
     venue: Preprint (Zenodo)
     year: 2026
@@ -201,5 +223,7 @@ review:
 
 preparation:
   - title: "A Label-Free Deep Learning Approach for Ornamental Nursery Inventory Management"
+    card: "Inventory QA"
+    tldr: "Nursery inventory without hand-labelled training data."
     authors: "Syed, H., Ahmed, F., Rafi, M. H., Pickens, J., & Rehman, T. U."
     year: 2026

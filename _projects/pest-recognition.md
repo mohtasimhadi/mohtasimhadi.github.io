@@ -1,4 +1,5 @@
 ---
+image: /assets/img/og/project-pest-recognition.jpg
 title: Recognizing crop pests
 project: Pest ID
 order: 8

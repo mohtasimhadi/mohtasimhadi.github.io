@@ -45,6 +45,8 @@ scripts:
     </div>
   </div>
 
+  <button class="scroll-cue" type="button" data-scroll-cue aria-label="Scroll to content"><span class="mouse" aria-hidden="true"></span>scroll</button>
+
   <svg class="hero-hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path class="hill-back" d="M0,70 C160,30 320,30 480,58 C640,86 800,40 960,38 C1120,36 1280,74 1440,52 L1440,120 L0,120 Z"/>
     <path class="hill-front" d="M0,92 C200,64 360,108 560,90 C760,72 920,58 1120,84 C1260,102 1360,88 1440,80 L1440,120 L0,120 Z"/>
@@ -58,16 +60,6 @@ scripts:
     <h2 class="section-title" id="about-title">A few things about me</h2>
     <div class="bento">
 
-      {% assign tr = site.data.travel %}
-      <a class="tile tile-travel" href="{{ '/about/#travel' | relative_url }}" data-reveal>
-        <p class="tile-kicker mono-sm">I travel a lot</p>
-        <div class="travel-nums">
-          <p><span class="big-num" data-count="{{ tr.countries.size }}">{{ tr.countries.size }}</span><small>countries</small></p>
-          <p><span class="big-num" data-count="{{ tr.continents }}">{{ tr.continents }}</span><small>continents</small></p>
-          <p><span class="big-num" data-count="{{ tr.bd_districts | minus: tr.bd_missing.size }}">{{ tr.bd_districts | minus: tr.bd_missing.size }}</span><small>of {{ tr.bd_districts }} districts of Bangladesh</small></p>
-        </div>
-        <p>From Mustang and Ladakh to Nukus, London and Edmonton. Born in Jamalpur, now in Auburn, Alabama. <span class="tile-more">More about me {% include icon.html name="arrow" %}</span></p>
-      </a>
 
       <article class="tile tile-name" data-reveal>
         <p class="bn-name" lang="bn">মোহতাসিম<br>হাদী রাফী</p>
@@ -125,9 +117,7 @@ scripts:
       <span class="more-group"><a class="more" href="{{ '/now/' | relative_url }}">Now</a><a class="more" href="{{ '/news/#press' | relative_url }}">Press</a><a class="more" href="{{ '/news/' | relative_url }}">All news {% include icon.html name="arrow" %}</a></span>
     </div>
     <ol class="timeline-news">
-      {% for n in site.data.news limit: 5 %}
-        <li data-reveal><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
-      {% endfor %}
+      {% for n in site.data.news limit: 5 %}{% include newsitem.html n=n %}{% endfor %}
     </ol>
   </section>
 

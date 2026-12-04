@@ -1,4 +1,5 @@
 ---
+image: /assets/img/og/project-xylemvision.jpg
 title: XylemVision
 project: XylemVision
 order: 5

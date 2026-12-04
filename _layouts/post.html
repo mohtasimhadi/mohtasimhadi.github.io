@@ -16,10 +16,10 @@ layout: default
       <button type="button" class="link-chip copy-link" data-copy-link>{% include icon.html name="copy" %} <span>Copy link</span></button>
     </p>
   </header>
-  {% if page.image %}
+  {% if page.cover %}
   <figure class="post-cover">
-    <img src="{{ page.image | relative_url }}" alt="{{ page.image_caption | default: page.title | escape }}">
-    {% if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+    <img src="{{ page.cover | relative_url }}" alt="{{ page.cover_caption | default: page.title | escape }}">
+    {% if page.cover_caption %}<figcaption>{{ page.cover_caption }}</figcaption>{% endif %}
   </figure>
   {% endif %}
 
@@ -36,8 +36,8 @@ layout: default
   <footer class="post-end">
     <p class="post-thanks">Thanks for reading. Questions or thoughts? <a href="mailto:{{ site.data.profile.email }}">Email me</a>.</p>
     <nav class="post-next" aria-label="More posts">
-      {% if page.previous %}<a class="pn pn-prev" href="{{ page.previous.url | relative_url }}">{% if page.previous.image %}<img src="{{ page.previous.image | relative_url }}" alt="" loading="lazy">{% endif %}<span><small class="mono-sm">← Older</small>{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
-      {% if page.next %}<a class="pn pn-next" href="{{ page.next.url | relative_url }}">{% if page.next.image %}<img src="{{ page.next.image | relative_url }}" alt="" loading="lazy">{% endif %}<span><small class="mono-sm">Newer →</small>{{ page.next.title }}</span></a>{% endif %}
+      {% if page.previous %}<a class="pn pn-prev" href="{{ page.previous.url | relative_url }}">{% if page.previous.cover %}<img src="{{ page.previous.cover | relative_url }}" alt="" loading="lazy">{% endif %}<span><small class="mono-sm">← Older</small>{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
+      {% if page.next %}<a class="pn pn-next" href="{{ page.next.url | relative_url }}">{% if page.next.cover %}<img src="{{ page.next.cover | relative_url }}" alt="" loading="lazy">{% endif %}<span><small class="mono-sm">Newer →</small>{{ page.next.title }}</span></a>{% endif %}
     </nav>
   </footer>
 </article>

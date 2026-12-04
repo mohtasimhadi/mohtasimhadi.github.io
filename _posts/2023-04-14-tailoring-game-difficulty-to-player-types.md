@@ -2,8 +2,9 @@
 title: "Tailoring Game Difficulty to Player Types"
 description: What keeps people playing a game, and does difficulty matter? A small HCI survey of 28 gamers, with personas, scenarios and recommendations for game designers.
 tags: [Human-computer interaction, Game design, User research]
-image: /assets/img/blog/game-difficulty/persona-casual.jpg
-image_caption: "One of our four personas: John, the casual gamer."
+cover: /assets/img/blog/game-difficulty/persona-casual.jpg
+image: /assets/img/og/post-tailoring-game-difficulty-to-player-types.jpg
+cover_caption: "One of our four personas: John, the casual gamer."
 ---
 
 <p class="post-byline">A Human-Computer Interaction course project by <strong>Md. Aseer Intiser</strong>, <strong>Mohtasim Hadi Rafi</strong> and <strong>Mohammad Ratul Mahjabin</strong>. Full title: <em>Tailoring Game Difficulty to Player Types: An Investigation of the Effect of Difficulty on Player Engagement and Retention.</em></p>

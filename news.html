@@ -1,11 +1,21 @@
 ---
+image: /assets/img/og/page-news.jpg
 layout: page
 title: News
 permalink: /news/
 ---
-<ol class="timeline-news">
+<ul class="news-legend mono-sm" aria-label="Legend">
+  <li><span class="news-icon news-paper">{% include icon.html name="file" %}</span> paper</li>
+  <li><span class="news-icon news-award">{% include icon.html name="trophy" %}</span> award</li>
+  <li><span class="news-icon news-talk">{% include icon.html name="mic" %}</span> talk</li>
+  <li><span class="news-icon news-milestone">{% include icon.html name="flag" %}</span> milestone</li>
+</ul>
+<ol class="timeline-news timeline-news--full">
+  {% assign lasty = "" %}
   {% for n in site.data.news %}
-    <li><span class="news-date">{{ n.date }}</span><span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}</span></li>
+    {% assign y = n.date | split: " " | last %}
+    {% if y != lasty %}<li class="news-yearmark" aria-hidden="true"><span>{{ y }}</span></li>{% assign lasty = y %}{% endif %}
+    {% include newsitem.html n=n %}
   {% endfor %}
 </ol>
 

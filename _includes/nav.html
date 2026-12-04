@@ -9,6 +9,7 @@
       {% for item in site.data.nav %}{% if item.requires_posts and site.posts.size == 0 %}{% continue %}{% endif %}
         <a href="{{ item.url | relative_url }}"{% if page.url == item.url or item.url != "/" and page.url contains item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
       {% endfor %}
+      <button class="icon-btn search-btn" type="button" data-search-open aria-label="Search (Ctrl or Command + K)" title="Search (⌘K)">{% include icon.html name="search" %}<kbd class="mono-sm">⌘K</kbd></button>
       <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode">
         <span class="when-light">{% include icon.html name="moon" %}</span>
         <span class="when-dark">{% include icon.html name="sun" %}</span>

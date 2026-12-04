@@ -1,4 +1,5 @@
 ---
+image: /assets/img/og/project-spotnesy.jpg
 title: SpotNeSy
 project: Peach Spot
 order: 4

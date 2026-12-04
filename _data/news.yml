@@ -1,31 +1,56 @@
 # Newest first. Add new items at the top.
 # `date` is free text ("Aug 2026", "2026"). `text` supports Markdown (links too).
+# `type`: paper | award | talk | press | milestone (sets the icon). `project`: research card name (optional link).
 
 - date: "Nov 2026"
   text: "New preprint: **SpotNeSy**, neurosymbolic learning for estimating bacterial spot severity in peach orchards from hyperspectral imagery. [Preprint](https://doi.org/10.5281/zenodo.24118920) · [Lab news](https://shse.eng.auburn.edu/news/17/)"
+  type: paper
+  project: "Peach Spot"
 - date: "2026"
   text: "Paper on LLMs for South Asian music understanding and generation accepted to **Findings of EMNLP 2026**."
+  type: paper
+  project: "South Asian Music"
 - date: "Aug 2026"
   text: "**KBTrack** published in *Computers and Electronics in Agriculture*. [Lab news](https://shse.eng.auburn.edu/news/14/)"
+  type: paper
+  project: "KBTrack"
 - date: "Aug 2026"
   text: "Oral presentation at **ASHS 2026** in Dallas on 3D volume estimation of densely packed azaleas with multi-view diffusion fusion."
+  type: talk
+  project: "MV-Diffusion"
 - date: "Aug 2026"
   text: "Graduated with my **M.S.** in Biosystems Engineering. Starting my **Ph.D.** at Auburn, supported by the **Charles E. Gavin Fellowship** (2026–2030). [Lab news](https://shse.eng.auburn.edu/news/13/)"
+  type: milestone
 - date: "Jun 2026"
   text: "Successfully defended my M.S. thesis, *AI-Driven Machine Vision Frameworks for Ornamental Plant Nursery Inventory Management and Disease Phenotyping in Peach Orchards*. [Lab news](https://shse.eng.auburn.edu/news/11/)"
+  type: milestone
 - date: "Jun 2026"
   text: "**XylemVision** published in *Computers and Electronics in Agriculture*. [Lab news](https://shse.eng.auburn.edu/news/9/)"
+  type: paper
+  project: "XylemVision"
 - date: "May 2026"
   text: "Our team, Smart Systems Pioneers, was a **Finalist** at the FIRA USA Farm Robotics Challenge 2026. [Results](https://www.farmroboticschallenge.ai/2026results/v/auburn-university)"
+  type: award
+  project: "Nav"
 - date: "Mar 2026"
   text: "Presented **ONurMOT** (poster) at the AI in Agriculture and Natural Resources Conference at NC State."
+  type: talk
+  project: "ONurMOT"
 - date: "Jul 2025"
   text: "Oral presentations at **ASABE AIM 2025** (Toronto) and **ASHS 2025** (New Orleans)."
+  type: talk
+  project: "KBTrack"
 - date: "Apr 2025"
   text: "Won the **poster competition** at the Harnessing Data Science and AI for Production Agriculture Forum, Auburn."
+  type: award
 - date: "2025"
   text: "Recognized for Excellence at the **Cyber Tractor Challenge**, Iowa."
+  type: award
+  project: "Nav"
 - date: "Oct 2024"
   text: "Our robot **Florabot** won the **Excellence in Productivity** award at the FIRA USA Farm Robotics Challenge, Auburn's first award at the competition. [UC ANR](https://ucanr.edu/blog/food-blog/article/students-design-high-tech-solutions-through-farm-robotics-challenge) · [Auburn Engineering](https://www.eng.auburn.edu/news/2025/02/florabot-wins-excellence-in-productivity-award.html)"
+  type: award
+  project: "Nav"
 - date: "2024"
   text: "Joined the [Smart Systems Engineering Lab](https://shse.eng.auburn.edu/) at Auburn University as a Graduate Research Assistant."
+  type: milestone

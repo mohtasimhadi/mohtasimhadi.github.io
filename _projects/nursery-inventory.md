@@ -1,4 +1,5 @@
 ---
+image: /assets/img/og/project-nursery-inventory.jpg
 title: Inventory & quality assessment
 project: Inventory QA
 order: 2

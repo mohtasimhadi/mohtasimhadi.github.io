@@ -2,8 +2,9 @@
 title: "Review: Vision Transformers Need Registers"
 description: Large vision transformers quietly hijack background patches as scratch space, and it shows up as artifacts in their attention maps. A handful of extra tokens fixes it.
 tags: [Explainable AI, Computer vision, Paper review]
-image: /assets/img/blog/vit-registers/demo-norms.jpg
-image_caption: "Token norms and attention maps for DINO, DINOv2 and DINOv2 with registers, from our class demo."
+cover: /assets/img/blog/vit-registers/demo-norms.jpg
+image: /assets/img/og/post-review-vision-transformers-need-registers.jpg
+cover_caption: "Token norms and attention maps for DINO, DINOv2 and DINOv2 with registers, from our class demo."
 ---
 
 <p class="post-byline">A paper review I presented with <strong>Jonathan Pitts</strong> and <strong>Carlos Berrios</strong> in Dr. Anh Nguyen's Explainable AI course at Auburn. This article is the written version of our talk.</p>

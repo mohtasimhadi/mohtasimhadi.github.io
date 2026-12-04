@@ -1,0 +1,33 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- assign pubs = site.data.publications -%}
+[
+{%- for n in site.data.nav -%}{%- if n.requires_posts and site.posts.size == 0 -%}{%- continue -%}{%- endif -%}
+{"t":{{ n.title | jsonify }},"k":"Page","u":{{ n.url | relative_url | jsonify }}},
+{%- endfor -%}
+{"t":"Now","s":"What I'm working on these days","k":"Page","u":{{ '/now/' | relative_url | jsonify }}},
+{"t":"News","s":"Papers, awards, talks","k":"Page","u":{{ '/news/' | relative_url | jsonify }}},
+{"t":"Press","s":"Stories about our work","k":"Page","u":{{ '/news/#press' | relative_url | jsonify }}},
+{"t":"How KBTrack counts plants","s":"Interactive explainer","k":"Page","u":{{ '/research/kbtrack/how-it-works/' | relative_url | jsonify }}},
+{"t":"Download CV (PDF)","k":"File","u":{{ site.cv_pdf | relative_url | jsonify }}},
+{%- for d in site.projects -%}
+{"t":{{ d.title | jsonify }},"s":{{ d.lede | default: "" | jsonify }},"k":"Project","u":{{ d.url | relative_url | jsonify }}},
+{%- endfor -%}
+{%- for p in site.posts -%}
+{"t":{{ p.title | jsonify }},"s":{{ p.description | default: "" | jsonify }},"k":"Post","u":{{ p.url | relative_url | jsonify }}},
+{%- endfor -%}
+{%- for s in pubs.sections -%}{%- for p in pubs[s.key] -%}
+{%- assign u = nil -%}{%- assign p0 = p.project | slice: 0 -%}{%- if p0 == "/" -%}{%- assign u = p.project | relative_url -%}{%- elsif p.doi -%}{%- assign u = "https://doi.org/" | append: p.doi -%}{%- elsif p.preprint -%}{%- assign u = p.preprint -%}{%- else -%}{%- assign u = "/publications/#" | append: s.key | relative_url -%}{%- endif -%}
+{"t":{{ p.title | jsonify }},"s":{{ p.venue | default: s.title | append: " · " | append: p.year | jsonify }},"k":"Paper","u":{{ u | jsonify }}},
+{%- endfor -%}{%- endfor -%}
+{%- for grp in "featured,more" | split: "," -%}{%- for r in site.data.software[grp] -%}
+{"t":{{ r.name | jsonify }},"s":{{ r.blurb | default: "" | jsonify }},"k":"Code","u":{{ "https://github.com/" | append: r.repo | jsonify }}},
+{%- endfor -%}{%- endfor -%}
+{%- for r in site.data.software.industry.products -%}
+{"t":{{ r.name | jsonify }},"s":{{ r.blurb | default: "" | jsonify }},"k":"Product","u":{{ r.url | jsonify }}},
+{%- endfor -%}
+{"t":"Travel: countries I've been to","s":"About · I travel a lot","k":"Page","u":{{ '/about/#travel' | relative_url | jsonify }}}
+]

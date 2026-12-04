@@ -2,8 +2,22 @@
 {%- assign cite = nil -%}
 {%- if p.doi -%}{%- assign dkey = p.doi | downcase -%}{%- assign cite = site.data.citations.works[dkey] -%}{%- endif -%}
 {%- if cite == nil and p.preprint contains "doi.org/" -%}{%- assign dkey = p.preprint | split: "doi.org/" | last | downcase -%}{%- assign cite = site.data.citations.works[dkey] -%}{%- endif -%}
-<li class="pub">
+{%- if include.rich -%}
+{%- assign cd = nil -%}{%- assign thm = "" -%}
+{%- for th in site.data.projects -%}{%- for x in th.projects -%}{%- if x.name == p.card -%}{%- assign cd = x -%}{%- assign thm = th.short | default: th.theme -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- assign thref = nil -%}{%- assign p0 = p.project | slice: 0 -%}
+{%- if p0 == "/" -%}{%- assign thref = p.project | relative_url -%}{%- elsif p.doi -%}{%- assign thref = "https://doi.org/" | append: p.doi -%}{%- elsif p.preprint -%}{%- assign thref = p.preprint -%}{%- endif -%}
+{%- endif -%}
+<li class="pub{% if include.rich %} pub--rich{% endif %}"{% if include.rich %} data-topic="{{ thm }}" data-reveal{% endif %}>
+  {% if include.rich %}
+  <div class="pub-rail" aria-hidden="true">{% if include.showyear %}<span class="pub-year">{{ p.year | default: "next" }}</span>{% endif %}</div>
+  {% if thref %}<a class="pub-thumb" href="{{ thref }}" tabindex="-1" aria-hidden="true">{% else %}<div class="pub-thumb" aria-hidden="true">{% endif %}
+    {% if cd.image %}<img src="{{ cd.image | relative_url }}" alt="" loading="lazy"{% if cd.image_fit == 'contain' %} class="is-contain"{% endif %}>{% elsif cd.vignette %}<div class="pub-sketch" data-vignette="{{ cd.vignette }}"><canvas></canvas></div>{% else %}<span>{{ p.year }}</span>{% endif %}
+  {% if thref %}</a>{% else %}</div>{% endif %}
+  <div class="pub-main">
+  {% endif %}
   <h3 class="pub-title">{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>{% elsif p.preprint %}<a href="{{ p.preprint }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+  {% if include.rich and p.tldr %}<p class="pub-tldr">{{ p.tldr }}</p>{% endif %}
   <p class="pub-authors">{% include authors.html text=p.authors %}</p>
   {% if p.venue or p.year %}<p class="pub-venue">{% if p.venue %}<em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }}{% endif %}{% endif %}{% if p.venue and p.year %} · {% endif %}{{ p.year }}</p>{% endif %}
   {% if p.badges or p.oa or p.doi or p.preprint or p.pdf or p.code or p.project or p.slides or p.bibtex or cite %}
@@ -26,4 +40,5 @@
   </div>
   {% endif %}
   {% endif %}
+{% if include.rich %}</div>{% endif %}
 </li>

@@ -1,4 +1,5 @@
 ---
+image: /assets/img/og/project-kbtrack.jpg
 title: KBTrack
 project: KBTrack
 order: 1

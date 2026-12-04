@@ -1,4 +1,5 @@
 ---
+image: /assets/img/og/project-south-asian-music.jpg
 title: LLMs & South Asian music
 project: South Asian Music
 order: 7

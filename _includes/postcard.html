@@ -2,7 +2,7 @@
 {%- assign words = p.content | strip_html | number_of_words -%}{%- assign mins = words | divided_by: 220 | plus: 1 -%}
 <article class="pcard{% if include.featured %} pcard--featured{% endif %}" data-reveal data-tags="{{ p.tags | join: '|' }}">
   <a class="pcard-link" href="{{ p.url | relative_url }}">
-    {% if p.image %}<div class="pcard-cover"><img src="{{ p.image | relative_url }}" alt="" loading="lazy"></div>{% endif %}
+    {% if p.cover %}<div class="pcard-cover"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"></div>{% endif %}
     <div class="pcard-body">
       <p class="pcard-meta mono-sm"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time> · {{ mins }} min read</p>
       <h3 class="pcard-title">{{ p.title }}</h3>

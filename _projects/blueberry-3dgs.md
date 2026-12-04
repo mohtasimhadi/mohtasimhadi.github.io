@@ -1,4 +1,5 @@
 ---
+image: /assets/img/og/project-blueberry-3dgs.jpg
 title: Blueberry bushes in 3D
 project: 3DGS Blueberry
 order: 3

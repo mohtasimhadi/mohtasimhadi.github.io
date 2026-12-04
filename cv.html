@@ -1,4 +1,5 @@
 ---
+image: /assets/img/og/page-cv.jpg
 layout: page
 title: Curriculum Vitae
 permalink: /cv/
@@ -8,6 +9,28 @@ permalink: /cv/
   <a class="btn btn-primary" href="{{ site.cv_pdf | relative_url }}">{% include icon.html name="download" %} Download PDF</a>
   <a class="btn btn-ghost" href="mailto:{{ site.data.profile.email }}">{% include icon.html name="mail" %} {{ site.data.profile.email }}</a>
 </div>
+
+{%- assign marks = "" | split: "" -%}
+{%- for e in cv.education -%}{%- assign d = e.dates | strip -%}
+  {%- if d contains "Present" -%}{%- assign y = d | slice: 0, 4 -%}{%- assign verb = "starts" -%}{%- else -%}{%- assign y = d | split: "" | reverse | join: "" | slice: 0, 4 | split: "" | reverse | join: "" -%}{%- assign verb = "graduated" -%}{%- endif -%}
+  {%- assign lab = e.degree | split: " in " | first -%}{%- assign m = y | append: "|edu|" | append: lab | append: " " | append: verb | append: "|" | append: e.institution -%}{%- assign marks = marks | push: m -%}
+{%- endfor -%}
+{%- for e in cv.experience -%}{%- assign y = e.dates | slice: 0, 4 -%}{%- assign org = e.org | split: "," | first -%}{%- assign m = y | append: "|work|" | append: e.role | append: "|" | append: org -%}{%- assign marks = marks | push: m -%}{%- endfor -%}
+{%- for f in cv.fellowships limit: 1 -%}{%- assign y = f.dates | slice: 0, 4 -%}{%- assign nm = f.name | split: "," | first -%}{%- assign m = y | append: "|fellow|" | append: nm | append: "|Fellowship" -%}{%- assign marks = marks | push: m -%}{%- endfor -%}
+{%- for a in cv.awards -%}{%- if a.win -%}{%- assign ev = a.event | split: "," | first -%}{%- assign m = a.year | append: "|win|" | append: a.title | append: "|" | append: ev -%}{%- assign marks = marks | push: m -%}{%- endif -%}{%- endfor -%}
+{%- assign marks = marks | sort -%}
+<section class="journey" aria-label="Journey at a glance">
+  <ol class="journey-track">
+    {% for m in marks %}{% assign parts = m | split: "|" %}
+    <li class="jm jm-{{ parts[1] }}" data-reveal style="--i: {{ forloop.index0 }}">
+      <span class="jm-year mono-sm">{{ parts[0] }}</span>
+      <span class="jm-dot" aria-hidden="true">{% if parts[1] == "win" %}{% include icon.html name="trophy" %}{% elsif parts[1] == "fellow" %}{% include icon.html name="star" %}{% elsif parts[1] == "work" %}{% include icon.html name="code" %}{% else %}{% include icon.html name="flag" %}{% endif %}</span>
+      <strong>{{ parts[2] }}</strong>
+      <span class="jm-sub">{{ parts[3] }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
 
 <section class="section">
   <h2 class="section-title">Education</h2>
@@ -72,7 +95,7 @@ permalink: /cv/
   <h2 class="section-title">Honors &amp; Awards</h2>
   <ul class="rows">
     {% for a in cv.awards %}
-    <li><div><strong>{{ a.title }}</strong><span class="muted">{{ a.event }}</span></div><span class="tl-date">{{ a.year }}</span></li>
+    <li{% if a.win %} class="is-win"{% endif %}><div><strong>{% if a.win %}{% include icon.html name="trophy" %} {% endif %}{{ a.title }}</strong><span class="muted">{{ a.event }}</span></div><span class="tl-date">{{ a.year }}</span></li>
     {% endfor %}
   </ul>
 </section>

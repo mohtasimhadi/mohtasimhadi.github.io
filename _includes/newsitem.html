@@ -1,0 +1,8 @@
+{%- assign n = include.n -%}
+{%- assign icn = "news" -%}{%- case n.type -%}{%- when "paper" -%}{%- assign icn = "file" -%}{%- when "award" -%}{%- assign icn = "trophy" -%}{%- when "talk" -%}{%- assign icn = "mic" -%}{%- when "milestone" -%}{%- assign icn = "flag" -%}{%- endcase -%}
+{%- assign npage = nil -%}{%- if n.project -%}{%- assign npage = site.projects | where: "project", n.project | first -%}{%- endif -%}
+<li class="news-item news-{{ n.type | default: 'news' }}" data-reveal>
+  <span class="news-date">{{ n.date }}</span>
+  <span class="news-icon" aria-hidden="true">{% include icon.html name=icn %}</span>
+  <span class="news-text">{{ n.text | markdownify | remove: '<p>' | remove: '</p>' }}{% if n.project %} <a class="news-proj{% unless npage %} is-plain{% endunless %}" href="{% if npage %}{{ npage.url | relative_url }}{% else %}{{ '/research/' | relative_url }}{% endif %}"><i aria-hidden="true"></i>{{ n.project }}</a>{% endif %}</span>
+</li>

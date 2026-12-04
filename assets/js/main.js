@@ -11,8 +11,22 @@
   if (themeBtn) {
     themeBtn.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
+      function apply() {
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+      }
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!document.startViewTransition || reduce) { apply(); return; }
+      // The new theme spreads out from the toggle in a growing circle.
+      var r = themeBtn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add("theme-vt");
+      var vt = document.startViewTransition(apply);
+      vt.ready.then(function () {
+        root.animate({ clipPath: ["circle(0px at " + x + "px " + y + "px)", "circle(" + end + "px at " + x + "px " + y + "px)"] },
+          { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)", pseudoElement: "::view-transition-new(root)" });
+      }).catch(function () {});
+      vt.finished.then(function () { root.classList.remove("theme-vt"); }, function () { root.classList.remove("theme-vt"); });
     });
   }
 
@@ -166,4 +180,71 @@
     range.addEventListener("input", set);
     set();
   });
+})();
+
+/* Generic topic filters: [data-filter-group=x] buttons filter [data-topic] items inside [data-filter-scope=x]. */
+(function () {
+  document.querySelectorAll("[data-filter-group]").forEach(function (group) {
+    var scope = document.querySelector('[data-filter-scope="' + group.getAttribute("data-filter-group") + '"]');
+    if (!scope) return;
+    group.addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-filter]"); if (!b) return;
+      var v = b.getAttribute("data-filter");
+      group.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      scope.querySelectorAll("[data-topic]").forEach(function (it) { it.hidden = !!v && it.getAttribute("data-topic") !== v; });
+      scope.querySelectorAll("[data-filter-section]").forEach(function (sec) {
+        sec.hidden = !sec.querySelector("[data-topic]:not([hidden])");
+      });
+    });
+  });
+})();
+
+/* Writing page: books tilt toward the pointer. Magnetic buttons. Hero scroll cue. Counting section numbers. */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  if (!reduce && fine) {
+    document.querySelectorAll("body.writing a.book-link").forEach(function (a) {
+      var cover = a.querySelector(".book-cover"); if (!cover) return;
+      a.addEventListener("pointermove", function (e) {
+        var r = a.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        cover.style.setProperty("--ry-h", (px * 22 - 4).toFixed(1) + "deg");
+        cover.style.setProperty("--rx-h", (-py * 14).toFixed(1) + "deg");
+      });
+      a.addEventListener("pointerleave", function () { cover.style.removeProperty("--ry-h"); cover.style.removeProperty("--rx-h"); });
+    });
+
+    // Magnetic buttons: drift a few pixels toward the pointer.
+    document.querySelectorAll(".btn, .hero-actions .btn-glass").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        b.style.translate = (dx * 0.18).toFixed(1) + "px " + (dy * 0.25).toFixed(1) + "px";
+      });
+      b.addEventListener("pointerleave", function () { b.style.translate = ""; });
+    });
+  }
+
+  // Hero scroll cue fades out once the visitor scrolls.
+  var cue = document.querySelector("[data-scroll-cue]");
+  if (cue) {
+    var hide = function () { if (window.scrollY > 60) { cue.classList.add("is-gone"); window.removeEventListener("scroll", hide); } };
+    window.addEventListener("scroll", hide, { passive: true });
+    cue.addEventListener("click", function () {
+      var next = document.querySelector(".hero + .container .section");
+      if (next) next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    });
+  }
+
+  // Section numbers ("01 /") count up when the heading scrolls into view.
+  if (!reduce && "IntersectionObserver" in window && window.CSS && CSS.registerProperty && !document.body.classList.contains("writing")) {
+    var titles = document.querySelectorAll("main .section-title");
+    if (titles.length) {
+      document.documentElement.classList.add("js-sn");
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("sn-in"); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -10% 0px" });
+      titles.forEach(function (t, i) { t.style.setProperty("--idx", i + 1); io.observe(t); });
+    }
+  }
 })();

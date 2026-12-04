@@ -1,8 +1,11 @@
 ---
+image: /assets/img/og/page-publications.jpg
 layout: page
 title: Publications
 permalink: /publications/
 lede: Peer-reviewed articles, manuscripts in progress, and conference presentations. My name is shown in bold.
+scripts:
+  - /assets/js/vignettes.js
 ---
 {% include citestats.html %}
 {% assign pubs = site.data.publications %}
@@ -11,15 +14,27 @@ lede: Peer-reviewed articles, manuscripts in progress, and conference presentati
   <a href="#talks">Presentations <span class="count">{{ site.data.cv.presentations.oral.size | plus: site.data.cv.presentations.poster.size }}</span></a>
 </nav>
 
+{%- assign topics = "" | split: "" -%}
+{%- for th in site.data.projects -%}{%- assign tname = th.short | default: th.theme -%}{%- assign names = th.projects | map: "name" -%}{%- assign has = false -%}
+  {%- for s in pubs.sections -%}{%- for p in pubs[s.key] -%}{%- if names contains p.card -%}{%- assign has = true -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+  {%- if has -%}{%- assign topics = topics | push: tname -%}{%- endif -%}
+{%- endfor -%}
+<div class="pub-filters" role="group" aria-label="Filter by topic" data-filter-group="pubs">
+  <button type="button" aria-pressed="true" data-filter="">All topics</button>
+  {% for t in topics %}<button type="button" aria-pressed="false" data-filter="{{ t }}">{{ t }}</button>{% endfor %}
+</div>
+
+<div data-filter-scope="pubs">
 {% for s in pubs.sections %}
   {% assign items = pubs[s.key] %}
   {% if items.size > 0 %}
-  <section class="section" id="{{ s.key }}">
+  <section class="section" id="{{ s.key }}" data-filter-section>
     <h2 class="section-title">{{ s.title }}</h2>
-    <ol class="pubs">{% for p in items %}{% include pub.html pub=p %}{% endfor %}</ol>
+    <ol class="pubs pubs--rich">{% assign lasty = "x" %}{% for p in items %}{% assign py = p.year | append: "" %}{% if py != lasty %}{% assign sy = true %}{% else %}{% assign sy = false %}{% endif %}{% assign lasty = py %}{% include pub.html pub=p rich=true showyear=sy %}{% endfor %}</ol>
   </section>
   {% endif %}
 {% endfor %}
+</div>
 
 <section class="section" id="talks">
   <h2 class="section-title">Presentations</h2>

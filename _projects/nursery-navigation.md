@@ -1,4 +1,5 @@
 ---
+image: /assets/img/og/project-nursery-navigation.jpg
 title: Robots in the nursery
 project: Nav
 order: 6

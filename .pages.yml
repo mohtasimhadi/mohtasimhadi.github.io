@@ -165,8 +165,9 @@ content:
     fields:
       - { name: title, type: string, required: true }
       - { name: description, type: string, description: "One-sentence summary for the blog list and link previews" }
-      - { name: image, label: Cover image, type: image, options: { media: images }, description: "Shown on the blog card, at the top of the post and in link previews" }
-      - { name: image_caption, label: Cover caption, type: string }
+      - { name: cover, label: Cover image, type: image, options: { media: images }, description: "Shown on the blog card and at the top of the post" }
+      - { name: cover_caption, label: Cover caption, type: string }
+      - { name: image, label: Link preview image, type: image, options: { media: images }, description: "1200x630 card for social previews; generate with .github/scripts/og_cards.py" }
       - { name: tags, type: string, list: true }
       - name: body
         type: code
