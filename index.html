@@ -5,7 +5,7 @@ scripts:
   - /assets/js/field.js
 ---
 {% assign me = site.data.profile %}
-{% assign cs = site.data.citations.author %}
+{% assign cs = site.data.citations.author %}{% include citetotals.html %}
 
 <!-- ============================ HERO ============================ -->
 <section class="hero" aria-labelledby="hero-title">
@@ -92,8 +92,8 @@ scripts:
 
       <article class="tile tile-stat tile-cite" data-reveal>
         {% if cs %}
-        <p class="big-num"><span data-count="{{ cs.cited_by }}">{{ cs.cited_by }}</span><small>citations</small></p>
-        <p>h-index <b class="mono">{{ cs.h_index }}</b>, updated weekly. See all <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
+        <p class="big-num"><span data-count="{{ ct_cites }}">{{ ct_cites }}</span><small>citations</small></p>
+        <p>h-index <b class="mono">{{ ct_h }}</b>. See all <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
         {% endif %}
       </article>
 

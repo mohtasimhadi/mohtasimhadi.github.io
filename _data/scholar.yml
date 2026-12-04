@@ -1,0 +1,7 @@
+# Totals from Google Scholar, entered by hand (Scholar has no API, so these aren't updated automatically).
+# When a value is set, it replaces the automatic weekly number on the Home and Publications pages.
+# Leave a value empty to use the automatic number. Per-paper "Cited by" badges stay automatic.
+citations: 14
+h_index:
+i10_index:
+updated: 2026-12-04

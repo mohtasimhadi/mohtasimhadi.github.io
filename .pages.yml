@@ -366,6 +366,16 @@ content:
       - name: anthologies
         component: book
 
+  - name: scholar
+    label: Google Scholar totals
+    type: file
+    path: _data/scholar.yml
+    fields:
+      - { name: citations, type: number, description: "Total citations from your Google Scholar profile. Leave empty to use the automatic count." }
+      - { name: h_index, label: h-index, type: number }
+      - { name: i10_index, label: i10-index, type: number }
+      - { name: updated, type: date, options: { format: yyyy-MM-dd } }
+
   - name: travel
     label: Travel (About page)
     type: file

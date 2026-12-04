@@ -104,6 +104,10 @@ You can run it by hand from the repository's **Actions** tab ("Update citations 
 or locally with `ruby .github/scripts/update_citations.rb`. OpenAlex counts are usually somewhat lower
 than Google Scholar's.
 
+Google Scholar usually counts a few more citations (it includes preprints and theses). To show your Scholar
+totals instead, put them in `_data/scholar.yml` (or the "Google Scholar totals" form in the CMS); any value left
+empty falls back to the automatic count. Per-paper "Cited by" badges always use the automatic numbers.
+
 The same workflow runs `.github/scripts/update_github.rb`, which refreshes stars, forks and language for
 every repo in `_data/software.yml` into `_data/github.json`. Stars and forks show only once they are above zero.
 

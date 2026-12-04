@@ -1,0 +1,5 @@
+{%- comment -%} Sets ct_cites, ct_h, ct_i10: Google Scholar totals from _data/scholar.yml when set, otherwise the weekly automatic ones. {%- endcomment -%}
+{%- assign cs = site.data.citations.author -%}{%- assign gs = site.data.scholar -%}
+{%- if gs.citations -%}{%- assign ct_cites = gs.citations -%}{%- else -%}{%- assign ct_cites = cs.cited_by -%}{%- endif -%}
+{%- if gs.h_index -%}{%- assign ct_h = gs.h_index -%}{%- else -%}{%- assign ct_h = cs.h_index -%}{%- endif -%}
+{%- if gs.i10_index -%}{%- assign ct_i10 = gs.i10_index -%}{%- else -%}{%- assign ct_i10 = cs.i10_index -%}{%- endif -%}

@@ -1,9 +1,9 @@
-{%- assign cs = site.data.citations.author -%}
+{%- include citetotals.html -%}
 {%- if cs -%}
 <p class="cite-stats">
-  <span><strong>{{ cs.cited_by }}</strong> citations</span>
-  <span><strong>{{ cs.h_index }}</strong> h-index</span>
-  {% if cs.i10_index > 0 %}<span><strong>{{ cs.i10_index }}</strong> i10-index</span>{% endif %}
+  <span><strong>{{ ct_cites }}</strong> citations</span>
+  <span><strong>{{ ct_h }}</strong> h-index</span>
+  {% if ct_i10 > 0 %}<span><strong>{{ ct_i10 }}</strong> i10-index</span>{% endif %}
   <span class="muted">Updated weekly · <a href="https://scholar.google.com/citations?user=ih7NQy8AAAAJ&hl=en">Google Scholar</a></span>
 </p>
 {%- endif -%}
