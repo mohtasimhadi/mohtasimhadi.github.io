@@ -172,7 +172,7 @@ svg.append('<circle class="places-traveler" r="4.5"><animateMotion dur="6s" repe
 for name, lat, lon, p, dx, dy, anchor, note in places:
     x, y = proj(p, lon, lat)
     cls = "places-pin" + (" is-now" if note == "now" else "") + (" is-born" if note == "born" else "")
-    svg.append(f'<g class="{cls}" tabindex="0">')
+    svg.append(f'<g class="{cls}">')
     if note == "now":
         svg.append(f'<circle class="places-pulse" cx="{x:.1f}" cy="{y:.1f}" r="6"/>')
     svg.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5"/>')

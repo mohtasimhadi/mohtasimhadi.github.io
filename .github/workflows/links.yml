@@ -1,0 +1,49 @@
+name: Check external links
+
+on:
+  schedule:
+    - cron: "41 7 * * 1"   # every Monday, 07:41 UTC
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build the site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      # Only outside links are checked (internal links are verified when the site is built).
+      - name: Check links
+        id: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --scheme https --scheme http
+            --max-concurrency 6 --timeout 30 --max-retries 2
+            --accept 200..=299,403,429
+            --exclude "linkedin\.com" --exclude "scholar\.google" --exclude "facebook\.com" --exclude "instagram\.com"
+            --exclude "localhost" --exclude "fonts\.gstatic\.com"
+            "_site/**/*.html"
+          fail: false
+          output: ./lychee/out.md
+
+      - name: Open an issue when links are broken
+        if: steps.lychee.outputs.exit_code != 0
+        uses: peter-evans/create-issue-from-file@v5
+        with:
+          title: Broken links found on the website
+          content-filepath: ./lychee/out.md
+          labels: broken-links

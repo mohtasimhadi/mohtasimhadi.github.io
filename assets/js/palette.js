@@ -7,7 +7,15 @@
   "use strict";
   var script = document.currentScript, indexUrl = (script && script.getAttribute("data-index")) || "/search.json";
   var items = null, loading = null, el, input, list, active = 0, results = [], lastFocus;
-  var KIND_ORDER = { Page: 0, Project: 1, Paper: 2, Post: 3, Code: 4, Product: 5, File: 6 };
+  var KIND_ORDER = { Page: 0, Project: 1, Paper: 2, Post: 3, Code: 4, Product: 5, Talk: 6, Book: 7, News: 8, Travel: 9, File: 10 };
+  function recent() { try { return JSON.parse(localStorage.getItem("pal-recent") || "[]"); } catch (e) { return []; } }
+  function remember(it) {
+    try {
+      var r = recent().filter(function (x) { return x.u !== it.u || x.t !== it.t; });
+      r.unshift({ t: it.t, s: it.s, k: it.k, u: it.u, recent: true });
+      localStorage.setItem("pal-recent", JSON.stringify(r.slice(0, 5)));
+    } catch (e) {}
+  }
 
   function load() {
     if (items) return Promise.resolve(items);
@@ -69,7 +77,10 @@
     var q = input.value.trim().toLowerCase(), terms = q ? q.split(/\s+/) : [];
     if (!items) { list.innerHTML = '<li class="palette-empty">Loading…</li>'; return; }
     if (!terms.length) {
-      results = items.filter(function (it) { return it.k === "Page" || it.k === "File"; }).slice(0, 12);
+      var rec = recent();
+      results = rec.concat(items.filter(function (it) {
+        return (it.k === "Page" || it.k === "File") && !rec.some(function (r) { return r.u === it.u && r.t === it.t; });
+      })).slice(0, 12);
     } else {
       results = items.map(function (it) { return { it: it, sc: score(it, terms) }; })
         .filter(function (x) { return x.sc >= 0; })
@@ -79,7 +90,7 @@
     if (!results.length) { list.innerHTML = '<li class="palette-empty">Nothing found for “' + esc(input.value) + '”.</li>'; return; }
     list.innerHTML = results.map(function (it, i) {
       return '<li role="option" id="pal-' + i + '" data-i="' + i + '">' +
-        '<span class="palette-kind k-' + it.k.toLowerCase() + '">' + esc(it.k) + "</span>" +
+        '<span class="palette-kind k-' + it.k.toLowerCase() + '">' + (it.recent ? "Recent" : esc(it.k)) + "</span>" +
         '<span class="palette-text"><span class="palette-title">' + mark(it.t, terms) + "</span>" +
         (it.s ? '<span class="palette-sub">' + mark(it.s.length > 110 ? it.s.slice(0, 108) + "…" : it.s, terms) + "</span>" : "") +
         "</span>" + (/^https?:/.test(it.u) ? '<span class="palette-ext" aria-label="external">↗</span>' : "") + "</li>";
@@ -94,7 +105,7 @@
     var cur = list.querySelector('li[data-i="' + i + '"]'); if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
   }
   function move(d) { if (results.length) setActive((active + d + results.length) % results.length); }
-  function go(it) { if (!it) return; close(); window.location.href = it.u; }
+  function go(it) { if (!it) return; remember(it); close(); window.location.href = it.u; }
 
   function open() {
     if (!el) build();

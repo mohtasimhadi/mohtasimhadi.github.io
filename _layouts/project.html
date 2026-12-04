@@ -56,6 +56,26 @@ layout: default
   </section>
   {% endif %}
 
+  {%- assign siblings = "" | split: "" -%}{%- assign sib_theme = nil -%}
+  {%- for th in site.data.projects -%}{%- assign names = th.projects | map: "name" -%}{%- if names contains page.project -%}{%- assign sib_theme = th -%}{%- endif -%}{%- endfor -%}
+  {%- if sib_theme -%}{%- for x in sib_theme.projects -%}{%- if x.name != page.project -%}{%- assign siblings = siblings | push: x -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+  {% if siblings.size > 0 %}
+  {% unless pr.vignette %}<script src="{{ '/assets/js/vignettes.js' | relative_url }}" defer></script>{% endunless %}
+  <section class="section related-projects" aria-labelledby="related-title">
+    <h2 class="section-title" id="related-title">More in {{ sib_theme.short | default: sib_theme.theme }}</h2>
+    <div class="related-grid">
+      {% for x in siblings %}{% assign xp = site.projects | where: "project", x.name | first %}
+      <a class="related-card" href="{% if xp %}{{ xp.url | relative_url }}{% else %}{{ '/research/' | relative_url }}#{{ sib_theme.theme | slugify }}{% endif %}">
+        {% if x.vignette %}<div class="related-sketch" data-vignette="{{ x.vignette }}"><canvas></canvas></div>{% endif %}
+        <span class="mono-sm">{{ x.name }}</span>
+        <strong>{{ x.title }}</strong>
+        <span class="related-venue">{{ x.venue }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   {%- assign docs = site.projects | sort: "order" -%}
   {%- for d in docs -%}{%- if d.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}{%- endfor -%}
   {%- assign prev_i = idx | minus: 1 -%}{%- assign next_i = idx | plus: 1 -%}

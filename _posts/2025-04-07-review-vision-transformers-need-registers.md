@@ -2,7 +2,7 @@
 title: "Review: Vision Transformers Need Registers"
 description: Large vision transformers quietly hijack background patches as scratch space, and it shows up as artifacts in their attention maps. A handful of extra tokens fixes it.
 tags: [Explainable AI, Computer vision, Paper review]
-cover: /assets/img/blog/vit-registers/demo-norms.jpg
+cover: /assets/img/blog/vit-registers/demo-norms.webp
 image: /assets/img/og/post-review-vision-transformers-need-registers.jpg
 cover_caption: "Token norms and attention maps for DINO, DINOv2 and DINOv2 with registers, from our class demo."
 ---
@@ -20,7 +20,7 @@ A vision transformer cuts an image into patches (for example 14×14 or 16×16 pi
 ## The problem: artifacts
 
 <figure>
-  <img src="/assets/img/blog/vit-registers/artifacts.jpg" alt="A grid of attention maps for four images across DeiT-III, OpenCLIP, DINO and DINOv2. All models except DINO show isolated bright squares on background patches." loading="lazy">
+  <img src="/assets/img/blog/vit-registers/artifacts.webp" alt="A grid of attention maps for four images across DeiT-III, OpenCLIP, DINO and DINOv2. All models except DINO show isolated bright squares on background patches." loading="lazy">
   <figcaption>Attention maps from several ViTs. Only the original DINO is clean. The others show isolated bright patches, often on sky, wall or table. Figure from the paper.</figcaption>
 </figure>
 
@@ -49,7 +49,7 @@ Put together, the picture is clear. The model has learned to spot uninformative 
 ## The fix: registers
 
 <figure>
-  <img src="/assets/img/blog/vit-registers/implementation.jpg" alt="Diagram: input patches plus a CLS token plus N register tokens go into the transformer. At the output the register tokens are thrown away." loading="lazy">
+  <img src="/assets/img/blog/vit-registers/implementation.webp" alt="Diagram: input patches plus a CLS token plus N register tokens go into the transformer. At the output the register tokens are thrown away." loading="lazy">
   <figcaption>Registers are extra learnable tokens appended after the patch embedding. They take part in attention like any other token and are simply discarded at the output.</figcaption>
 </figure>
 
@@ -74,7 +74,7 @@ Evaluation used ImageNet (classification), ADE20k (segmentation), NYUd (monocula
 ### The outliers disappear
 
 <figure>
-  <img src="/assets/img/blog/vit-registers/with-without.jpg" alt="Attention maps for three images, without registers (noisy, with bright outliers) and with registers (clean, object-focused) for DeiT-III, OpenCLIP and DINOv2." loading="lazy">
+  <img src="/assets/img/blog/vit-registers/with-without.webp" alt="Attention maps for three images, without registers (noisy, with bright outliers) and with registers (clean, object-focused) for DeiT-III, OpenCLIP and DINOv2." loading="lazy">
   <figcaption>Without registers (left) and with registers (right). The outlier tokens vanish and the maps focus on the object. Figure from the paper.</figcaption>
 </figure>
 
@@ -99,7 +99,7 @@ OpenCLIP zero-shot ImageNet accuracy also moves from 59.9 to 60.1. The numbers b
 ### How many registers?
 
 <figure>
-  <img src="/assets/img/blog/vit-registers/num-registers.jpg" alt="Attention maps of a dog with 0, 1, 2, 4, 8 and 16 registers, and three small plots of ImageNet accuracy, segmentation mIoU and depth error versus the number of registers." loading="lazy">
+  <img src="/assets/img/blog/vit-registers/num-registers.webp" alt="Attention maps of a dog with 0, 1, 2, 4, 8 and 16 registers, and three small plots of ImageNet accuracy, segmentation mIoU and depth error versus the number of registers." loading="lazy">
   <figcaption>DINOv2 ViT-L/14 trained with 0 to 16 registers. One register removes the visible artifacts. Dense tasks peak at a handful. Figure from the paper.</figcaption>
 </figure>
 
@@ -130,12 +130,12 @@ Registers don't all behave the same way. Nothing in training forces them to spec
 For the talk we put the claims to the test on our own images. The image at the top of this post compares token norms and attention for DINO, DINOv2 and DINOv2 with registers, using the public pre-trained checkpoints.
 
 <figure>
-  <img src="/assets/img/blog/vit-registers/demo-registers.jpg" alt="Attention maps for three test images (a rice cooker, a fan, a flag) with 0, 1, 2, 4, 8 and 16 registers." loading="lazy">
+  <img src="/assets/img/blog/vit-registers/demo-registers.webp" alt="Attention maps for three test images (a rice cooker, a fan, a flag) with 0, 1, 2, 4, 8 and 16 registers." loading="lazy">
   <figcaption>Attention maps with 0 to 16 registers on our own test images. From our class demo.</figcaption>
 </figure>
 
 <figure>
-  <img src="/assets/img/blog/vit-registers/demo-imagenet1k.jpg" alt="Line plot of ImageNet-1K top-1 accuracy for DINOv2 ViT-L against the number of register tokens, rising from 84.1 at zero to 84.8 at four and 84.9 at sixteen." loading="lazy">
+  <img src="/assets/img/blog/vit-registers/demo-imagenet1k.webp" alt="Line plot of ImageNet-1K top-1 accuracy for DINOv2 ViT-L against the number of register tokens, rising from 84.1 at zero to 84.8 at four and 84.9 at sixteen." loading="lazy">
   <figcaption>DINOv2 ViT-L on ImageNet-1K follows the same trend as the paper's ImageNet curve: 84.1 with no registers, 84.8 with four, 84.9 with sixteen.</figcaption>
 </figure>
 

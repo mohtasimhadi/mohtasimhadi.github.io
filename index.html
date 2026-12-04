@@ -55,6 +55,40 @@ scripts:
 
 <div class="container">
 
+  <!-- ============================ START HERE ============================ -->
+  <section class="section start-here" aria-labelledby="start-title">
+    <h2 class="section-title" id="start-title">Start here</h2>
+    <div class="doors">
+      <article class="door" data-reveal>
+        <p class="door-who mono-sm">Hiring, admissions or a review?</p>
+        <h3>The short version of me</h3>
+        <ul>
+          <li><a href="{{ '/cv/' | relative_url }}">CV {% include icon.html name="arrow" %}</a></li>
+          <li><a href="{{ '/publications/' | relative_url }}">Selected publications {% include icon.html name="arrow" %}</a></li>
+          <li><a href="{{ '/about/#contact' | relative_url }}">Get in touch {% include icon.html name="arrow" %}</a></li>
+        </ul>
+      </article>
+      <article class="door" data-reveal>
+        <p class="door-who mono-sm">A researcher or engineer?</p>
+        <h3>Papers, code and data</h3>
+        <ul>
+          <li><a href="{{ '/research/' | relative_url }}">Research, with live sketches {% include icon.html name="arrow" %}</a></li>
+          <li><a href="{{ '/software/' | relative_url }}">Code and tools {% include icon.html name="arrow" %}</a></li>
+          <li><a href="{{ '/research/kbtrack/how-it-works/' | relative_url }}">How KBTrack counts plants {% include icon.html name="arrow" %}</a></li>
+        </ul>
+      </article>
+      <article class="door" data-reveal>
+        <p class="door-who mono-sm">Here for the stories?</p>
+        <h3>Books, blog and travel</h3>
+        <ul>
+          <li><a href="{{ '/writing/' | relative_url }}">My books in Bangla {% include icon.html name="arrow" %}</a></li>
+          <li><a href="{{ '/blog/' | relative_url }}">Blog and paper reviews {% include icon.html name="arrow" %}</a></li>
+          <li><a href="{{ '/about/#travel' | relative_url }}">Twelve countries so far {% include icon.html name="arrow" %}</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
   <!-- ============================ ABOUT BENTO ============================ -->
   <section class="section" aria-labelledby="about-title">
     <h2 class="section-title" id="about-title">A few things about me</h2>
@@ -78,15 +112,15 @@ scripts:
 
       <a class="tile tile-books" href="{{ '/writing/' | relative_url }}" data-reveal>
         <div class="fan" aria-hidden="true">
-          <img src="{{ '/assets/img/books/k.jpg' | relative_url }}" alt="" loading="lazy">
-          <img src="{{ '/assets/img/books/cp.jpg' | relative_url }}" alt="" loading="lazy">
-          <img src="{{ '/assets/img/books/syit.jpg' | relative_url }}" alt="" loading="lazy">
+          <img src="{{ '/assets/img/books/k.webp' | relative_url }}" alt="" loading="lazy">
+          <img src="{{ '/assets/img/books/cp.webp' | relative_url }}" alt="" loading="lazy">
+          <img src="{{ '/assets/img/books/syit.webp' | relative_url }}" alt="" loading="lazy">
         </div>
         <p>I write fiction in Bangla: <strong lang="bn">মাটিতে ফুটে আছে ক্লাস্টার ফুল</strong> and <strong lang="bn">কবি</strong>. I've also translated seven books, from Heinrich Harrer and Stephen King to the Dresden Files. <span class="tile-more">Visit the shelf {% include icon.html name="arrow" %}</span></p>
       </a>
 
       <article class="tile tile-robot" data-reveal>
-        <img src="{{ '/assets/img/projects/florabot.jpg' | relative_url }}" alt="Florabot ground robot driving between rows of potted shrubs" loading="lazy">
+        <img src="{{ '/assets/img/projects/florabot.webp' | relative_url }}" alt="Florabot ground robot driving between rows of potted shrubs" loading="lazy">
         <p><strong>Florabot</strong>, our nursery robot, won the <a href="{{ '/news/#press' | relative_url }}"><strong>Excellence in Productivity</strong> award</a> at the FIRA USA Farm Robotics Challenge 2024, Auburn's first award there. We were finalists again in 2026. I like it when the code gets wheels.</p>
       </article>
 

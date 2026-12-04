@@ -22,6 +22,7 @@ scripts:
   {% for p in site.posts %}{% include postcard.html post=p featured=forloop.first %}{% endfor %}
 </div>
 <p class="muted blog-empty" data-blog-empty hidden>No posts with that topic yet.</p>
+{% include newsletter.html %}
 {% else %}
 <p class="muted">No posts yet. Check back soon.</p>
 {% endif %}

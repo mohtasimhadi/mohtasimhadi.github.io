@@ -3,7 +3,7 @@ role: Ph.D. Student & Graduate Research Assistant
 affiliation: Smart Systems Engineering Lab, Biosystems Engineering, Auburn University
 lab_url: https://shse.eng.auburn.edu/
 location: Auburn, Alabama, USA
-photo: /assets/img/profile.png
+photo: /assets/img/profile.webp
 email: mohtasimhadi@auburn.edu
 
 # footer_only: true keeps a link out of the big buttons on the home page.
@@ -55,3 +55,12 @@ interests:
   - AI systems
   - Multi-object tracking
   - 3D reconstruction
+
+# "Get in touch" on the About page. Edit freely; booking_url (e.g. a Calendly link) adds a "Book a call" button.
+open_to:
+  - Research collaborations in machine vision, physical AI and explainable AI
+  - Internships in computer vision, robotics or applied ML
+  - Talks, guest lectures and workshops
+  - Peer review for journals and conferences
+  - Translating books into Bangla
+booking_url:

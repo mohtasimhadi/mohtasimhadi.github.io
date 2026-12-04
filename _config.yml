@@ -16,6 +16,18 @@ author_mark: "Rafi, M. H."
 # Path to the downloadable CV.
 cv_pdf: /assets/files/CV_Mohtasim_Hadi_Rafi.pdf
 
+# ---- Optional services (each stays off until filled in; see README "Optional services") ----
+# Blog comments via giscus (GitHub Discussions). Fill category_id from https://giscus.app
+giscus:
+  repo: mohtasimhadi/mohtasimhadi.github.io
+  repo_id: R_kgDOOqfEyQ
+  category: Comments
+  category_id: ""
+# Privacy-friendly visit counts via GoatCounter: your code, e.g. "mohtasimhadi" for mohtasimhadi.goatcounter.com
+goatcounter: ""
+# Email newsletter for new posts via Buttondown: your Buttondown username
+buttondown: ""
+
 # OpenAlex author ID used by the weekly citation update (.github/workflows/citations.yml)
 openalex_author: A5111063806
 

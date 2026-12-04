@@ -15,42 +15,42 @@
 <path id="places-route" class="places-route" d="M133.7,93.1 Q420.7,-56.9 707.7,233.7"/>
 <text class="places-km"><textPath href="#places-route" startOffset="38%" text-anchor="middle">≈ 13,600 km</textPath></text>
 <circle class="places-traveler" r="4.5"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="spline" keySplines=".45 0 .55 1"><mpath href="#places-route"/></animateMotion></circle>
-<g class="places-pin is-now" tabindex="0">
+<g class="places-pin is-now">
 <circle class="places-pulse" cx="133.7" cy="93.1" r="6"/>
 <circle cx="133.7" cy="93.1" r="5.5"/>
 <text x="145.7" y="83.1" text-anchor="start">Auburn<tspan class="places-note"> · now</tspan></text>
 </g>
-<g class="places-pin" tabindex="0">
+<g class="places-pin">
 <circle cx="266.8" cy="245.2" r="5.5"/>
 <text x="254.8" y="235.2" text-anchor="end">Orlando</text>
 </g>
-<g class="places-pin" tabindex="0">
+<g class="places-pin">
 <circle cx="421.2" cy="40.7" r="5.5"/>
 <text x="433.2" y="30.7" text-anchor="start">Bhaktapur</text>
 </g>
-<g class="places-pin is-born" tabindex="0">
+<g class="places-pin is-born">
 <circle cx="707.7" cy="233.7" r="5.5"/>
 <text x="695.7" y="237.7" text-anchor="end">Jamalpur<tspan class="places-note"> · born</tspan></text>
 </g>
-<g class="places-pin" tabindex="0">
+<g class="places-pin">
 <circle cx="736.9" cy="245.6" r="5.5"/>
 <line x1="736.9" y1="241.6" x2="752.9" y2="227.6"/>
 <text x="752.9" y="225.6" text-anchor="start">Mymensingh</text>
 </g>
-<g class="places-pin" tabindex="0">
+<g class="places-pin">
 <circle cx="829.4" cy="235.1" r="5.5"/>
 <text x="841.4" y="229.1" text-anchor="start">Sylhet</text>
 </g>
-<g class="places-pin" tabindex="0">
+<g class="places-pin">
 <circle cx="800.9" cy="272.3" r="5.5"/>
 <line x1="800.9" y1="276.3" x2="812.9" y2="276.3"/>
 <text x="812.9" y="286.3" text-anchor="start">Habiganj</text>
 </g>
-<g class="places-pin" tabindex="0">
+<g class="places-pin">
 <circle cx="738.1" cy="298.2" r="5.5"/>
 <text x="750.1" y="302.2" text-anchor="start">Gazipur</text>
 </g>
-<g class="places-pin" tabindex="0">
+<g class="places-pin">
 <circle cx="736.9" cy="311.6" r="5.5"/>
 <line x1="736.9" y1="315.6" x2="724.9" y2="319.6"/>
 <text x="724.9" y="329.6" text-anchor="end">Dhaka</text>

@@ -23,11 +23,24 @@ sitemap: false
 {%- assign u = nil -%}{%- assign p0 = p.project | slice: 0 -%}{%- if p0 == "/" -%}{%- assign u = p.project | relative_url -%}{%- elsif p.doi -%}{%- assign u = "https://doi.org/" | append: p.doi -%}{%- elsif p.preprint -%}{%- assign u = p.preprint -%}{%- else -%}{%- assign u = "/publications/#" | append: s.key | relative_url -%}{%- endif -%}
 {"t":{{ p.title | jsonify }},"s":{{ p.venue | default: s.title | append: " · " | append: p.year | jsonify }},"k":"Paper","u":{{ u | jsonify }}},
 {%- endfor -%}{%- endfor -%}
-{%- for grp in "featured,more" | split: "," -%}{%- for r in site.data.software[grp] -%}
+{%- assign swgroups = "featured,more" | split: "," -%}{%- for grp in swgroups -%}{%- for r in site.data.software[grp] -%}
 {"t":{{ r.name | jsonify }},"s":{{ r.blurb | default: "" | jsonify }},"k":"Code","u":{{ "https://github.com/" | append: r.repo | jsonify }}},
 {%- endfor -%}{%- endfor -%}
 {%- for r in site.data.software.industry.products -%}
 {"t":{{ r.name | jsonify }},"s":{{ r.blurb | default: "" | jsonify }},"k":"Product","u":{{ r.url | jsonify }}},
 {%- endfor -%}
+{%- for n in site.data.news -%}
+{"t":{{ n.text | markdownify | strip_html | strip_newlines | truncate: 120 | jsonify }},"s":{{ n.date | jsonify }},"k":"News","u":{{ '/news/' | relative_url | jsonify }}},
+{%- endfor -%}
+{%- assign talkgroups = "oral,poster" | split: "," -%}{%- for grp in talkgroups -%}{%- for t in site.data.cv.presentations[grp] -%}
+{"t":{{ t.title | jsonify }},"s":{{ t.event | append: " · " | append: t.date | jsonify }},"k":"Talk","u":{{ '/publications/#talks' | relative_url | jsonify }}},
+{%- endfor -%}{%- endfor -%}
+{%- for s in site.data.books.sections -%}{%- for b in site.data.books[s.key] -%}
+{"t":{{ b.title_en | jsonify }},"s":{{ b.title | append: " · " | append: s.title | jsonify }},"k":"Book","u":{{ '/writing/#' | append: s.key | relative_url | jsonify }}},
+{%- endfor -%}{%- endfor -%}
+{%- for c in site.data.travel.countries -%}
+{"t":{{ c.name | jsonify }},"s":{{ c.places | jsonify }},"k":"Travel","u":{{ '/about/#travel' | relative_url | jsonify }}},
+{%- endfor -%}
+{"t":"Get in touch","s":"Email, collaborations, talks","k":"Page","u":{{ '/about/#contact' | relative_url | jsonify }}},
 {"t":"Travel: countries I've been to","s":"About · I travel a lot","k":"Page","u":{{ '/about/#travel' | relative_url | jsonify }}}
 ]

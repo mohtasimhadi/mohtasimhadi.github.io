@@ -20,7 +20,20 @@
   {% if include.rich and p.tldr %}<p class="pub-tldr">{{ p.tldr }}</p>{% endif %}
   <p class="pub-authors">{% include authors.html text=p.authors %}</p>
   {% if p.venue or p.year %}<p class="pub-venue">{% if p.venue %}<em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }}{% endif %}{% endif %}{% if p.venue and p.year %} · {% endif %}{{ p.year }}</p>{% endif %}
-  {% if p.badges or p.oa or p.doi or p.preprint or p.pdf or p.code or p.project or p.slides or p.bibtex or cite %}
+  {%- comment -%} Citation strings (APA, MLA, BibTeX) {%- endcomment -%}
+  {%- assign link = "" -%}{%- if p.doi -%}{%- assign link = "https://doi.org/" | append: p.doi -%}{%- elsif p.preprint -%}{%- assign link = p.preprint -%}{%- endif -%}
+  {%- assign names = p.authors | replace: ", & ", ", " | replace: " & ", ", " | replace: "., ", ".|" | split: "|" -%}
+  {%- assign first = names | first | strip -%}{%- assign lastname = first | split: "," | first | strip -%}
+  {%- capture apa -%}{{ p.authors }} ({{ p.year | default: "n.d." }}). {{ p.title }}.{% if p.venue %} {{ p.venue }}{% if p.details %}, {{ p.details }}{% endif %}.{% endif %}{% if link != "" %} {{ link }}{% endif %}{%- endcapture -%}
+  {%- capture mla -%}{% if names.size == 1 %}{{ first }}{% elsif names.size == 2 %}{{ first }}, and {{ names[1] | strip }}{% else %}{{ first }}, et al.{% endif %} "{{ p.title }}."{% if p.venue %} {{ p.venue }},{% if p.details %} {{ p.details }},{% endif %}{% endif %} {{ p.year }}{% if link != "" %}, {{ link }}{% endif %}.{%- endcapture -%}
+  {%- capture bib -%}{% if p.bibtex %}{{ p.bibtex | strip }}{% else %}@{% if p.venue contains "Conference" or p.venue contains "Proceedings" or p.venue contains "Findings" %}inproceedings{% else %}article{% endif %}{ {{- lastname | downcase | replace: " ", "" -}}{{ p.year }},
+  title = { {{- p.title -}} },
+  author = { {{- names | join: " and " | replace: " and  ", " and " -}} },{% if p.venue %}
+  {% if p.venue contains "Conference" or p.venue contains "Proceedings" or p.venue contains "Findings" %}booktitle{% else %}journal{% endif %} = { {{- p.venue -}} },{% endif %}
+  year = { {{- p.year | default: "n.d." -}} }{% if p.doi %},
+  doi = { {{- p.doi -}} }{% endif %}
+}{% endif %}{%- endcapture -%}
+  {% if p.badges or p.oa or p.doi or p.preprint or p.pdf or p.code or p.project or p.slides or p.bibtex or cite or true %}
   <div class="pub-meta">
     {% if cite and cite.cited_by > 0 %}<span class="badge badge-cite" title="Citations">{% include icon.html name="quote" %} Cited by {{ cite.cited_by }}</span>{% endif %}
     {% for b in p.badges %}<span class="badge">{{ b }}</span>{% endfor %}
@@ -31,14 +44,19 @@
     {% if p.code %}<a class="link-chip" href="{{ p.code }}">Code {% include icon.html name="external" %}</a>{% endif %}
     {% if p.project %}{% assign p0 = p.project | slice: 0 %}{% if p0 == "/" %}<a class="link-chip link-chip--internal" href="{{ p.project | relative_url }}">Project page {% include icon.html name="arrow" %}</a>{% else %}<a class="link-chip" href="{{ p.project }}">Project {% include icon.html name="external" %}</a>{% endif %}{% endif %}
     {% if p.slides %}<a class="link-chip" href="{{ p.slides }}">Slides {% include icon.html name="external" %}</a>{% endif %}
-    {% if p.bibtex %}<button type="button" class="link-chip bib-toggle" aria-expanded="false">BibTeX</button>{% endif %}
+    <button type="button" class="link-chip bib-toggle" aria-expanded="false">{% include icon.html name="quote" %} Cite</button>
   </div>
-  {% if p.bibtex %}
   <div class="bib-box" hidden>
-    <pre><code>{{ p.bibtex | strip | escape }}</code></pre>
+    <div class="cite-tabs" role="group" aria-label="Citation format">
+      <button type="button" class="cite-tab" data-fmt="apa" aria-pressed="true">APA</button>
+      <button type="button" class="cite-tab" data-fmt="mla" aria-pressed="false">MLA</button>
+      <button type="button" class="cite-tab" data-fmt="bib" aria-pressed="false">BibTeX</button>
+    </div>
+    <pre data-fmt="apa" class="cite-text"><code>{{ apa | strip_newlines | escape }}</code></pre>
+    <pre data-fmt="mla" class="cite-text" hidden><code>{{ mla | strip_newlines | escape }}</code></pre>
+    <pre data-fmt="bib" hidden><code>{{ bib | escape }}</code></pre>
     <button type="button" class="link-chip bib-copy"><span class="when-idle">{% include icon.html name="copy" %} Copy</span><span class="when-done">{% include icon.html name="check" %} Copied</span></button>
   </div>
-  {% endif %}
   {% endif %}
 {% if include.rich %}</div>{% endif %}
 </li>

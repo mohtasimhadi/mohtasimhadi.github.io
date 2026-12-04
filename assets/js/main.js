@@ -51,9 +51,17 @@
       if (box) box.hidden = open;
       return;
     }
+    var tab = e.target.closest(".cite-tab");
+    if (tab) {
+      var bx = tab.closest(".bib-box"), fmt = tab.getAttribute("data-fmt");
+      bx.querySelectorAll(".cite-tab").forEach(function (t) { t.setAttribute("aria-pressed", t === tab ? "true" : "false"); });
+      bx.querySelectorAll("pre[data-fmt]").forEach(function (pr) { pr.hidden = pr.getAttribute("data-fmt") !== fmt; });
+      return;
+    }
     var copy = e.target.closest(".bib-copy");
     if (copy) {
-      var text = copy.parentNode.querySelector("code").textContent;
+      var vis = copy.parentNode.querySelector("pre:not([hidden]) code") || copy.parentNode.querySelector("code");
+      var text = vis.textContent;
       var done = function () {
         copy.classList.add("copied");
         setTimeout(function () { copy.classList.remove("copied"); }, 1600);
@@ -247,4 +255,91 @@
       titles.forEach(function (t, i) { t.style.setProperty("--idx", i + 1); io.observe(t); });
     }
   }
+})();
+
+/* Lightbox: click a figure in a post or project page to see it full screen (arrows/swipe to step, Esc to close). */
+(function () {
+  var imgs = Array.prototype.slice.call(document.querySelectorAll(".post-cover img, .post-body figure img, .post-body > p > img, .project-figure img, .project-body img"));
+  if (!imgs.length) return;
+  var box, pic, cap, count, idx = 0, lastFocus, startX = null;
+  function caption(img) {
+    var fig = img.closest("figure"), fc = fig && fig.querySelector("figcaption");
+    return fc ? fc.textContent.trim() : (img.getAttribute("alt") || "");
+  }
+  function build() {
+    box = document.createElement("div");
+    box.className = "lightbox"; box.hidden = true;
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Image viewer");
+    box.innerHTML = '<button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>' +
+      '<button class="lb-btn lb-prev" type="button" aria-label="Previous image">‹</button>' +
+      '<figure class="lb-fig"><img alt=""><figcaption><span class="lb-count mono-sm"></span><span class="lb-cap"></span></figcaption></figure>' +
+      '<button class="lb-btn lb-next" type="button" aria-label="Next image">›</button>';
+    document.body.appendChild(box);
+    pic = box.querySelector("img"); cap = box.querySelector(".lb-cap"); count = box.querySelector(".lb-count");
+    box.addEventListener("click", function (e) {
+      if (e.target.closest(".lb-close") || e.target === box) close();
+      else if (e.target.closest(".lb-prev")) show(idx - 1);
+      else if (e.target.closest(".lb-next")) show(idx + 1);
+    });
+    box.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (startX === null) return; var dx = e.changedTouches[0].clientX - startX; startX = null;
+      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+    });
+  }
+  function show(i) {
+    idx = (i + imgs.length) % imgs.length;
+    var src = imgs[idx];
+    pic.src = src.currentSrc || src.src; pic.alt = src.alt || "";
+    cap.textContent = caption(src);
+    count.textContent = imgs.length > 1 ? (idx + 1) + " / " + imgs.length : "";
+    box.classList.toggle("is-single", imgs.length < 2);
+  }
+  function open(i) {
+    if (!box) build();
+    lastFocus = document.activeElement; show(i); box.hidden = false;
+    document.documentElement.classList.add("lb-open");
+    box.querySelector(".lb-close").focus();
+  }
+  function close() {
+    box.hidden = true; document.documentElement.classList.remove("lb-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!box || box.hidden) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowRight") show(idx + 1);
+    else if (e.key === "ArrowLeft") show(idx - 1);
+  });
+  imgs.forEach(function (img, i) {
+    img.classList.add("zoomable"); img.setAttribute("tabindex", "0"); img.setAttribute("role", "button");
+    img.setAttribute("aria-label", "Enlarge image" + (img.alt ? ": " + img.alt : ""));
+    img.addEventListener("click", function () { open(i); });
+    img.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+  });
+})();
+
+/* Back-to-top button on long pages */
+(function () {
+  var btn = document.querySelector("[data-to-top]");
+  if (!btn) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, ticking = false;
+  function check() {
+    ticking = false;
+    var long = document.documentElement.scrollHeight > window.innerHeight * 2.2;
+    btn.hidden = !(long && window.scrollY > window.innerHeight * 1.2);
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+  btn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    var skip = document.getElementById("main"); if (skip) skip.setAttribute("tabindex", "-1"), skip.focus({ preventScroll: true });
+  });
+  check();
+})();
+
+/* Installable site: register the service worker (HTTPS or localhost only). */
+(function () {
+  if (!("serviceWorker" in navigator)) return;
+  if (location.protocol !== "https:" && location.hostname !== "localhost") return;
+  window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
 })();

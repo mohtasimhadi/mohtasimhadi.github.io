@@ -26,7 +26,7 @@
         dashboard for growers.
       tags: [Multi-object tracking, Segmentation, Cloud]
       venue: Computers and Electronics in Agriculture, 2026
-      image: /assets/img/projects/kbtrack-system.jpg
+      image: /assets/img/projects/kbtrack-system.webp
       image_fit: contain
       image_credit: KBTrack system overview · SSE Lab
       links:
@@ -100,7 +100,7 @@
         ground rover.
       tags: [Hyperspectral, Neurosymbolic AI]
       venue: Preprint, 2026
-      image: /assets/img/projects/peach-rover.jpg
+      image: /assets/img/projects/peach-rover.webp
       image_credit: "Hyperspectral rover in the orchard · Rafi et al. 2026, CC BY 4.0"
       links:
         - label: Preprint
@@ -115,7 +115,7 @@
         from microscope cross-sections. Released as an open-source web app.
       tags: [Knowledge distillation, SAM, Microscopy]
       venue: Computers and Electronics in Agriculture, 2026
-      image: /assets/img/projects/xylemvision-app.jpg
+      image: /assets/img/projects/xylemvision-app.webp
       image_credit: XylemVision web app · SSE Lab
       links:
         - label: Paper
@@ -140,7 +140,7 @@
         production areas.
       tags: [Robotics, Sensor fusion]
       venue: Smart Agricultural Technology, 2026 · Open Access
-      image: /assets/img/projects/florabot.jpg
+      image: /assets/img/projects/florabot.webp
       image_credit: Florabot ground robot in a commercial nursery · SSE Lab
       links:
         - label: Paper
@@ -159,7 +159,7 @@
         Asian classical music.
       tags: [LLMs, Music, NLP]
       venue: Findings of EMNLP 2026 · Open Access
-      image: /assets/img/projects/music-pipeline.png
+      image: /assets/img/projects/music-pipeline.webp
       image_fit: contain
       image_credit: "Evaluation pipeline · Kader et al. 2026, CC BY 4.0"
       links:
@@ -174,7 +174,7 @@
         and an efficient model for recognizing agricultural pests in the wild.
       tags: [Classification, Attention, Review]
       venue: ICCIT 2023 · B.Sc. thesis
-      image: /assets/img/projects/pest-gradcam.jpg
+      image: /assets/img/projects/pest-gradcam.webp
       image_fit: contain
       image_credit: Grad-CAM visualizations from the B.Sc. thesis
       links:

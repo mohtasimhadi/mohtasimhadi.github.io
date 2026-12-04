@@ -27,7 +27,7 @@ Bacterial spot (*Xanthomonas arboricola* pv. *pruni*) is one of the most damagin
 - **From points to a tree.** Those lesion probabilities weight an attention-based multiple-instance aggregation over the whole tree. Temporal attention then combines the imaging dates before the model predicts a severity rating.
 - **More supervision for free.** Rule-gated pseudo-labels from unrated guard trees extend the training signal.
 
-{% include compare.html before="/assets/img/projects/spotnesy-rgb.jpg" after="/assets/img/projects/spotnesy-attention.jpg" before_label="Spectral RGB" after_label="Attention" alt="sampling points from one peach tree" caption="Fused sampling points from one tree, shown in spectral RGB (left) and coloured by the model's attention, low (blue) to high (red). Drag the handle to compare. From Rafi et al. 2026, CC BY 4.0." %}
+{% include compare.html before="/assets/img/projects/spotnesy-rgb.webp" after="/assets/img/projects/spotnesy-attention.webp" before_label="Spectral RGB" after_label="Attention" alt="sampling points from one peach tree" caption="Fused sampling points from one tree, shown in spectral RGB (left) and coloured by the model's attention, low (blue) to high (red). Drag the handle to compare. From Rafi et al. 2026, CC BY 4.0." %}
 
 ## Results
 

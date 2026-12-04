@@ -2,7 +2,7 @@
 title: "Tailoring Game Difficulty to Player Types"
 description: What keeps people playing a game, and does difficulty matter? A small HCI survey of 28 gamers, with personas, scenarios and recommendations for game designers.
 tags: [Human-computer interaction, Game design, User research]
-cover: /assets/img/blog/game-difficulty/persona-casual.jpg
+cover: /assets/img/blog/game-difficulty/persona-casual.webp
 image: /assets/img/og/post-tailoring-game-difficulty-to-player-types.jpg
 cover_caption: "One of our four personas: John, the casual gamer."
 ---
@@ -38,17 +38,17 @@ The survey covered difficulty levels, control schemes and reasons for replaying 
 From the answers we built four personas, one for each kind of player we kept seeing.
 
 <figure>
-  <img src="/assets/img/blog/game-difficulty/persona-hardcore.jpg" alt="Persona card for Emily Martinez, a 30-year-old hardcore gamer and graphic designer who wants challenging games and recognition for achievement." loading="lazy">
+  <img src="/assets/img/blog/game-difficulty/persona-hardcore.webp" alt="Persona card for Emily Martinez, a 30-year-old hardcore gamer and graphic designer who wants challenging games and recognition for achievement." loading="lazy">
   <figcaption>Emily, the hardcore gamer.</figcaption>
 </figure>
 
 <figure>
-  <img src="/assets/img/blog/game-difficulty/persona-social.jpg" alt="Persona card for Sarah Patel, a 22-year-old student and social gamer who plays online multiplayer games with friends." loading="lazy">
+  <img src="/assets/img/blog/game-difficulty/persona-social.webp" alt="Persona card for Sarah Patel, a 22-year-old student and social gamer who plays online multiplayer games with friends." loading="lazy">
   <figcaption>Sarah, the social gamer.</figcaption>
 </figure>
 
 <figure>
-  <img src="/assets/img/blog/game-difficulty/persona-strategy.jpg" alt="Persona card for Michael Cole, a 35-year-old software engineer and strategy gamer who loves careful planning and decision-making." loading="lazy">
+  <img src="/assets/img/blog/game-difficulty/persona-strategy.webp" alt="Persona card for Michael Cole, a 35-year-old software engineer and strategy gamer who loves careful planning and decision-making." loading="lazy">
   <figcaption>Michael, the strategy gamer.</figcaption>
 </figure>
 
@@ -67,24 +67,24 @@ From the answers we built four personas, one for each kind of player we kept see
 Most players prefer games with **challenges, competitive play and a solid, visually engaging story**. Multiplayer games that can be played **with friends** were also very popular, and players want **new content** added regularly: new events, features and mechanics.
 
 <figure>
-  <img src="/assets/img/blog/game-difficulty/motivators.jpg" alt="Bar chart of what motivates people to keep playing: engaging storyline 19 (67.9%), reward system 17 (60.7%), challenging difficulty 15 (53.6%), social interaction 10 (35.7%)." loading="lazy">
+  <img src="/assets/img/blog/game-difficulty/motivators.webp" alt="Bar chart of what motivates people to keep playing: engaging storyline 19 (67.9%), reward system 17 (60.7%), challenging difficulty 15 (53.6%), social interaction 10 (35.7%)." loading="lazy">
   <figcaption>What motivates people to keep playing. Respondents could choose several answers.</figcaption>
 </figure>
 
 <figure>
-  <img src="/assets/img/blog/game-difficulty/engaging-elements.jpg" alt="Bar chart of the elements that make a game engaging: storyline 24 (85.7%), graphics 20 (71.4%), sound effects and music 13 (46.4%), difficulty level 10 (35.7%)." loading="lazy">
+  <img src="/assets/img/blog/game-difficulty/engaging-elements.webp" alt="Bar chart of the elements that make a game engaging: storyline 24 (85.7%), graphics 20 (71.4%), sound effects and music 13 (46.4%), difficulty level 10 (35.7%)." loading="lazy">
   <figcaption>The elements that make a game engaging.</figcaption>
 </figure>
 
 Rewards, challenges and competitive events came up again and again as ways to stay engaged, and storyline and visuals as what holds attention. Some respondents also asked for **offline play**, and for regular **bug fixes and quest updates**.
 
 <figure>
-  <img src="/assets/img/blog/game-difficulty/frustrations.jpg" alt="Bar chart of the most frustrating things about video games: lack of engaging content 18 (64.3%), bugs and glitches 15 (53.6%), poor game design 12 (42.9%), unfair difficulty 9 (32.1%)." loading="lazy">
+  <img src="/assets/img/blog/game-difficulty/frustrations.webp" alt="Bar chart of the most frustrating things about video games: lack of engaging content 18 (64.3%), bugs and glitches 15 (53.6%), poor game design 12 (42.9%), unfair difficulty 9 (32.1%)." loading="lazy">
   <figcaption>What players find most frustrating.</figcaption>
 </figure>
 
 <figure>
-  <img src="/assets/img/blog/game-difficulty/difficulty-switching.jpg" alt="Pie chart of how often players switch difficulty levels: rarely 50%, occasionally 25%, never 17.9%, often and always about 3.6% each." loading="lazy">
+  <img src="/assets/img/blog/game-difficulty/difficulty-switching.webp" alt="Pie chart of how often players switch difficulty levels: rarely 50%, occasionally 25%, never 17.9%, often and always about 3.6% each." loading="lazy">
   <figcaption>How often players switch difficulty levels during a game.</figcaption>
 </figure>
 

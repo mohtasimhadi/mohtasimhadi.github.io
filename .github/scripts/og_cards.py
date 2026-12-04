@@ -116,14 +116,14 @@ for path in sorted(glob.glob("_posts/*.md")):
          f"{site}/blog/{base[:4]}/{slug}/", fm.get("cover"), True)
 
 pages = [
-    ("about", "About", "About me", "Researcher by day, translator by night, and almost always planning the next trip. 12 countries so far.", "/assets/img/profile.png"),
+    ("about", "About", "About me", "Researcher by day, translator by night, and almost always planning the next trip. 12 countries so far.", "/assets/img/profile.webp"),
     ("research", "Research", "Machine vision, physical AI and explainable AI", "Ten projects, each with a live sketch: plant tracking, 3D phenotyping, hyperspectral disease sensing, robotics and more.", None),
     ("software", "Software", "Code and products", "Research software, smaller tools, and the products I worked on at Intelligent Machines.", None),
     ("publications", "Publications", "Papers and presentations", "Journal articles, conference papers and work in progress, with citations and one-line summaries.", None),
     ("blog", "Blog", "Paper reviews and notes", "Reviews of papers in explainable AI and computer vision, and notes from the lab.", None),
     ("news", "News", "News and press", "Papers, awards, talks and milestones, plus stories about our work.", None),
-    ("cv", "Curriculum vitae", "CV", "Education, experience, publications, talks, fellowships and awards.", "/assets/img/profile.png"),
-    ("writing", "Writing", "Books in Bangla", "My own fiction and seven books I have translated, from Seven Years in Tibet to the Dresden Files.", "/assets/img/books/cp.jpg"),
+    ("cv", "Curriculum vitae", "CV", "Education, experience, publications, talks, fellowships and awards.", "/assets/img/profile.webp"),
+    ("writing", "Writing", "Books in Bangla", "My own fiction and seven books I have translated, from Seven Years in Tibet to the Dresden Files.", "/assets/img/books/cp.webp"),
     ("now", "Now", "What I'm doing now", "Research, building and writing these days.", None),
 ]
 for slug, eyebrow, title, sub, img in pages:

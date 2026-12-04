@@ -67,6 +67,22 @@ lede: Researcher by day, translator by night, and almost always planning the nex
   </figure>
 </section>
 
+<section class="section" id="contact">
+  <h2 class="section-title">Get in touch</h2>
+  <div class="contact">
+    <div>
+      <p class="contact-lead">I'm always happy to hear from people working on similar problems. I'm open to:</p>
+      <ul class="open-to">{% for o in me.open_to %}<li>{% include icon.html name="check" %} {{ o }}</li>{% endfor %}</ul>
+    </div>
+    <div class="contact-card">
+      <p class="mono-sm muted">The fastest way to reach me</p>
+      <a class="btn btn-primary" href="mailto:{{ me.email }}">{% include icon.html name="mail" %} {{ me.email }}</a>
+      {% if me.booking_url %}<a class="btn" href="{{ me.booking_url }}">{% include icon.html name="clock" %} Book a call</a>{% endif %}
+      <p class="muted contact-note">I usually reply within a few days. For papers and code, the <a href="{{ '/publications/' | relative_url }}">Publications</a> and <a href="{{ '/software/' | relative_url }}">Software</a> pages have links to everything.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <h2 class="section-title">Away from the lab</h2>
   <p class="section-blurb">I write fiction in Bangla and translate books I love. See the <a href="{{ '/writing/' | relative_url }}">shelf</a>, or read <a href="{{ '/blog/' | relative_url }}">the blog</a>.</p>

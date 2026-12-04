@@ -34,7 +34,24 @@ layout: default
   </div>
 
   <footer class="post-end">
+    {% if site.giscus.category_id and site.giscus.category_id != "" %}
+    <section class="comments" aria-labelledby="comments-title">
+      <h2 class="section-title" id="comments-title">Comments</h2>
+      <div class="giscus" data-giscus></div>
+      <script src="https://giscus.app/client.js" data-repo="{{ site.giscus.repo }}" data-repo-id="{{ site.giscus.repo_id }}" data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.category_id }}" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="en" data-loading="lazy" crossorigin="anonymous" async></script>
+    </section>
+    {% endif %}
+    {% include newsletter.html %}
     <p class="post-thanks">Thanks for reading. Questions or thoughts? <a href="mailto:{{ site.data.profile.email }}">Email me</a>.</p>
+    {%- assign related = "" | split: "" -%}
+    {%- for p in site.posts -%}{%- if p.url != page.url -%}{%- assign shared = 0 -%}{%- for t in p.tags -%}{%- if page.tags contains t -%}{%- assign shared = shared | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- if shared > 0 -%}{%- assign related = related | push: p -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+    {%- if related.size == 0 -%}{%- for p in site.posts -%}{%- if p.url != page.url -%}{%- assign related = related | push: p -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+    {% if related.size > 0 %}
+    <section class="keep-reading" aria-labelledby="keep-reading">
+      <h2 class="section-title" id="keep-reading">Keep reading</h2>
+      <div class="blog-grid">{% for p in related limit: 2 %}{% include postcard.html post=p %}{% endfor %}</div>
+    </section>
+    {% endif %}
     <nav class="post-next" aria-label="More posts">
       {% if page.previous %}<a class="pn pn-prev" href="{{ page.previous.url | relative_url }}">{% if page.previous.cover %}<img src="{{ page.previous.cover | relative_url }}" alt="" loading="lazy">{% endif %}<span><small class="mono-sm">← Older</small>{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
       {% if page.next %}<a class="pn pn-next" href="{{ page.next.url | relative_url }}">{% if page.next.cover %}<img src="{{ page.next.cover | relative_url }}" alt="" loading="lazy">{% endif %}<span><small class="mono-sm">Newer →</small>{{ page.next.title }}</span></a>{% endif %}

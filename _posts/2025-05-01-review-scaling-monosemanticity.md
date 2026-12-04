@@ -2,7 +2,7 @@
 title: "Review: Scaling Monosemanticity"
 description: How Anthropic pulled millions of human-readable features out of Claude 3 Sonnet with sparse autoencoders, and used them to look inside, and steer, a production language model.
 tags: [Explainable AI, Interpretability, Paper review]
-cover: /assets/img/blog/scaling-monosemanticity/cover.jpg
+cover: /assets/img/blog/scaling-monosemanticity/cover.webp
 image: /assets/img/og/post-review-scaling-monosemanticity.jpg
 cover_caption: "The paper in one picture: millions of features, the examples that activate each one, and steering the model by turning a feature up. Figure from the paper."
 ---
@@ -40,7 +40,7 @@ What we want is **monosemanticity**: units that each stand for one clear concept
 The linear representation hypothesis says that neural networks represent meaningful concepts, called **features**, as *directions* in their activation space.
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/linear-representation.jpg" alt="Two sketches. Left: arrows from Man to Woman, King to Queen and Uncle to Aunt are parallel. Right: Apple and Orange are close together, Trains is far from both." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/linear-representation.webp" alt="Two sketches. Left: arrows from Man to Woman, King to Queen and Uncle to Aunt are parallel. Right: Apple and Orange are close together, Trains is far from both." loading="lazy">
   <figcaption>Left: the same direction (male to female) shows up for many word pairs. Right: related concepts sit close together.</figcaption>
 </figure>
 
@@ -55,7 +55,7 @@ In the same space, related concepts sit near each other: "apple" is close to "or
 **Superposition** is when a model represents *more features than it has dimensions*. When features are sparse (rarely active at the same time), the model can pack them into overlapping directions, at the cost of some interference.
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/superposition.jpg" alt="Three diagrams at 0%, 80% and 90% sparsity. As sparsity increases, the model packs more features into two dimensions, first as antipodal pairs and then as a pentagon." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/superposition.webp" alt="Three diagrams at 0%, 80% and 90% sparsity. As sparsity increases, the model packs more features into two dimensions, first as antipodal pairs and then as a pentagon." loading="lazy">
   <figcaption>As features get sparser, a model fits more of them into the same space: two features, then four, then five in two dimensions. Figure from Anthropic's <em>Toy Models of Superposition</em>.</figcaption>
 </figure>
 
@@ -76,12 +76,12 @@ The authors use a specific kind of dictionary learning, the **sparse autoencoder
 Think of describing a picture with a huge vocabulary but only a handful of words allowed per picture. You are forced to pick the most meaningful words. An SAE does the same with a model's activations.
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/sparse-autoencoder.jpg" alt="Diagram: the output of an MLP layer inside a transformer is fed to an encoder, a wide sparse hidden layer of feature activations, and a decoder that reconstructs the input." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/sparse-autoencoder.webp" alt="Diagram: the output of an MLP layer inside a transformer is fed to an encoder, a wide sparse hidden layer of feature activations, and a decoder that reconstructs the input." loading="lazy">
   <figcaption>The SAE reads activations from the middle of the model, expands them into many sparse features, and reconstructs them.</figcaption>
 </figure>
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/why-saes.jpg" alt="The SAE equations: encoder f(x) = ReLU(W_e x + b_e), decoder x-hat = W_d f(x) + b_d, and a loss made of mean squared reconstruction error plus an L1 penalty on feature activations weighted by decoder norms." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/why-saes.webp" alt="The SAE equations: encoder f(x) = ReLU(W_e x + b_e), decoder x-hat = W_d f(x) + b_d, and a loss made of mean squared reconstruction error plus an L1 penalty on feature activations weighted by decoder norms." loading="lazy">
   <figcaption>The SAE in equations: a ReLU encoder, a linear decoder, and a loss that trades reconstruction error against sparsity.</figcaption>
 </figure>
 
@@ -94,7 +94,7 @@ Think of describing a picture with a huge vocabulary but only a handful of words
 ### Where the interpretability comes from
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/sae-interpretability.jpg" alt="Pipeline: text goes through the LLM, the MLP output goes to the SAE, text is labeled with feature activations, and Claude is asked to describe what high-activating texts have in common, such as 'food places'." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/sae-interpretability.webp" alt="Pipeline: text goes through the LLM, the MLP output goes to the SAE, text is labeled with feature activations, and Claude is asked to describe what high-activating texts have in common, such as 'food places'." loading="lazy">
   <figcaption>To name a feature, collect the texts that activate it most and ask what they have in common.</figcaption>
 </figure>
 
@@ -122,12 +122,12 @@ Claude 3 Sonnet is a large network, so which layer do you open up? The authors p
 With a fixed compute budget, is it better to train longer or to learn more features? They answer this with scaling laws, measuring quality by the SAE's loss (reconstruction error plus the L1 sparsity penalty).
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/scaling-laws-loss.jpg" alt="Left: loss versus compute for SAEs with different numbers of features. Right: the compute-optimal loss falls as a straight line with compute on log-log axes." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/scaling-laws-loss.webp" alt="Left: loss versus compute for SAEs with different numbers of features. Right: the compute-optimal loss falls as a straight line with compute on log-log axes." loading="lazy">
   <figcaption>For a fixed number of features, more compute gives diminishing returns. With the best choices at each budget, loss falls predictably. Figure from the paper.</figcaption>
 </figure>
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/scaling-laws-optimal.jpg" alt="Loss versus number of features and versus training steps at fixed compute, and the compute-optimal number of features and training steps both rising as power laws." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/scaling-laws-optimal.webp" alt="Loss versus number of features and versus training steps at fixed compute, and the compute-optimal number of features and training steps both rising as power laws." loading="lazy">
   <figcaption>The optimal number of features and the optimal number of training steps both grow as power laws of compute. Figure from the paper.</figcaption>
 </figure>
 
@@ -152,14 +152,14 @@ How many alive features are still polysemantic? There is no definitive answer, b
 - **Faithful:** the features explain at least 65% of the variance of the model's activations (one minus MSE over variance). In other words, about a third of the fine detail is lost in reconstruction.
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/feature-activations.jpg" alt="Analogy: a landscape painting from the middle layer passes through the SAE and comes out as a coarse Lego-like version of the same scene." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/feature-activations.webp" alt="Analogy: a landscape painting from the middle layer passes through the SAE and comes out as a coarse Lego-like version of the same scene." loading="lazy">
   <figcaption>An analogy: the SAE rebuilds the layer's activations from a small set of pieces. The picture is clearly the same scene, but some detail is lost.</figcaption>
 </figure>
 
 ## Are the features interpretable?
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/assessing-interpretability.jpg" alt="Text highlighted by how strongly the Golden Gate Bridge feature fires: mentions of the Golden Gate Bridge light up strongly, San Francisco context weakly." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/assessing-interpretability.webp" alt="Text highlighted by how strongly the Golden Gate Bridge feature fires: mentions of the Golden Gate Bridge light up strongly, San Francisco context weakly." loading="lazy">
   <figcaption>Feature 34M/31164353 fires on the Golden Gate Bridge, strongly on the name itself. Figure from the paper.</figcaption>
 </figure>
 
@@ -172,14 +172,14 @@ There is no gold standard for measuring interpretability. The authors combine th
 ### Evidence 1: specificity
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/specificity-metric.jpg" alt="Diagram: a feature description and a text snippet are given to Claude, which scores the snippet from 0 (irrelevant) to 3 (cleanly identifies the text)." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/specificity-metric.webp" alt="Diagram: a feature description and a text snippet are given to Claude, which scores the snippet from 0 (irrelevant) to 3 (cleanly identifies the text)." loading="lazy">
   <figcaption>Specificity scoring: Claude rates how well each activating snippet matches the feature's description, from 0 to 3.</figcaption>
 </figure>
 
 **Specificity** asks: when a feature fires, is its concept actually present? A specific feature is focused, fires for one clear concept, and is therefore easy to interpret. To measure it at scale, the authors write a description for a feature, sample texts where it fires, and have Claude score each text from **0** (irrelevant) to **3** (cleanly identifies the concept).
 
 <figure>
-  <img src="/assets/img/blog/scaling-monosemanticity/specificity-examples.jpg" alt="For the Golden Gate Bridge feature: a density plot of activations and a stacked plot showing that high activations are almost entirely rated 3 by Claude, while low activations are mixed." loading="lazy">
+  <img src="/assets/img/blog/scaling-monosemanticity/specificity-examples.webp" alt="For the Golden Gate Bridge feature: a density plot of activations and a stacked plot showing that high activations are almost entirely rated 3 by Claude, while low activations are mixed." loading="lazy">
   <figcaption>For the Golden Gate Bridge feature, the rarer strong activations are almost always about the bridge. The far more common weak ones are mixed. Figure from the paper.</figcaption>
 </figure>
 

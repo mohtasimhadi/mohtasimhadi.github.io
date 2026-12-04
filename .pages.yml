@@ -298,6 +298,8 @@ content:
           - { name: footer_only, type: boolean, description: "Show only in the footer, not as a big button on Home" }
       - { name: bio, type: text, description: "Markdown allowed. Separate paragraphs with a blank line." }
       - { name: interests, type: string, list: true }
+      - { name: open_to, label: Open to (About page), type: string, list: true }
+      - { name: booking_url, label: Booking link, type: string, description: "Optional, e.g. a Calendly link. Adds a Book a call button." }
 
   - name: cv
     label: CV

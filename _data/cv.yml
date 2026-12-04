@@ -3,19 +3,19 @@ education:
     institution: Auburn University
     location: Alabama, USA
     dates: 2026 – Present
-    logo: /assets/img/logos/au.jpg
+    logo: /assets/img/logos/au.webp
   - degree: M.S. in Biosystems Engineering
     institution: Auburn University
     location: Alabama, USA
     dates: 2026
-    logo: /assets/img/logos/au.jpg
+    logo: /assets/img/logos/au.webp
     note: "Advisor: Dr. Tanzeel U. Rehman"
     thesis: AI-Driven Machine Vision Frameworks for Ornamental Plant Nursery Inventory Management and Disease Phenotyping in Peach Orchards
   - degree: B.Sc. in Software Engineering
     institution: Islamic University of Technology
     location: Gazipur, Bangladesh
     dates: 2023
-    logo: /assets/img/logos/iut.png
+    logo: /assets/img/logos/iut.webp
     thesis: An Efficient Deep Learning-based Approach for Recognizing Agricultural Pests in the Wild
 
 experience:
@@ -25,14 +25,14 @@ experience:
     note: "Advisor: Dr. Tanzeel U. Rehman"
     location: Alabama, USA
     dates: 2024 – Present
-    logo: /assets/img/logos/au.jpg
+    logo: /assets/img/logos/au.webp
   - role: Artificial Intelligence Engineer
     org: Intelligent Machines Limited
     location: Dhaka, Bangladesh
     url: https://intelmachines.ai/
     note: "Worked on Dharapat, Biponon.ai, Bitoron.ai and Infinity Retail"
     dates: 2022 – 2024
-    logo: /assets/img/logos/im.png
+    logo: /assets/img/logos/im.webp
 
 # Talks: add `slides:`, `poster_pdf:` or `video:` URLs to show link buttons.
 presentations:

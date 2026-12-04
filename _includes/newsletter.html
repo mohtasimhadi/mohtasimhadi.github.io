@@ -1,0 +1,11 @@
+{%- if site.buttondown and site.buttondown != "" -%}
+<form class="newsletter" action="https://buttondown.com/api/emails/embed-subscribe/{{ site.buttondown }}" method="post" target="_blank">
+  <div>
+    <p class="newsletter-title">Get new posts by email</p>
+    <p class="muted">A short note when I publish something new. No spam, unsubscribe anytime.</p>
+  </div>
+  <label class="sr-only" for="nl-email">Email address</label>
+  <input id="nl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+  <button class="btn btn-primary" type="submit">Subscribe</button>
+</form>
+{%- endif -%}
