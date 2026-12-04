@@ -4,8 +4,8 @@
   <a class="pcard-link" href="{{ p.url | relative_url }}">
     {% if p.cover %}<div class="pcard-cover"><img src="{{ p.cover | relative_url }}" alt="" loading="lazy"></div>{% endif %}
     <div class="pcard-body">
-      <p class="pcard-meta mono-sm"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time> · {{ mins }} min read</p>
       <h3 class="pcard-title">{{ p.title }}</h3>
+      <p class="pcard-meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%b %-d, %Y" }}</time> · {{ mins }} min read</p>
       {% if p.description %}<p class="pcard-desc">{{ p.description }}</p>{% endif %}
       {% if p.tags.size > 0 %}<ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
       <span class="pcard-more">Read {% include icon.html name="arrow" %}</span>

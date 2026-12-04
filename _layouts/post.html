@@ -5,8 +5,7 @@ layout: default
 <div class="read-progress" aria-hidden="true"><span data-read-progress></span></div>
 <article class="post">
   <header class="post-hero">
-    <a class="back-link" href="{{ '/blog/' | relative_url }}">{% include icon.html name="back" %} All posts</a>
-    {% if page.tags.size > 0 %}<ul class="tags post-tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/blog/' | relative_url }}">Blog</a></nav>
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
     <p class="post-meta mono-sm">
@@ -15,6 +14,7 @@ layout: default
       <span>{{ mins }} min read</span>
       <button type="button" class="link-chip copy-link" data-copy-link>{% include icon.html name="copy" %} <span>Copy link</span></button>
     </p>
+    {% if page.tags.size > 0 %}<ul class="tags post-tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
   </header>
   {% if page.cover %}
   <figure class="post-cover">

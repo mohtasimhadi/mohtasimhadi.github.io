@@ -25,12 +25,6 @@ lede: Researcher by day, translator by night, and almost always planning the nex
     <p>That's <strong>{{ tr.countries.size }} countries on {{ tr.continents }} continents</strong>, so far.</p>
   </div>
 
-  <dl class="travel-stats">
-    <div data-reveal><dt>countries</dt><dd data-count="{{ tr.countries.size }}">{{ tr.countries.size }}</dd></div>
-    <div data-reveal><dt>continents</dt><dd data-count="{{ tr.continents }}">{{ tr.continents }}</dd></div>
-    <div data-reveal><dt>districts of Bangladesh</dt><dd><span data-count="{{ bd_seen }}">{{ bd_seen }}</span><small>/{{ tr.bd_districts }}</small></dd></div>
-    <div data-reveal><dt>places I've called home</dt><dd data-count="{{ tr.homes }}">{{ tr.homes }}</dd></div>
-  </dl>
 
   <style>
     {% for c in tr.countries %}.world .c-{{ c.iso }}{% unless forloop.last %}, {% endunless %}{% endfor %} { fill: var(--visited); stroke: var(--visited-edge); }
@@ -53,8 +47,8 @@ lede: Researcher by day, translator by night, and almost always planning the nex
   <div class="bd-block">
     <figure class="bd-wrap" data-reveal>{% include bd-districts.svg %}</figure>
     <div class="bd-text">
-      <p class="big-num"><span data-count="{{ bd_seen }}">{{ bd_seen }}</span><small>/ {{ tr.bd_districts }}</small></p>
-      <p>Districts of Bangladesh I've been to. The two grey ones, <strong>Manikganj</strong> and <strong>Munshiganj</strong>, sit right next to Dhaka, so they're next.</p>
+      <h3>{{ bd_seen }} of {{ tr.bd_districts }} districts</h3>
+      <p>That's how much of Bangladesh I've been to. The two grey ones, <strong>Manikganj</strong> and <strong>Munshiganj</strong>, sit right next to Dhaka, so they're next.</p>
     </div>
   </div>
 </section>

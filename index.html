@@ -23,8 +23,7 @@ scripts:
 
   <div class="container hero-inner">
     <div class="hero-text">
-      <p class="eyebrow">{{ me.name }} · {{ me.role }}</p>
-      <h1 id="hero-title">Hi, I'm Mohtasim. <span class="wave" aria-hidden="true">👋</span></h1>
+      <h1 id="hero-title">Hi, I'm Mohtasim.</h1>
       <p class="hero-tagline">I build AI that <em>sees</em>, <em>acts</em> and <em>explains itself</em>.</p>
       <p class="hero-sub">
         Ph.D. student at <a href="{{ me.lab_url }}">Auburn's Smart Systems Engineering Lab</a>. I work on
@@ -40,12 +39,9 @@ scripts:
     </div>
 
     <div class="hero-portrait">
-      <div class="ring" aria-hidden="true"></div>
       <img src="{{ me.photo | relative_url }}" alt="Portrait of {{ me.name }}" width="600" height="613">
     </div>
   </div>
-
-  <button class="scroll-cue" type="button" data-scroll-cue aria-label="Scroll to content"><span class="mouse" aria-hidden="true"></span>scroll</button>
 
   <svg class="hero-hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
     <path class="hill-back" d="M0,70 C160,30 320,30 480,58 C640,86 800,40 960,38 C1120,36 1280,74 1440,52 L1440,120 L0,120 Z"/>
@@ -59,88 +55,79 @@ scripts:
   <section class="section start-here" aria-labelledby="start-title">
     <h2 class="section-title" id="start-title">Start here</h2>
     <div class="doors">
-      <article class="door" data-reveal>
-        <p class="door-who mono-sm">Hiring, admissions or a review?</p>
-        <h3>The short version of me</h3>
+      <nav class="door" aria-labelledby="door-1">
+        <h3 id="door-1">Hiring, admissions or a review?</h3>
         <ul>
           <li><a href="{{ '/cv/' | relative_url }}">CV {% include icon.html name="arrow" %}</a></li>
-          <li><a href="{{ '/publications/' | relative_url }}">Selected publications {% include icon.html name="arrow" %}</a></li>
+          <li><a href="{{ '/publications/' | relative_url }}">Publications {% include icon.html name="arrow" %}</a></li>
           <li><a href="{{ '/about/#contact' | relative_url }}">Get in touch {% include icon.html name="arrow" %}</a></li>
         </ul>
-      </article>
-      <article class="door" data-reveal>
-        <p class="door-who mono-sm">A researcher or engineer?</p>
-        <h3>Papers, code and data</h3>
+      </nav>
+      <nav class="door" aria-labelledby="door-2">
+        <h3 id="door-2">A researcher or engineer?</h3>
         <ul>
           <li><a href="{{ '/research/' | relative_url }}">Research, with live sketches {% include icon.html name="arrow" %}</a></li>
           <li><a href="{{ '/software/' | relative_url }}">Code and tools {% include icon.html name="arrow" %}</a></li>
           <li><a href="{{ '/research/kbtrack/how-it-works/' | relative_url }}">How KBTrack counts plants {% include icon.html name="arrow" %}</a></li>
         </ul>
-      </article>
-      <article class="door" data-reveal>
-        <p class="door-who mono-sm">Here for the stories?</p>
-        <h3>Books, blog and travel</h3>
+      </nav>
+      <nav class="door" aria-labelledby="door-3">
+        <h3 id="door-3">Here for the stories?</h3>
         <ul>
           <li><a href="{{ '/writing/' | relative_url }}">My books in Bangla {% include icon.html name="arrow" %}</a></li>
           <li><a href="{{ '/blog/' | relative_url }}">Blog and paper reviews {% include icon.html name="arrow" %}</a></li>
           <li><a href="{{ '/about/#travel' | relative_url }}">Twelve countries so far {% include icon.html name="arrow" %}</a></li>
         </ul>
-      </article>
+      </nav>
     </div>
   </section>
 
   <!-- ============================ ABOUT BENTO ============================ -->
   <section class="section" aria-labelledby="about-title">
     <h2 class="section-title" id="about-title">A few things about me</h2>
-    <div class="bento">
-
-
-      <article class="tile tile-name" data-reveal>
+    <div class="aboutme">
+      <div class="am-name">
         <p class="bn-name" lang="bn">মোহতাসিম<br>হাদী রাফী</p>
-        <p>My name in Bangla, the language I write my books in.</p>
-      </article>
+        <p class="am-caption">My name in Bangla, the language I write my books in.</p>
+      </div>
 
-      <article class="tile tile-honor" data-reveal>
-        <p class="honor-mark"><span class="mono-sm">Fellow · 2026–2030</span>Charles E. Gavin Fellowship</p>
-        <p>Auburn University's Gavin Fellowship supports my Ph.D. in Biosystems Engineering.</p>
-      </article>
+      <div class="am-notes">
+        <section>
+          <h3>Charles E. Gavin Fellow, 2026–2030</h3>
+          <p>Auburn University's Gavin Fellowship supports my Ph.D. in Biosystems Engineering.</p>
+        </section>
+        <section>
+          <h3>Counting plants that hide each other</h3>
+          <p><a href="{{ '/research/kbtrack/' | relative_url }}">KBTrack</a> counts container plants with 98.7% accuracy, even through dense, overlapping canopies. <a href="{{ '/research/kbtrack/how-it-works/' | relative_url }}">See how it works</a>.</p>
+        </section>
+        {% if cs %}<section>
+          <h3>Cited {{ ct_cites }} times</h3>
+          <p>h-index {{ ct_h }}. Every paper, with summaries and citation formats, is on the <a href="{{ '/publications/' | relative_url }}">publications</a> page.</p>
+        </section>{% endif %}
+        <section>
+          <h3>Honors</h3>
+          <ul class="honors">
+            {% assign wins = site.data.cv.awards | where: "win", true %}{% assign others = site.data.cv.awards | where_exp: "a", "a.win != true" %}
+            {% for a in wins %}<li class="is-win"><span class="honors-year">{{ a.year }}</span><span>{% include icon.html name="trophy" %} <strong>{{ a.title }}</strong>, {{ a.event }}</span></li>{% endfor %}
+            {% for a in others limit: 2 %}<li><span class="honors-year">{{ a.year }}</span><span><strong>{{ a.title }}</strong>, {{ a.event }}</span></li>{% endfor %}
+          </ul>
+          <p><a href="{{ '/cv/' | relative_url }}">Full CV</a></p>
+        </section>
+      </div>
 
-      <article class="tile tile-stat" data-reveal>
-        <p class="big-num"><span data-count="98.7" data-decimals="1">98.7</span><small>%</small></p>
-        <p>counting accuracy for <a href="{{ '/research/kbtrack/' | relative_url }}">KBTrack</a>, our system that tracks nursery plants through dense, overlapping canopies. <a href="{{ '/research/kbtrack/how-it-works/' | relative_url }}">See how it works</a>.</p>
-      </article>
-
-      <a class="tile tile-books" href="{{ '/writing/' | relative_url }}" data-reveal>
-        <div class="fan" aria-hidden="true">
-          <img src="{{ '/assets/img/books/k.webp' | relative_url }}" alt="" loading="lazy">
-          <img src="{{ '/assets/img/books/cp.webp' | relative_url }}" alt="" loading="lazy">
-          <img src="{{ '/assets/img/books/syit.webp' | relative_url }}" alt="" loading="lazy">
-        </div>
-        <p>I write fiction in Bangla: <strong lang="bn">মাটিতে ফুটে আছে ক্লাস্টার ফুল</strong> and <strong lang="bn">কবি</strong>. I've also translated seven books, from Heinrich Harrer and Stephen King to the Dresden Files. <span class="tile-more">Visit the shelf {% include icon.html name="arrow" %}</span></p>
-      </a>
-
-      <article class="tile tile-robot" data-reveal>
+      <figure class="am-robot">
         <img src="{{ '/assets/img/projects/florabot.webp' | relative_url }}" alt="Florabot ground robot driving between rows of potted shrubs" loading="lazy">
-        <p><strong>Florabot</strong>, our nursery robot, won the <a href="{{ '/news/#press' | relative_url }}"><strong>Excellence in Productivity</strong> award</a> at the FIRA USA Farm Robotics Challenge 2024, Auburn's first award there. We were finalists again in 2026. I like it when the code gets wheels.</p>
-      </article>
+        <figcaption><strong>Florabot</strong>, our nursery robot, won the <a href="{{ '/news/#press' | relative_url }}">Excellence in Productivity award</a> at the FIRA USA Farm Robotics Challenge 2024, Auburn's first award there. We were finalists again in 2026. I like it when the code gets wheels.</figcaption>
+      </figure>
 
-      <article class="tile tile-stat tile-cite" data-reveal>
-        {% if cs %}
-        <p class="big-num"><span data-count="{{ ct_cites }}">{{ ct_cites }}</span><small>citations</small></p>
-        <p>h-index <b class="mono">{{ ct_h }}</b>. See all <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
-        {% endif %}
-      </article>
-
-      <article class="tile tile-awards" data-reveal>
-        <p class="tile-kicker mono-sm">Honors</p>
-        <ul class="honors">
-          {% assign wins = site.data.cv.awards | where: "win", true %}{% assign others = site.data.cv.awards | where_exp: "a", "a.win != true" %}
-          {% for a in wins %}<li class="is-win"><span class="mono-sm">{{ a.year }}</span><span><strong>{{ a.title }}</strong> · {{ a.event }}</span></li>{% endfor %}
-          {% for a in others limit: 2 %}<li><span class="mono-sm">{{ a.year }}</span><span><strong>{{ a.title }}</strong> · {{ a.event }}</span></li>{% endfor %}
-        </ul>
-        <a class="tile-more" href="{{ '/cv/' | relative_url }}">Full CV {% include icon.html name="arrow" %}</a>
-      </article>
-
+      <a class="am-books" href="{{ '/writing/' | relative_url }}">
+        <span class="am-covers" aria-hidden="true">
+          <img src="{{ '/assets/img/books/cp.webp' | relative_url }}" alt="" loading="lazy">
+          <img src="{{ '/assets/img/books/k.webp' | relative_url }}" alt="" loading="lazy">
+          <img src="{{ '/assets/img/books/syit.webp' | relative_url }}" alt="" loading="lazy">
+        </span>
+        <span class="am-books-text">I write fiction in Bangla: <strong lang="bn">মাটিতে ফুটে আছে ক্লাস্টার ফুল</strong> and <strong lang="bn">কবি</strong>. I've also translated seven books, from Heinrich Harrer and Stephen King to the Dresden Files. <span class="am-more">Visit the shelf {% include icon.html name="arrow" %}</span></span>
+      </a>
     </div>
   </section>
 

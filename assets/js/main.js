@@ -207,54 +207,20 @@
   });
 })();
 
-/* Writing page: books tilt toward the pointer. Magnetic buttons. Hero scroll cue. Counting section numbers. */
+/* Writing page: books tilt toward the pointer (the page's one signature motion). */
 (function () {
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-  if (!reduce && fine) {
-    document.querySelectorAll("body.writing a.book-link").forEach(function (a) {
-      var cover = a.querySelector(".book-cover"); if (!cover) return;
-      a.addEventListener("pointermove", function (e) {
-        var r = a.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        cover.style.setProperty("--ry-h", (px * 22 - 4).toFixed(1) + "deg");
-        cover.style.setProperty("--rx-h", (-py * 14).toFixed(1) + "deg");
-      });
-      a.addEventListener("pointerleave", function () { cover.style.removeProperty("--ry-h"); cover.style.removeProperty("--rx-h"); });
+  if (reduce || !fine) return;
+  document.querySelectorAll("body.writing a.book-link").forEach(function (a) {
+    var cover = a.querySelector(".book-cover"); if (!cover) return;
+    a.addEventListener("pointermove", function (e) {
+      var r = a.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+      cover.style.setProperty("--ry-h", (px * 22 - 4).toFixed(1) + "deg");
+      cover.style.setProperty("--rx-h", (-py * 14).toFixed(1) + "deg");
     });
-
-    // Magnetic buttons: drift a few pixels toward the pointer.
-    document.querySelectorAll(".btn, .hero-actions .btn-glass").forEach(function (b) {
-      b.addEventListener("pointermove", function (e) {
-        var r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
-        b.style.translate = (dx * 0.18).toFixed(1) + "px " + (dy * 0.25).toFixed(1) + "px";
-      });
-      b.addEventListener("pointerleave", function () { b.style.translate = ""; });
-    });
-  }
-
-  // Hero scroll cue fades out once the visitor scrolls.
-  var cue = document.querySelector("[data-scroll-cue]");
-  if (cue) {
-    var hide = function () { if (window.scrollY > 60) { cue.classList.add("is-gone"); window.removeEventListener("scroll", hide); } };
-    window.addEventListener("scroll", hide, { passive: true });
-    cue.addEventListener("click", function () {
-      var next = document.querySelector(".hero + .container .section");
-      if (next) next.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-    });
-  }
-
-  // Section numbers ("01 /") count up when the heading scrolls into view.
-  if (!reduce && "IntersectionObserver" in window && window.CSS && CSS.registerProperty && !document.body.classList.contains("writing")) {
-    var titles = document.querySelectorAll("main .section-title");
-    if (titles.length) {
-      document.documentElement.classList.add("js-sn");
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("sn-in"); io.unobserve(e.target); } });
-      }, { rootMargin: "0px 0px -10% 0px" });
-      titles.forEach(function (t, i) { t.style.setProperty("--idx", i + 1); io.observe(t); });
-    }
-  }
+    a.addEventListener("pointerleave", function () { cover.style.removeProperty("--ry-h"); cover.style.removeProperty("--rx-h"); });
+  });
 })();
 
 /* Lightbox: click a figure in a post or project page to see it full screen (arrows/swipe to step, Esc to close). */
@@ -270,10 +236,10 @@
     box = document.createElement("div");
     box.className = "lightbox"; box.hidden = true;
     box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Image viewer");
-    box.innerHTML = '<button class="lb-btn lb-close" type="button" aria-label="Close">✕</button>' +
-      '<button class="lb-btn lb-prev" type="button" aria-label="Previous image">‹</button>' +
+    box.innerHTML = '<button class="lb-btn lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
+      '<button class="lb-btn lb-prev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>' +
       '<figure class="lb-fig"><img alt=""><figcaption><span class="lb-count mono-sm"></span><span class="lb-cap"></span></figcaption></figure>' +
-      '<button class="lb-btn lb-next" type="button" aria-label="Next image">›</button>';
+      '<button class="lb-btn lb-next" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>';
     document.body.appendChild(box);
     pic = box.querySelector("img"); cap = box.querySelector(".lb-cap"); count = box.querySelector(".lb-count");
     box.addEventListener("click", function (e) {

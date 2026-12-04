@@ -467,7 +467,7 @@
     },
     read: function (s) {
       var n = s.k, m = 0; for (var i = 0; i < n; i++) m += s.ves[i].um;
-      return "vessels " + n + "/" + s.ves.length + (n ? " · mean Ø " + Math.round(m / n) + " µm" : "") + (s.k === s.ves.length ? " · root area ✓" : "");
+      return "vessels " + n + "/" + s.ves.length + (n ? " · mean Ø " + Math.round(m / n) + " µm" : "") + (s.k === s.ves.length ? " · root area measured" : "");
     }
   };
 
@@ -718,7 +718,7 @@
         c.globalAlpha = 1;
       }
       if (t > 3.8) { c.strokeStyle = P.box; c.lineWidth = 2; c.setLineDash([6, 5]); rr(c, x0 - 4, top - 4, step * 2 + fw + 8, fh + 8, 8); c.stroke(); c.setLineDash([]); }
-      s.m = m || s.m || 0; s.phase = t < 2.4 ? "matching keypoints" : t < 3.8 ? "aligning frames" : "panorama ✓";
+      s.m = m || s.m || 0; s.phase = t < 2.4 ? "matching keypoints" : t < 3.8 ? "aligning frames" : "panorama stitched";
     },
     read: function (s) { return "3 frames · " + s.phase; }
   };
@@ -818,7 +818,7 @@
         if (done) {
           c.strokeStyle = P.box; c.lineWidth = 1; c.strokeRect(dx + 8, y - 4, dw - 16, 13);
           var tx = dx + dw + 24, ty = h * 0.12 + i * h * 0.105, a = clamp((sy - y) / 30, 0, 1);
-          c.globalAlpha = a; tag(c, keys[i] + " ✓", tx + (1 - a) * -20, ty + 12, P.box, P.boxInk, 10); c.globalAlpha = 1;
+          c.globalAlpha = a; tag(c, keys[i], tx + (1 - a) * -20, ty + 12, P.box, P.boxInk, 10); c.globalAlpha = 1;
         }
       }
       c.fillStyle = P.dark ? "rgba(124,224,191,.18)" : "rgba(11,101,80,.12)"; c.fillRect(dx, sy - 8, dw, 16);
@@ -827,7 +827,7 @@
         var gx = w * 0.82, gy = h * 0.62, r = Math.min(w, h) * 0.16, v = clamp((t - 3.4) / 1, 0, 1) * 0.72;
         c.lineWidth = 8; c.strokeStyle = P.border; c.beginPath(); c.arc(gx, gy, r, Math.PI, 2 * Math.PI); c.stroke();
         c.strokeStyle = P.box; c.beginPath(); c.arc(gx, gy, r, Math.PI, Math.PI + Math.PI * v); c.stroke();
-        c.fillStyle = P.text; c.font = "700 " + Math.round(r * 0.45) + "px " + MONO; c.textAlign = "center"; c.fillText("audit ✓", gx, gy - 2); c.textAlign = "left"; c.lineWidth = 1;
+        c.fillStyle = P.text; c.font = "700 " + Math.round(r * 0.45) + "px " + MONO; c.textAlign = "center"; c.fillText("audited", gx, gy - 2); c.textAlign = "left"; c.lineWidth = 1;
       }
     },
     read: function (s) { return s.cyc < 3.4 ? "reading CIB report…" : "7 fields extracted · trail saved"; }
@@ -858,7 +858,7 @@
       var k = Math.floor(clamp(t / 0.8, 0, 3));
       for (var i = 0; i < k; i++) {
         var p = s.posm[i], px = sx + p.x * sw - 3, py = h * 0.06 - 3, pw = sw * 0.22 + 6, ph = h * 0.2 + 6, col = p.ok ? P.box : P.rose;
-        c.strokeStyle = col; c.lineWidth = 2; c.strokeRect(px, py, pw, ph); tag(c, p.ok ? "POSM ✓" : "missing", px, py + ph + 14, col, P.boxInk, 9);
+        c.strokeStyle = col; c.lineWidth = 2; c.strokeRect(px, py, pw, ph); tag(c, p.ok ? "POSM ok" : "missing", px, py + ph + 14, col, P.boxInk, 9);
       }
       // geo check-in
       var mx = w * 0.86, my = h * 0.5, mr = Math.min(w, h) * 0.17;
@@ -867,7 +867,7 @@
       var ok = t > 2.6; c.fillStyle = ok ? P.box : P.amber; c.beginPath(); c.arc(mx, my - 6, 7, Math.PI, 0); c.lineTo(mx, my + 8); c.closePath(); c.fill();
       if (ok) { c.strokeStyle = P.box; c.globalAlpha = 0.4; c.beginPath(); c.arc(mx, my, mr * 0.5 + Math.sin(this.t * 3) * 3, 0, 6.283); c.stroke(); c.globalAlpha = 1; }
     },
-    read: function (s) { return "outlet visit · POSM " + Math.min(2, Math.floor(s.cyc / 0.8)) + "/3" + (s.cyc > 2.6 ? " · geo-verified ✓" : ""); }
+    read: function (s) { return "outlet visit · POSM " + Math.min(2, Math.floor(s.cyc / 0.8)) + "/3" + (s.cyc > 2.6 ? " · geo-verified" : ""); }
   };
 
   /* --- claims: incentive claims pass maker-checker with evidence (Bitoron.ai). */
@@ -895,10 +895,17 @@
         c.fillStyle = P.dark ? "#141b18" : "#ffffff"; rr(c, x0, y, rw, rh, 6); c.fill(); c.strokeStyle = P.border; c.stroke();
         c.fillStyle = P.text; c.font = "600 " + Math.max(9, Math.round(rh * 0.3)) + "px " + MONO; c.textBaseline = "middle";
         c.fillText("#" + r.id + "  ৳" + r.amt, x0 + 8, y + rh / 2);
-        ["📷", "📍", "🕑"].forEach(function (e, i) { c.globalAlpha = r.bad && i === 1 ? 0.25 : 0.9; c.fillText(e, x0 + rw * 0.36 + i * rh * 0.9, y + rh / 2); });
+        // evidence glyphs, drawn: photo, location pin, timestamp (a faded pin marks missing evidence)
+        for (var g = 0; g < 3; g++) {
+          var ex = x0 + rw * 0.36 + g * rh * 0.95 + rh * 0.3, ey = y + rh / 2, er = rh * 0.22;
+          c.globalAlpha = r.bad && g === 1 ? 0.25 : 0.85; c.strokeStyle = P.text; c.lineWidth = 1.4;
+          if (g === 0) { rr(c, ex - er, ey - er * 0.75, er * 2, er * 1.5, 2); c.stroke(); c.beginPath(); c.arc(ex, ey, er * 0.45, 0, 6.283); c.stroke(); }
+          else if (g === 1) { c.beginPath(); c.arc(ex, ey - er * 0.3, er * 0.6, Math.PI * 0.85, Math.PI * 2.15); c.lineTo(ex, ey + er); c.closePath(); c.stroke(); }
+          else { c.beginPath(); c.arc(ex, ey, er * 0.85, 0, 6.283); c.moveTo(ex, ey); c.lineTo(ex, ey - er * 0.55); c.moveTo(ex, ey); c.lineTo(ex + er * 0.45, ey); c.stroke(); }
+        }
         c.globalAlpha = 1;
-        if (r.st >= 1) tag(c, "✓", x0 + rw * 0.64, y + rh / 2 + 7, P.box, P.boxInk, 10);
-        if (r.st >= 2) tag(c, r.bad ? "flag" : "✓ paid", x0 + rw * 0.8, y + rh / 2 + 7, r.bad ? P.rose : P.box, P.boxInk, 10);
+        if (r.st >= 1) tag(c, "ok", x0 + rw * 0.64, y + rh / 2 + 7, P.box, P.boxInk, 10);
+        if (r.st >= 2) tag(c, r.bad ? "flag" : "paid", x0 + rw * 0.8, y + rh / 2 + 7, r.bad ? P.rose : P.box, P.boxInk, 10);
         c.textBaseline = "alphabetic";
       });
     },

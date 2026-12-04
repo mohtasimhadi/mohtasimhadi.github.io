@@ -6,9 +6,8 @@ layout: default
 {%- assign hit = nil -%}
 {%- if page.pub_title -%}{%- for s in site.data.publications.sections -%}{%- assign h = site.data.publications[s.key] | where: "title", page.pub_title | first -%}{%- if h -%}{%- assign hit = h -%}{%- endif -%}{%- endfor -%}{%- endif -%}
 <article class="project">
-  <a class="back-link" href="{{ '/research/' | relative_url }}">{% include icon.html name="back" %} All research</a>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="{{ '/research/' | relative_url }}">Research</a>{% if theme_name %}<span aria-hidden="true">/</span><a href="{{ '/research/' | relative_url }}#{{ theme_name | slugify }}">{{ theme_name }}</a>{% endif %}</nav>
   <header class="project-head">
-    {% if theme_name %}<p class="eyebrow">{{ theme_name }}</p>{% endif %}
     <h1 class="project-title">{{ page.title }}</h1>
     {% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
     <div class="project-meta">
@@ -29,7 +28,6 @@ layout: default
   <figure class="project-sketch">
     <div class="lab-stage" data-vignette="{{ pr.vignette }}">
       <canvas></canvas>
-      <span class="lab-live mono-sm"><i aria-hidden="true"></i> live sketch</span>
       <span class="lab-hint mono-sm" data-vg-hint aria-hidden="true"></span>
       <span class="lab-readout mono-sm" data-vg-readout aria-hidden="true"></span>
     </div>

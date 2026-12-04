@@ -8,7 +8,7 @@ scripts:
   - /assets/js/vignettes.js
 ---
 <nav class="themebar" data-themebar aria-label="Research themes">
-  {% for th in site.data.projects %}<a href="#{{ th.theme | slugify }}"><span class="mono-sm">{{ forloop.index | prepend: '0' }}</span>{{ th.short | default: th.theme }}</a>{% endfor %}
+  {% for th in site.data.projects %}<a href="#{{ th.theme | slugify }}">{{ th.short | default: th.theme }}</a>{% endfor %}
 </nav>
 
 {% assign n = 0 %}
@@ -24,14 +24,12 @@ scripts:
     <figure class="exhibit-stage">
       <div class="lab-stage" data-vignette="{{ pr.vignette | default: 'track' }}">
         <canvas></canvas>
-        <span class="lab-live mono-sm"><i aria-hidden="true"></i> live sketch</span>
         <span class="lab-hint mono-sm" data-vg-hint aria-hidden="true"></span>
         <span class="lab-readout mono-sm" data-vg-readout aria-hidden="true"></span>
       </div>
       {% if pr.sketch_note %}<figcaption>{{ pr.sketch_note }}</figcaption>{% endif %}
     </figure>
     <div class="exhibit-body">
-      <p class="exhibit-name mono-sm"><span>{{ n | prepend: '0' | slice: -2, 2 }}</span>{{ pr.name }}</p>
       <h3 class="exhibit-title">{% if ppage %}<a href="{{ ppage.url | relative_url }}">{{ pr.title }}</a>{% else %}{{ pr.title }}{% endif %}</h3>
       <p class="exhibit-summary">{{ pr.summary }}</p>
       {% if pr.tags %}<ul class="tags">{% for t in pr.tags %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
