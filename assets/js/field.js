@@ -40,16 +40,16 @@
   var BLOOMS = ["#f472b6", "#fb7185", "#f9a8d4", "#fda4af", "#ec4899"]; // azaleas
   var THEMES = {
     night: {
-      bg: "#0a1411", soil: "rgba(120, 90, 60, 0.10)", grid: "rgba(124, 224, 191, 0.07)",
+      bg: "#110e0c", soil: "rgba(120, 90, 60, 0.10)", grid: "rgba(244,164,127, 0.07)",
       pot: "rgba(0,0,0,0.35)", greens: ["#1f6b45", "#25804f", "#2e8f57", "#1b5e3d", "#357f4a"],
-      box: "#7ce0bf", label: "rgba(124, 224, 191, 0.92)", labelInk: "#06231a",
-      scan: "124,224,191", scanAlpha: 0.55, flakes: "rgba(235, 245, 255, 0.9)"
+      box: "#f4a47f", label: "rgba(244,164,127, 0.92)", labelInk: "#2a1208",
+      scan: "244,164,127", scanAlpha: 0.55, flakes: "rgba(235, 245, 255, 0.9)"
     },
     day: {
-      bg: "#e7e1c9", soil: "rgba(150, 105, 60, 0.13)", grid: "rgba(15, 123, 95, 0.10)",
+      bg: "#e7e1c9", soil: "rgba(150, 105, 60, 0.13)", grid: "rgba(178,74,38, 0.10)",
       pot: "rgba(70, 50, 25, 0.22)", greens: ["#3f9b4f", "#4caf5a", "#2f8a46", "#5bbf62", "#3a8f3f"],
-      box: "#0b6550", label: "rgba(11, 101, 80, 0.92)", labelInk: "#ffffff",
-      scan: "11,101,80", scanAlpha: 0.5, flakes: "rgba(255, 255, 255, 0.95)"
+      box: "#963c1d", label: "rgba(150,60,29, 0.92)", labelInk: "#ffffff",
+      scan: "150,60,29", scanAlpha: 0.5, flakes: "rgba(255, 255, 255, 0.95)"
     }
   };
   var theme = THEMES.night;

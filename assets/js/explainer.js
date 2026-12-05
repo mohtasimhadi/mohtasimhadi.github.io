@@ -202,14 +202,14 @@
   function render() {
     var f = frame;
     var isDark = dark();
-    var text = css("--text") || "#141a18", muted = css("--muted") || "#5b6662", border = css("--border") || "#e3e8e5";
-    var surface = css("--surface") || "#f6f8f7";
+    var text = css("--text") || "#1c1816", muted = css("--muted") || "#6a615b", border = css("--border") || "#e9e3dd";
+    var surface = css("--surface") || "#f8f6f4";
     ctx.clearRect(0, 0, LW, LH);
 
     // scene
-    ctx.fillStyle = isDark ? "#0f1a16" : "#e9e3cf"; ctx.fillRect(0, 0, LW, SH);
+    ctx.fillStyle = isDark ? "#16120f" : "#e9e3cf"; ctx.fillRect(0, 0, LW, SH);
     ctx.fillStyle = isDark ? "rgba(120,90,60,.12)" : "rgba(150,105,60,.12)"; ctx.fillRect(0, SH / 2 - 52, LW, 104);
-    ctx.fillStyle = isDark ? "rgba(124,224,191,.08)" : "rgba(15,123,95,.12)";
+    ctx.fillStyle = isDark ? "rgba(244,164,127,.08)" : "rgba(178,74,38,.12)";
     var off = cam[f] % 26;
     for (var gx = -off; gx < LW; gx += 26) for (var gy = 13; gy < SH; gy += 26) ctx.fillRect(gx, gy, 1.6, 1.6);
 
@@ -228,9 +228,9 @@
       // raw detections, no identities
       dets.forEach(function (d) {
         var hi = d.c >= 0.6;
-        var col = hi ? (isDark ? "#7ce0bf" : "#0b6550") : muted;
+        var col = hi ? (isDark ? "#f4a47f" : "#963c1d") : muted;
         brackets(d.x, d.y, d.w, d.h, col, !hi);
-        label((compact ? "" : "plant ") + d.c.toFixed(2), d.x, d.y, hi ? col : (isDark ? "#3a4642" : "#cfd6d3"), hi ? (isDark ? "#06231a" : "#fff") : text);
+        label((compact ? "" : "plant ") + d.c.toFixed(2), d.x, d.y, hi ? col : (isDark ? "#4a3f39" : "#ddd3cd"), hi ? (isDark ? "#2a1208" : "#fff") : text);
       });
     } else {
       var useKb = mode === "kb";
@@ -288,7 +288,7 @@
       });
       // correction flashes
       if (useKb) temps.forEach(function (t) {
-        if (f > t.e && f <= t.e + 22) banner(t.by + ": #" + t.id + " → #" + kbIdOf[t.p.i] + "  (same plant, re-linked)", "#0f7b5f");
+        if (f > t.e && f <= t.e + 22) banner(t.by + ": #" + t.id + " → #" + kbIdOf[t.p.i] + "  (same plant, re-linked)", "#b24a26");
       });
     }
     if (merged(f) && !(mode === "kb" && step >= 2 && f > MERGE1)) {

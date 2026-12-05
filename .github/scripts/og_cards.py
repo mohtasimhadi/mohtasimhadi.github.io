@@ -14,7 +14,7 @@ FD = sys.argv[1]
 W, H = 1200, 630
 OUT = "assets/img/og"
 os.makedirs(OUT, exist_ok=True)
-BG, INK, MUTED, ACCENT, AMBER = (11, 21, 18), (236, 243, 240), (151, 170, 163), (60, 201, 157), (245, 158, 11)
+BG, INK, MUTED, ACCENT, AMBER = (18, 15, 13), (243, 236, 232), (170, 158, 150), (240, 138, 93), (232, 196, 150)
 
 
 def font(name, size):
@@ -48,19 +48,19 @@ def card(out, eyebrow, title, sub, url, image=None, contain=False):
     im = Image.new("RGB", (W, H), BG)
     # glow + dot grid
     glow = Image.new("RGB", (W, H), BG); gd = ImageDraw.Draw(glow)
-    gd.ellipse((W - 520, -320, W + 260, 380), fill=(28, 92, 72)); gd.ellipse((-300, H - 160, 260, H + 300), fill=(52, 44, 18))
+    gd.ellipse((W - 520, -320, W + 260, 380), fill=(96, 44, 24)); gd.ellipse((-300, H - 160, 260, H + 300), fill=(40, 34, 22))
     im = Image.blend(im, glow.filter(ImageFilter.GaussianBlur(120)), 0.9)
     d = ImageDraw.Draw(im)
     for x in range(24, W, 28):
         for y in range(24, H, 28):
-            d.point((x, y), fill=(34, 52, 46))
+            d.point((x, y), fill=(46, 38, 34))
     pad, text_w = 72, W - 144
     if image and os.path.exists(image.lstrip("/")):
         pw, ph = 380, 440
         px, py = W - pad - pw, (H - ph) // 2 + 10
         src = Image.open(image.lstrip("/"))
         if src.mode in ("RGBA", "LA", "P"):
-            src = src.convert("RGBA"); base = Image.new("RGB", src.size, (24, 60, 48)); base.paste(src, mask=src.split()[3]); src = base
+            src = src.convert("RGBA"); base = Image.new("RGB", src.size, (70, 34, 20)); base.paste(src, mask=src.split()[3]); src = base
         src = src.convert("RGB")
         panel = Image.new("RGB", (pw, ph), (255, 255, 255) if contain else BG)
         if contain:
@@ -73,7 +73,7 @@ def card(out, eyebrow, title, sub, url, image=None, contain=False):
         im.paste(Image.new("RGB", (W, H), (0, 0, 0)), (0, 0), shadow.split()[3].filter(ImageFilter.GaussianBlur(14)).point(lambda v: v * 0.6))
         im.paste(panel, (px, py), mask)
         d = ImageDraw.Draw(im)
-        d.rounded_rectangle((px, py, px + pw - 1, py + ph - 1), 22, outline=(48, 74, 64), width=2)
+        d.rounded_rectangle((px, py, px + pw - 1, py + ph - 1), 22, outline=(76, 60, 52), width=2)
         text_w = px - pad - 48
     # brand
     d.rounded_rectangle((pad, 62, pad + 22, 84), 6, fill=ACCENT)

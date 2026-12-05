@@ -135,7 +135,7 @@
       "Source:  https://github.com/mohtasimhadi/mohtasimhadi.github.io\n" +
       "KBTrack: https://github.com/sse-auburn/KBTrack (the real plant tracker behind the hero)\n\n" +
       "Psst: ↑ ↑ ↓ ↓ ← → ← → B A",
-      "font: 700 16px system-ui; color: #0f7b5f;",
+      "font: 700 16px system-ui; color: #b24a26;",
       "font: 12px ui-monospace, monospace; color: inherit;"
     );
   } catch (e) {}

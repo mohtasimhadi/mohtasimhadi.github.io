@@ -10,8 +10,8 @@ sitemap: false
   "start_url": "{{ '/' | relative_url }}?source=app",
   "scope": "{{ '/' | relative_url }}",
   "display": "standalone",
-  "background_color": "#0d1110",
-  "theme_color": "#0f7b5f",
+  "background_color": "#121010",
+  "theme_color": "#b24a26",
   "icons": [
     { "src": "{{ '/assets/img/icons/icon-192.png' | relative_url }}", "sizes": "192x192", "type": "image/png" },
     { "src": "{{ '/assets/img/icons/icon-512.png' | relative_url }}", "sizes": "512x512", "type": "image/png" },
