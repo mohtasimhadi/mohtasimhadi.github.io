@@ -1,8 +1,8 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "source": "OpenAlex",
   "author": {
-    "cited_by": 11,
+    "cited_by": 12,
     "works": 10,
     "h_index": 2,
     "i10_index": 0
@@ -21,7 +21,7 @@
       "openalex": "https://openalex.org/W7223450301"
     },
     "10.1016/j.compag.2026.112105": {
-      "cited_by": 0,
+      "cited_by": 1,
       "openalex": "https://openalex.org/W7166352094"
     },
     "10.1016/j.compag.2026.112307": {
