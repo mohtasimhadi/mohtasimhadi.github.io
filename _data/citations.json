@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "source": "OpenAlex",
   "author": {
-    "cited_by": 14,
+    "cited_by": 16,
     "works": 10,
     "h_index": 2,
     "i10_index": 0
@@ -29,7 +29,7 @@
       "openalex": "https://openalex.org/W7204149332"
     },
     "10.1109/iccit60459.2023.10441417": {
-      "cited_by": 8,
+      "cited_by": 9,
       "openalex": "https://openalex.org/W4392209886"
     },
     "10.18653/2026.findings-emnlp.626": {
